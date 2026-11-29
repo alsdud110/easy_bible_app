@@ -12,16 +12,24 @@ class BookIntroScreen extends StatelessWidget {
   final void Function(int chapter) onOpenChapter;
   final void Function(int chapter, int verse) onOpenVerse;
 
+  /// KJV(영어) 모드: 영어 소개·라벨과 KJV 본문
+  final bool english;
+
   const BookIntroScreen({
     super.key,
     required this.book,
     required this.intro,
     required this.onOpenChapter,
     required this.onOpenVerse,
+    this.english = false,
   });
+
+  String _t(String ko, String en) => english ? en : ko;
 
   /// 시편은 장 대신 편으로 센다.
   String get _unit => book.name == '시' ? '편' : '장';
+
+  String get _title => english ? book.eng : book.fullName;
 
   /// 구성 범위 표기: 1–11장 / 12:1–25:18 / (한 장짜리 책) 1–14절
   String _range(
@@ -35,9 +43,14 @@ class BookIntroScreen extends StatelessWidget {
     }) o,
   ) {
     if (o.fromVerse == null) {
-      return o.from == o.to ? '${o.from}$_unit' : '${o.from}–${o.to}$_unit';
+      final r = o.from == o.to ? '${o.from}' : '${o.from}–${o.to}';
+      if (english) return '${book.name == '시' ? 'Ps.' : 'Ch.'} $r';
+      return '$r$_unit';
     }
-    if (book.chapters == 1) return '${o.fromVerse}–${o.toVerse}절';
+    if (book.chapters == 1) {
+      return _t(
+          '${o.fromVerse}–${o.toVerse}절', 'vv. ${o.fromVerse}–${o.toVerse}');
+    }
     return '${o.from}:${o.fromVerse}–${o.to}:${o.toVerse}';
   }
 
@@ -50,7 +63,7 @@ class BookIntroScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text('${book.fullName} 소개'),
+        title: Text(_t('${book.fullName} 소개', 'About ${book.eng}')),
         centerTitle: true,
         backgroundColor: theme.appBarTheme.backgroundColor,
         elevation: 0,
@@ -79,14 +92,16 @@ class BookIntroScreen extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Text(
-                '${book.isOldTestament ? '구약' : '신약'} · ${book.chapters}$_unit',
+                english
+                    ? '${book.isOldTestament ? 'Old' : 'New'} Testament · ${book.chapters} ${book.name == '시' ? 'psalms' : book.chapters == 1 ? 'chapter' : 'chapters'}'
+                    : '${book.isOldTestament ? '구약' : '신약'} · ${book.chapters}$_unit',
                 style: TextStyle(fontSize: 13, color: muted),
               ),
             ],
           ),
           const SizedBox(height: 16),
           Text(
-            book.fullName,
+            _title,
             style: TextStyle(
               fontFamily: 'ChosunCentennial',
               fontSize: 34,
@@ -96,7 +111,7 @@ class BookIntroScreen extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            book.eng,
+            _t(book.eng, book.fullName),
             style: TextStyle(fontSize: 14, letterSpacing: 1, color: muted),
           ),
           const SizedBox(height: 18),
@@ -105,15 +120,15 @@ class BookIntroScreen extends StatelessWidget {
             style: TextStyle(fontSize: 16, height: 1.7, color: cs.onSurface),
           ),
           _Section(
-            title: '기본 정보',
+            title: _t('기본 정보', 'At a Glance'),
             child: _Panel(
               child: Column(
                 children: [
                   for (final (i, (label, value)) in [
-                    ('저자', intro.author),
-                    ('기록 시기', intro.date),
-                    ('기록 장소', intro.place),
-                    ('대상 독자', intro.audience),
+                    (_t('저자', 'Author'), intro.author),
+                    (_t('기록 시기', 'Date'), intro.date),
+                    (_t('기록 장소', 'Place'), intro.place),
+                    (_t('대상 독자', 'Audience'), intro.audience),
                   ].indexed) ...[
                     if (i > 0)
                       Divider(
@@ -150,7 +165,7 @@ class BookIntroScreen extends StatelessWidget {
             ),
           ),
           _Section(
-            title: '핵심 주제',
+            title: _t('핵심 주제', 'Key Themes'),
             child: Column(
               children: [
                 for (final (i, t) in intro.themes.indexed)
@@ -208,9 +223,11 @@ class BookIntroScreen extends StatelessWidget {
             ),
           ),
           _Section(
-            title: '핵심 구절',
+            title: _t('핵심 구절', 'Key Verses'),
             child: FutureBuilder<Map<String, String>>(
-              future: BibleLoader.loadKoreanBible(),
+              future: english
+                  ? BibleLoader.loadEnglishBible()
+                  : BibleLoader.loadKoreanBible(),
               builder: (context, snap) => Column(
                 children: [
                   for (final v in intro.keyVerses)
@@ -234,7 +251,7 @@ class BookIntroScreen extends StatelessWidget {
                                             n <= (v.toVerse ?? v.verse);
                                             n++)
                                           snap.data?[
-                                                  '${book.name}${v.chapter}:$n'] ??
+                                                  '${book.getLocalizedName(!english)}${v.chapter}:$n'] ??
                                               '',
                                       ].join(' ')),
                                       style: TextStyle(
@@ -246,7 +263,7 @@ class BookIntroScreen extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 8),
                                     Text(
-                                      '${book.fullName} ${v.chapter}:${v.verse}'
+                                      '$_title ${v.chapter}:${v.verse}'
                                       '${v.toVerse == null ? '' : '–${v.toVerse}'}',
                                       style: TextStyle(
                                         fontSize: 13,
@@ -267,7 +284,7 @@ class BookIntroScreen extends StatelessWidget {
             ),
           ),
           _Section(
-            title: '구성',
+            title: _t('구성', 'Outline'),
             child: _Panel(
               padding: EdgeInsets.zero,
               child: Column(
@@ -339,7 +356,7 @@ class BookIntroScreen extends StatelessWidget {
                 fontSize: 16,
                 fontWeight: FontWeight.w600),
           ),
-          child: const Text('1장부터 읽기'),
+          child: Text(_t('1장부터 읽기', 'Start at Chapter 1')),
         ),
       ),
     );

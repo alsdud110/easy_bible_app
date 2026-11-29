@@ -56,18 +56,25 @@ class _ChapterSelectorState extends State<ChapterSelector>
     _animationController.forward();
   }
 
-  late final Future<BookIntro?> _intro = BookIntro.of(widget.book.fullName);
+  final _intros = <bool, Future<BookIntro?>>{};
+  Future<BookIntro?> _intro(bool english) => _intros.putIfAbsent(
+      english, () => BookIntro.of(widget.book.fullName, english: english));
 
-  void _openIntro(BookIntro intro) {
+  void _openIntro(BookIntro intro, bool english) {
     final bookIdx = bibleBooks.indexOf(widget.book);
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (route) => BookIntroScreen(
           book: widget.book,
           intro: intro,
+          english: english,
+          // 장 번호를 누를 때(절 선택 화면)와 달리 소개에서는 본문을 바로 연다.
           onOpenChapter: (chapter) {
             Navigator.of(route).pop();
-            widget.onSelect(chapter - 1);
+            final open = widget.onDirectNavigate;
+            open == null
+                ? widget.onSelect(chapter - 1)
+                : open(bookIdx, chapter, 1);
           },
           onOpenVerse: (chapter, verse) {
             Navigator.of(route).pop();
@@ -167,17 +174,19 @@ class _ChapterSelectorState extends State<ChapterSelector>
                   ),
                 ],
               ),
-              if (languageProvider.isKorean)
-                FutureBuilder<BookIntro?>(
-                  future: _intro,
-                  builder: (context, snap) => snap.data == null
-                      ? const SizedBox.shrink()
-                      : _IntroEntry(
-                          book: widget.book,
-                          intro: snap.data!,
-                          onTap: () => _openIntro(snap.data!),
-                        ),
-                ),
+              FutureBuilder<BookIntro?>(
+                future: _intro(languageProvider.isEnglish),
+                builder: (context, snap) => snap.data == null
+                    ? const SizedBox.shrink()
+                    : _IntroEntry(
+                        title: languageProvider.isEnglish
+                            ? 'About ${widget.book.eng}'
+                            : '${widget.book.fullName} 소개',
+                        intro: snap.data!,
+                        onTap: () =>
+                            _openIntro(snap.data!, languageProvider.isEnglish),
+                      ),
+              ),
               Expanded(
                 child: GridView.builder(
                   padding: const EdgeInsets.all(16),
@@ -248,11 +257,11 @@ class _ChapterSelectorState extends State<ChapterSelector>
 
 /// 장 목록 위의 책 소개 바로가기
 class _IntroEntry extends StatelessWidget {
-  final BibleData book;
+  final String title;
   final BookIntro intro;
   final VoidCallback onTap;
   const _IntroEntry({
-    required this.book,
+    required this.title,
     required this.intro,
     required this.onTap,
   });
@@ -282,7 +291,7 @@ class _IntroEntry extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${book.fullName} 소개',
+                        title,
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,

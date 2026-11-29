@@ -52,17 +52,17 @@ class BookIntro {
             )
         ];
 
-  static Map<String, BookIntro>? _cache;
+  static final _cache = <bool, Future<Map<String, BookIntro>>>{};
 
-  /// 책 전체 이름(예: 창세기)으로 찾는다. 소개 글이 없으면 null.
-  static Future<BookIntro?> of(String fullName) async {
-    _cache ??= {
-      for (final e in (jsonDecode(
-        await rootBundle.loadString('assets/book_intro_ko.json'),
-      ) as Map<String, dynamic>)
-          .entries)
-        e.key: BookIntro.fromJson(e.value),
-    };
-    return _cache![fullName];
-  }
+  /// 책 전체 이름(예: 창세기)으로 찾는다. [english]면 KJV 모드용 영어 소개.
+  static Future<BookIntro?> of(String fullName, {bool english = false}) async =>
+      (await _cache.putIfAbsent(english, () async {
+        final raw = await rootBundle.loadString(
+          english ? 'assets/book_intro_en.json' : 'assets/book_intro_ko.json',
+        );
+        return {
+          for (final e in (jsonDecode(raw) as Map<String, dynamic>).entries)
+            e.key: BookIntro.fromJson(e.value),
+        };
+      }))[fullName];
 }

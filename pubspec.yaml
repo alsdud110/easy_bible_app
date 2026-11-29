@@ -44,6 +44,8 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  integration_test:
+    sdk: flutter
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.13.1
   flutter_native_splash: ^2.4.3
@@ -95,6 +97,7 @@ flutter:
     - assets/bible_snb.json
     - assets/bible_subtitles.json
     - assets/book_intro_ko.json
+    - assets/book_intro_en.json
     - assets/bible_subtitles_snb.json
     - assets/icon/app_icon.png
     - assets/icon/bible_icon.png

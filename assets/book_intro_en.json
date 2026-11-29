@@ -1,0 +1,3876 @@
+{
+  "창세기": {
+    "category": "Law",
+    "summary": "The story of beginnings: God makes the world and people, and in a world broken by sin He calls Abraham and his descendants as His covenant people.",
+    "author": "Moses (traditional view)",
+    "date": "c. 15th-13th century BC (traditional view)",
+    "place": "The wilderness (traditional view)",
+    "audience": "Israel after the Exodus",
+    "themes": [
+      {
+        "title": "Creation",
+        "body": "God made the world by His word and saw that it was good."
+      },
+      {
+        "title": "Sin and the Fall",
+        "body": "Through human disobedience sin came in and the relationship broke."
+      },
+      {
+        "title": "Covenant and Promise",
+        "body": "God called Abraham and promised to make him a channel of blessing."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 1
+      },
+      {
+        "chapter": 12,
+        "verse": 2
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 11,
+        "title": "Primeval History",
+        "body": "Creation, the Fall, the Flood, Babel"
+      },
+      {
+        "from": 12,
+        "to": 25,
+        "title": "Abraham",
+        "body": "His call, the covenant, Isaac's birth",
+        "fromVerse": 1,
+        "toVerse": 18
+      },
+      {
+        "from": 25,
+        "to": 36,
+        "title": "Isaac and Jacob",
+        "body": "The birthright blessing, the name Israel",
+        "fromVerse": 19,
+        "toVerse": 43
+      },
+      {
+        "from": 37,
+        "to": 50,
+        "title": "Joseph",
+        "body": "A son sold away, deliverance in Egypt"
+      }
+    ]
+  },
+  "출애굽기": {
+    "category": "Law",
+    "summary": "God rescues Israel from slavery in Egypt and makes a covenant with them at Mount Sinai, taking them as His own people.",
+    "author": "Moses (traditional view)",
+    "date": "c. 15th-13th century BC (traditional view)",
+    "place": "The wilderness (traditional view)",
+    "audience": "Israel after the Exodus",
+    "themes": [
+      {
+        "title": "The God Who Saves",
+        "body": "He heard His people's cry and brought them out of bondage."
+      },
+      {
+        "title": "Covenant and Law",
+        "body": "At Sinai He gave the Ten Commandments and made a covenant with Israel."
+      },
+      {
+        "title": "God With Us",
+        "body": "He had the tabernacle built and dwelt among His people."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 3,
+        "verse": 14
+      },
+      {
+        "chapter": 20,
+        "verse": 2
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 4,
+        "title": "Bondage and Calling",
+        "body": "A suffering people, Moses at the bush"
+      },
+      {
+        "from": 5,
+        "to": 15,
+        "title": "Ten Plagues and Exodus",
+        "body": "The plagues, Passover, the Red Sea",
+        "fromVerse": 1,
+        "toVerse": 21
+      },
+      {
+        "from": 15,
+        "to": 18,
+        "title": "Through the Wilderness",
+        "body": "Manna and quail, water from the rock",
+        "fromVerse": 22,
+        "toVerse": 27
+      },
+      {
+        "from": 19,
+        "to": 24,
+        "title": "The Sinai Covenant",
+        "body": "The Ten Commandments and covenant laws"
+      },
+      {
+        "from": 25,
+        "to": 40,
+        "title": "The Tabernacle",
+        "body": "Its plan, the golden calf, completion"
+      }
+    ]
+  },
+  "레위기": {
+    "category": "Law",
+    "summary": "Laws for worship and daily life that show how to come near the holy God and how to live a holy life.",
+    "author": "Moses (traditional view)",
+    "date": "c. 15th-13th century BC (traditional view)",
+    "place": "Mount Sinai (traditional view)",
+    "audience": "The priests and the people of Israel",
+    "themes": [
+      {
+        "title": "Holiness",
+        "body": "God is holy, so He calls His people to live holy lives."
+      },
+      {
+        "title": "Sacrifice and Atonement",
+        "body": "Through the offerings God set, sin was atoned and they drew near to Him."
+      },
+      {
+        "title": "Love Your Neighbour",
+        "body": "Loving your neighbour as yourself is part of a holy life too."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 19,
+        "verse": 2
+      },
+      {
+        "chapter": 19,
+        "verse": 18
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 7,
+        "title": "Five Offerings",
+        "body": "Burnt, meat, peace, sin, trespass"
+      },
+      {
+        "from": 8,
+        "to": 10,
+        "title": "Priests and First Offering",
+        "body": "Aaron and his sons become priests"
+      },
+      {
+        "from": 11,
+        "to": 15,
+        "title": "Laws of Cleanness",
+        "body": "Food, body and house made clean"
+      },
+      {
+        "from": 16,
+        "to": 16,
+        "title": "Day of Atonement",
+        "body": "Yearly atonement for all the people"
+      },
+      {
+        "from": 17,
+        "to": 27,
+        "title": "A Holy Life",
+        "body": "Daily laws, feasts and sabbath years"
+      }
+    ]
+  },
+  "민수기": {
+    "category": "Law",
+    "summary": "Israel's grumbling and disobedience lead to long years in the wilderness, until a new generation stands before the promised land.",
+    "author": "Moses (traditional view)",
+    "date": "c. 15th-13th century BC (traditional view)",
+    "place": "The wilderness and the plains of Moab (traditional view)",
+    "audience": "The new generation of Israel about to enter the land",
+    "themes": [
+      {
+        "title": "Grumbling and Unbelief",
+        "body": "The people kept complaining and doubting, so they wandered long."
+      },
+      {
+        "title": "The Faithful God",
+        "body": "Still God led them by a cloud by day and fire by night."
+      },
+      {
+        "title": "A New Generation",
+        "body": "The old generation passed, and a new one prepared for the land."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 6,
+        "verse": 24
+      },
+      {
+        "chapter": 14,
+        "verse": 9
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 10,
+        "title": "Ready to Set Out",
+        "body": "Census, camp order, leaving Sinai"
+      },
+      {
+        "from": 11,
+        "to": 14,
+        "title": "Grumbling and the Spies",
+        "body": "Twelve spies, a people who doubted"
+      },
+      {
+        "from": 15,
+        "to": 21,
+        "title": "Years in the Wilderness",
+        "body": "Korah's rebellion, the brass serpent"
+      },
+      {
+        "from": 22,
+        "to": 25,
+        "title": "Balaam and Moab",
+        "body": "Balaam blesses instead of cursing"
+      },
+      {
+        "from": 26,
+        "to": 36,
+        "title": "Preparing the New Generation",
+        "body": "Second census, ready to divide the land"
+      }
+    ]
+  },
+  "신명기": {
+    "category": "Law",
+    "summary": "Moses' last sermons on the edge of the promised land, retelling God's word to a new generation and urging them to love Him with all their heart.",
+    "author": "Moses (traditional view; last chapter added later)",
+    "date": "c. 15th-13th century BC (traditional view)",
+    "place": "The plains of Moab (traditional view)",
+    "audience": "The new generation of Israel about to enter the land",
+    "themes": [
+      {
+        "title": "Remember",
+        "body": "Again and again: do not forget the God who led you."
+      },
+      {
+        "title": "Love and Obey",
+        "body": "Love God with all your heart, soul and might."
+      },
+      {
+        "title": "Choose Life",
+        "body": "Obey and be blessed, turn away and be cursed: choose life."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 6,
+        "verse": 4
+      },
+      {
+        "chapter": 6,
+        "verse": 5
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 4,
+        "title": "The Road So Far",
+        "body": "First sermon: 40 years looking back"
+      },
+      {
+        "from": 5,
+        "to": 11,
+        "title": "The Great Commandment",
+        "body": "Ten Commandments, Hear, O Israel"
+      },
+      {
+        "from": 12,
+        "to": 26,
+        "title": "Detailed Laws",
+        "body": "Worship, feasts, laws for community"
+      },
+      {
+        "from": 27,
+        "to": 30,
+        "title": "Blessing and Curse",
+        "body": "Covenant renewed, choose life"
+      },
+      {
+        "from": 31,
+        "to": 34,
+        "title": "The End of Moses",
+        "body": "Joshua appointed, song, blessing, death"
+      }
+    ]
+  },
+  "여호수아": {
+    "category": "History",
+    "summary": "Joshua, successor to Moses, leads Israel across the Jordan to take the promised land and divide it among the tribes.",
+    "author": "Joshua (traditional view; some parts written later)",
+    "date": "c. 14th-12th century BC (traditional view; later editing also proposed)",
+    "place": "The land of Canaan (probable)",
+    "audience": "The people of Israel",
+    "themes": [
+      {
+        "title": "Promise Fulfilled",
+        "body": "God kept the promise of land He made to their fathers."
+      },
+      {
+        "title": "Be Strong and Courageous",
+        "body": "God is with you, so do not be afraid."
+      },
+      {
+        "title": "Choose Whom You Serve",
+        "body": "Joshua declared he would serve the LORD alone."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 9
+      },
+      {
+        "chapter": 24,
+        "verse": 15
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 5,
+        "title": "Crossing the Jordan",
+        "body": "Joshua's call, Rahab, the Jordan"
+      },
+      {
+        "from": 6,
+        "to": 12,
+        "title": "Conquest of Canaan",
+        "body": "Jericho, Ai, south and north"
+      },
+      {
+        "from": 13,
+        "to": 21,
+        "title": "Dividing the Land",
+        "body": "Tribal lands, refuge and Levite cities"
+      },
+      {
+        "from": 22,
+        "to": 24,
+        "title": "Final Charge",
+        "body": "Covenant renewed, Joshua dies"
+      }
+    ]
+  },
+  "사사기": {
+    "category": "History",
+    "summary": "An age of repeated cycles: Israel leaves God and suffers, cries out, and God raises up judges to save them.",
+    "author": "Unknown (Samuel suggested, among others)",
+    "date": "c. 11th-10th century BC (traditional view; later editing also proposed)",
+    "place": "The land of Israel (probable)",
+    "audience": "The people of Israel",
+    "themes": [
+      {
+        "title": "Sin on Repeat",
+        "body": "Sin, suffering, crying out, rescue, again and again."
+      },
+      {
+        "title": "Judges as Deliverers",
+        "body": "God raised up weak people to save His people."
+      },
+      {
+        "title": "No King in Israel",
+        "body": "All did what was right in their own eyes; faith and order fell apart."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 2,
+        "verse": 16
+      },
+      {
+        "chapter": 21,
+        "verse": 25
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 2,
+        "title": "Unfinished Conquest",
+        "body": "Canaanites remain, the cycle begins"
+      },
+      {
+        "from": 3,
+        "to": 5,
+        "title": "Early Judges",
+        "body": "Othniel, Ehud, Deborah and Barak"
+      },
+      {
+        "from": 6,
+        "to": 9,
+        "title": "Gideon",
+        "body": "Three hundred men, Abimelech"
+      },
+      {
+        "from": 10,
+        "to": 16,
+        "title": "Jephthah and Samson",
+        "body": "Jephthah's vow, Samson and Philistines"
+      },
+      {
+        "from": 17,
+        "to": 21,
+        "title": "A Broken Age",
+        "body": "Micah's idol, Benjamin's tragedy"
+      }
+    ]
+  },
+  "룻기": {
+    "category": "History",
+    "summary": "A warm story of Ruth, a woman of Moab, who stays loyal to Naomi, meets Boaz and becomes an ancestor of David.",
+    "author": "Unknown (Samuel suggested, among others)",
+    "date": "Unknown (after David's time suggested, among others)",
+    "place": "Israel (probable)",
+    "audience": "The people of Israel",
+    "themes": [
+      {
+        "title": "Loyal Love",
+        "body": "Ruth followed her mother-in-law and her God to the end."
+      },
+      {
+        "title": "The Kinsman Redeemer",
+        "body": "Boaz, as near kinsman, took responsibility for Ruth and Naomi."
+      },
+      {
+        "title": "Hidden Providence",
+        "body": "In ordinary days God prepared the way for David."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 16
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "To Bethlehem",
+        "body": "Widowed Naomi and Ruth return home"
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "The Field of Boaz",
+        "body": "Ruth gleans; Boaz shows kindness"
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "title": "The Threshing Floor",
+        "body": "A request to be her redeemer"
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "title": "Ancestor of David",
+        "body": "Ruth weds Boaz, Obed is born"
+      }
+    ]
+  },
+  "사무엘상": {
+    "category": "History",
+    "summary": "The story of Samuel the last judge, Saul the first king of Israel, and David, chosen by God who looks on the heart.",
+    "author": "Unknown (based on records of Samuel, Nathan and Gad, among other views)",
+    "date": "After the 10th century BC (disputed)",
+    "place": "Israel (probable)",
+    "audience": "The people of Israel",
+    "themes": [
+      {
+        "title": "A People Who Wanted a King",
+        "body": "They wanted a visible king like the other nations."
+      },
+      {
+        "title": "Obedience",
+        "body": "To obey is better than sacrifice in God's sight."
+      },
+      {
+        "title": "God Looks on the Heart",
+        "body": "God chose David by his heart, not his outward look."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 15,
+        "verse": 22
+      },
+      {
+        "chapter": 16,
+        "verse": 7
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 7,
+        "title": "Samuel",
+        "body": "Hannah's prayer, young Samuel, the ark"
+      },
+      {
+        "from": 8,
+        "to": 15,
+        "title": "Saul the First King",
+        "body": "A king crowned, Saul's disobedience"
+      },
+      {
+        "from": 16,
+        "to": 20,
+        "title": "David Appears",
+        "body": "Anointing, Goliath, friend Jonathan"
+      },
+      {
+        "from": 21,
+        "to": 31,
+        "title": "David on the Run",
+        "body": "David in flight, Saul's death"
+      }
+    ]
+  },
+  "사무엘하": {
+    "category": "History",
+    "summary": "David becomes king over all Israel and builds the kingdom, receiving God's everlasting promise, yet also faces sin and family sorrow.",
+    "author": "Unknown (based on records of Samuel, Nathan and Gad, among other views)",
+    "date": "After the 10th century BC (disputed)",
+    "place": "Israel (probable)",
+    "audience": "The people of Israel",
+    "themes": [
+      {
+        "title": "The Davidic Covenant",
+        "body": "God promised that David's throne would last for ever."
+      },
+      {
+        "title": "Sin and Repentance",
+        "body": "David sinned greatly but repented before God."
+      },
+      {
+        "title": "Sin's Consequences",
+        "body": "Even after forgiveness, pain followed in home and kingdom."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 7,
+        "verse": 16
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 4,
+        "title": "King in Hebron",
+        "body": "After Saul dies, David rules Judah"
+      },
+      {
+        "from": 5,
+        "to": 10,
+        "title": "A Kingdom Built",
+        "body": "Jerusalem, the ark, the covenant"
+      },
+      {
+        "from": 11,
+        "to": 12,
+        "title": "David's Sin",
+        "body": "Bathsheba and Nathan's rebuke"
+      },
+      {
+        "from": 13,
+        "to": 20,
+        "title": "Sorrow at Home",
+        "body": "Absalom's revolt and death"
+      },
+      {
+        "from": 21,
+        "to": 24,
+        "title": "More of David's Reign",
+        "body": "Mighty men, song of thanks, census"
+      }
+    ]
+  },
+  "열왕기상": {
+    "category": "History",
+    "summary": "Solomon's wisdom and the building of the temple, the pain of a divided kingdom, and Elijah standing against idolatry.",
+    "author": "Unknown (Jeremiah suggested, among others)",
+    "date": "c. 6th century BC (the Exile)",
+    "place": "Unknown (Babylon or Judah suggested)",
+    "audience": "Israel in the time of exile",
+    "themes": [
+      {
+        "title": "Wisdom and the Temple",
+        "body": "Solomon asked for wisdom and built God's temple."
+      },
+      {
+        "title": "A Divided Kingdom",
+        "body": "After Solomon turned from God, the kingdom split in two."
+      },
+      {
+        "title": "The True God",
+        "body": "On Carmel, Elijah showed that the LORD alone is God."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 3,
+        "verse": 9
+      },
+      {
+        "chapter": 18,
+        "verse": 21
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 4,
+        "title": "Solomon's Wisdom",
+        "body": "Crowned; asks for an understanding heart"
+      },
+      {
+        "from": 5,
+        "to": 8,
+        "title": "Building the Temple",
+        "body": "The temple built and dedicated"
+      },
+      {
+        "from": 9,
+        "to": 11,
+        "title": "Glory and Decline",
+        "body": "Queen of Sheba, foreign wives, idols"
+      },
+      {
+        "from": 12,
+        "to": 16,
+        "title": "The Kingdom Divides",
+        "body": "Kings of Israel and Judah"
+      },
+      {
+        "from": 17,
+        "to": 22,
+        "title": "Elijah and Ahab",
+        "body": "Contest on Carmel, a still small voice"
+      }
+    ]
+  },
+  "열왕기하": {
+    "category": "History",
+    "summary": "Despite the prophets' warnings, Israel and then Judah turn from God, fall one after the other, and are carried into exile.",
+    "author": "Unknown (Jeremiah suggested, among others)",
+    "date": "c. 6th century BC (the Exile)",
+    "place": "Unknown (Babylon or Judah suggested)",
+    "audience": "Israel in the time of exile",
+    "themes": [
+      {
+        "title": "The Prophets' Warning",
+        "body": "God kept sending prophets to call them back."
+      },
+      {
+        "title": "The Kingdoms Fall",
+        "body": "After serving idols, Israel fell to Assyria, Judah to Babylon."
+      },
+      {
+        "title": "Reforming Kings",
+        "body": "Hezekiah and Josiah tried to turn the people back to God."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 17,
+        "verse": 13
+      },
+      {
+        "chapter": 23,
+        "verse": 25
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 8,
+        "title": "Elisha",
+        "body": "Elijah taken up, Elisha's miracles"
+      },
+      {
+        "from": 9,
+        "to": 17,
+        "title": "Fall of Israel",
+        "body": "Jehu's reform, fall to Assyria"
+      },
+      {
+        "from": 18,
+        "to": 21,
+        "title": "Hezekiah",
+        "body": "Prayer against Assyria, Manasseh's evil"
+      },
+      {
+        "from": 22,
+        "to": 25,
+        "title": "Fall of Judah",
+        "body": "Josiah's reform, Babylonian exile"
+      }
+    ]
+  },
+  "역대상": {
+    "category": "History",
+    "summary": "Retells the genealogies from Adam and David's reign with a focus on temple and worship, reminding the people that they are God's own.",
+    "author": "Unknown (Ezra suggested, among others)",
+    "date": "c. 5th-3rd century BC (disputed)",
+    "place": "Jerusalem (probable)",
+    "audience": "Israel returned from exile",
+    "themes": [
+      {
+        "title": "An Unbroken Line",
+        "body": "Even after exile, God's people had not been cut off."
+      },
+      {
+        "title": "David's Dynasty",
+        "body": "It stresses God's everlasting promise to David."
+      },
+      {
+        "title": "Worship and Temple",
+        "body": "David brought up the ark and prepared temple worship."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 16,
+        "verse": 34
+      },
+      {
+        "chapter": 29,
+        "verse": 11
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 9,
+        "title": "Genealogies",
+        "body": "From Adam to the return from exile"
+      },
+      {
+        "from": 10,
+        "to": 16,
+        "title": "David and the Ark",
+        "body": "David is crowned and brings up the ark"
+      },
+      {
+        "from": 17,
+        "to": 21,
+        "title": "Promise and Victory",
+        "body": "David's covenant, wars, the census"
+      },
+      {
+        "from": 22,
+        "to": 29,
+        "title": "Preparing the Temple",
+        "body": "Materials, servants, Solomon crowned"
+      }
+    ]
+  },
+  "역대하": {
+    "category": "History",
+    "summary": "From Solomon's temple to Judah's fall and the decree to return, it shows that kings and people who seek God find restoration.",
+    "author": "Unknown (Ezra suggested, among others)",
+    "date": "c. 5th-3rd century BC (disputed)",
+    "place": "Jerusalem (probable)",
+    "audience": "Israel returned from exile",
+    "themes": [
+      {
+        "title": "The Temple",
+        "body": "The temple Solomon built stands at the heart of the story."
+      },
+      {
+        "title": "Humble Yourselves and Pray",
+        "body": "God promised to forgive and heal a people who turn and humbly pray."
+      },
+      {
+        "title": "Reform and Revival",
+        "body": "Hezekiah and Josiah restored true worship."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 7,
+        "verse": 14
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 9,
+        "title": "Solomon and the Temple",
+        "body": "Wisdom, temple built and dedicated"
+      },
+      {
+        "from": 10,
+        "to": 28,
+        "title": "Kings of Judah",
+        "body": "From Rehoboam to Ahaz"
+      },
+      {
+        "from": 29,
+        "to": 32,
+        "title": "Hezekiah",
+        "body": "Temple cleansed, Passover restored"
+      },
+      {
+        "from": 33,
+        "to": 36,
+        "title": "The Last Kings",
+        "body": "Manasseh repents, Josiah, Cyrus' decree"
+      }
+    ]
+  },
+  "에스라": {
+    "category": "History",
+    "summary": "The people return from exile in Babylon, rebuild the temple, and with Ezra the scribe turn back to God's word.",
+    "author": "Ezra (traditional view)",
+    "date": "c. 5th century BC (traditional view)",
+    "place": "Jerusalem (traditional view)",
+    "audience": "The Jews returned from exile",
+    "themes": [
+      {
+        "title": "Return",
+        "body": "God stirred King Cyrus to send His people home."
+      },
+      {
+        "title": "Rebuilding the Temple",
+        "body": "Despite opposition, they rebuilt the ruined temple."
+      },
+      {
+        "title": "Word and Repentance",
+        "body": "Ezra taught the law, and the people repented of sin."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 7,
+        "verse": 10
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 2,
+        "title": "The First Return",
+        "body": "Cyrus' decree, those who returned"
+      },
+      {
+        "from": 3,
+        "to": 6,
+        "title": "Rebuilding the Temple",
+        "body": "Altar, foundation, opposition, completion"
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "title": "Ezra Returns",
+        "body": "Ezra the scribe of the law comes"
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "title": "Repentance",
+        "body": "Foreign marriages and repentance"
+      }
+    ]
+  },
+  "느헤미야": {
+    "category": "History",
+    "summary": "Nehemiah rebuilds Jerusalem's broken walls with prayer, and the people renew the covenant before God's word.",
+    "author": "Written and edited mainly from Nehemiah's memoirs (final editor unknown)",
+    "date": "c. late 5th century BC (later editing also proposed)",
+    "place": "Jerusalem (probable)",
+    "audience": "The Jews returned from exile",
+    "themes": [
+      {
+        "title": "A Praying Leader",
+        "body": "In everything, Nehemiah prayed to God first."
+      },
+      {
+        "title": "Walls Built Together",
+        "body": "Despite opposition, all worked together and finished in 52 days."
+      },
+      {
+        "title": "Joy Before the Word",
+        "body": "People who wept at the law came to rejoice in the LORD."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 8,
+        "verse": 10
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 2,
+        "title": "Prayer and Departure",
+        "body": "Sad news, the king's permission"
+      },
+      {
+        "from": 3,
+        "to": 7,
+        "title": "Rebuilding the Walls",
+        "body": "Opposition overcome, done in 52 days"
+      },
+      {
+        "from": 8,
+        "to": 10,
+        "title": "Word and Covenant",
+        "body": "Law read, repentance, covenant sealed"
+      },
+      {
+        "from": 11,
+        "to": 13,
+        "title": "Settling and Reform",
+        "body": "Walls dedicated, sabbath restored"
+      }
+    ]
+  },
+  "에스더": {
+    "category": "History",
+    "summary": "Esther, queen of Persia, risks her life to save the Jewish people from destruction: the origin of the feast of Purim.",
+    "author": "Unknown (Mordecai suggested, among others)",
+    "date": "c. 5th-4th century BC",
+    "place": "Persia (probable)",
+    "audience": "Jews scattered abroad",
+    "themes": [
+      {
+        "title": "Hidden Providence",
+        "body": "God's name never appears, yet He guides every event."
+      },
+      {
+        "title": "For Such a Time as This",
+        "body": "Urged by Mordecai, Esther chose to risk her life for her people."
+      },
+      {
+        "title": "A Reversal of Fate",
+        "body": "A day of destruction became a day of rescue and joy."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 4,
+        "verse": 14
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 2,
+        "title": "Queen Esther",
+        "body": "Vashti removed, Esther made queen"
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "title": "Haman's Plot",
+        "body": "Decree against the Jews, if I perish, I perish"
+      },
+      {
+        "from": 5,
+        "to": 7,
+        "title": "Haman's Fall",
+        "body": "Two banquets, Haman's end"
+      },
+      {
+        "from": 8,
+        "to": 10,
+        "title": "Rescue and Purim",
+        "body": "A new decree, a feast of joy"
+      }
+    ]
+  },
+  "욥기": {
+    "category": "Poetry & Wisdom",
+    "summary": "Job, a righteous man who suffers greatly without cause, questions and wrestles with God until he finally meets God Himself.",
+    "author": "Unknown (Moses or a wise man of Solomon's time suggested, among others)",
+    "date": "Unknown (set in the patriarchal age; date of writing widely disputed)",
+    "place": "Unknown (set in the land of Uz)",
+    "audience": "Unknown (wisdom literature for God's people)",
+    "themes": [
+      {
+        "title": "The Righteous Suffer",
+        "body": "Suffering can come even when it is not punishment for wrong."
+      },
+      {
+        "title": "Honest Questions",
+        "body": "Job does not hide his pain but pleads his case with God."
+      },
+      {
+        "title": "God's Sovereignty",
+        "body": "Though we cannot know it all, God rules the world."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 21
+      },
+      {
+        "chapter": 23,
+        "verse": 10
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 2,
+        "title": "Job Is Tested",
+        "body": "He loses wealth, children and health"
+      },
+      {
+        "from": 3,
+        "to": 31,
+        "title": "Debate With Three Friends",
+        "body": "Is suffering because of sin?"
+      },
+      {
+        "from": 32,
+        "to": 37,
+        "title": "Elihu Speaks",
+        "body": "Young Elihu defends God"
+      },
+      {
+        "from": 38,
+        "to": 41,
+        "title": "God Speaks",
+        "body": "From the whirlwind, creation's wonders"
+      },
+      {
+        "from": 42,
+        "to": 42,
+        "title": "Repentance and Restoration",
+        "body": "Job humbles himself and is restored"
+      }
+    ]
+  },
+  "시편": {
+    "category": "Poetry & Wisdom",
+    "summary": "150 prayers and songs of praise, lament, thanks and repentance that teach us to speak honestly to God in joy and in sorrow.",
+    "author": "David, Asaph, the sons of Korah, Solomon, Moses and others, plus psalms by unknown authors",
+    "date": "Written and compiled over many ages, from Moses to after the Exile (traditional view)",
+    "place": "Israel, lands of exile and elsewhere (probable)",
+    "audience": "Israel's worshipping community",
+    "themes": [
+      {
+        "title": "Praise",
+        "body": "They sing of who God is and what He has done."
+      },
+      {
+        "title": "Lament and Trust",
+        "body": "Not hiding pain and grief, they tell God and lean on Him."
+      },
+      {
+        "title": "God Reigns",
+        "body": "They confess that God is the true King of the world."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 23,
+        "verse": 1
+      },
+      {
+        "chapter": 119,
+        "verse": 105
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 41,
+        "title": "Book 1",
+        "body": "Mostly David's; opens with the blessed man"
+      },
+      {
+        "from": 42,
+        "to": 72,
+        "title": "Book 2",
+        "body": "Psalms of the sons of Korah and David"
+      },
+      {
+        "from": 73,
+        "to": 89,
+        "title": "Book 3",
+        "body": "Asaph's psalms, questions over a fallen land"
+      },
+      {
+        "from": 90,
+        "to": 106,
+        "title": "Book 4",
+        "body": "Opens with Moses' prayer: the LORD reigns"
+      },
+      {
+        "from": 107,
+        "to": 150,
+        "title": "Book 5",
+        "body": "Songs of thanks and ascent, ends in Hallelujah"
+      }
+    ]
+  },
+  "잠언": {
+    "category": "Poetry & Wisdom",
+    "summary": "Teaches that the fear of the LORD is the beginning of wisdom, and how to live wisely in speech, work, family and friendship.",
+    "author": "Solomon, with Agur, Lemuel and others",
+    "date": "Collected and edited from Solomon's time (10th century BC) over many ages (traditional view); part gathered under Hezekiah",
+    "place": "The land of Israel (probable)",
+    "audience": "The people of Israel, especially the young",
+    "themes": [
+      {
+        "title": "The Fear of the LORD",
+        "body": "True wisdom begins with fearing and serving God."
+      },
+      {
+        "title": "Wisdom and Folly",
+        "body": "It compares where the wise path and the foolish path lead."
+      },
+      {
+        "title": "Everyday Wisdom",
+        "body": "How to live rightly with words, money, work, friends and family."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 7
+      },
+      {
+        "chapter": 3,
+        "verse": 5
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 9,
+        "title": "My Son, Get Wisdom",
+        "body": "A father urges: follow wisdom"
+      },
+      {
+        "from": 10,
+        "to": 22,
+        "title": "Proverbs of Solomon",
+        "body": "Life's wisdom in short sayings",
+        "fromVerse": 1,
+        "toVerse": 16
+      },
+      {
+        "from": 22,
+        "to": 24,
+        "title": "Words of the Wise",
+        "body": "Teachings of wise men",
+        "fromVerse": 17,
+        "toVerse": 34
+      },
+      {
+        "from": 25,
+        "to": 29,
+        "title": "Hezekiah's Collection",
+        "body": "Solomon's proverbs copied by his men"
+      },
+      {
+        "from": 30,
+        "to": 30,
+        "title": "Words of Agur",
+        "body": "A humble confession before God"
+      },
+      {
+        "from": 31,
+        "to": 31,
+        "title": "Lemuel and the Virtuous Woman",
+        "body": "A mother's counsel, a virtuous woman"
+      }
+    ]
+  },
+  "전도서": {
+    "category": "Poetry & Wisdom",
+    "summary": "Confessing that all under the sun is vanity, it shows that in a short life our whole duty is to fear God.",
+    "author": "The Preacher (traditionally Solomon)",
+    "date": "c. 10th century BC (traditional view; c. 5th-3rd century BC also proposed)",
+    "place": "Jerusalem (traditional view)",
+    "audience": "Unknown (Israel's wisdom literature)",
+    "themes": [
+      {
+        "title": "Vanity of Vanities",
+        "body": "Money, work and knowledge alone cannot truly satisfy."
+      },
+      {
+        "title": "A Time for Everything",
+        "body": "Every matter has a time that God has set."
+      },
+      {
+        "title": "Fear God",
+        "body": "To fear God and keep His commandments is our whole duty."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 2
+      },
+      {
+        "chapter": 12,
+        "verse": 13
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 2,
+        "title": "All Is Vanity",
+        "body": "Wisdom, pleasure and toil examined"
+      },
+      {
+        "from": 3,
+        "to": 6,
+        "title": "Times and Human Limits",
+        "body": "A season for all; we have limits"
+      },
+      {
+        "from": 7,
+        "to": 10,
+        "title": "Living Wisely",
+        "body": "Wisdom in a world we cannot fathom"
+      },
+      {
+        "from": 11,
+        "to": 12,
+        "title": "Remember Your Creator",
+        "body": "Remember God in the days of youth"
+      }
+    ]
+  },
+  "아가": {
+    "category": "Poetry & Wisdom",
+    "summary": "A love poem in which a man and a woman express their love and longing for each other in beautiful songs.",
+    "author": "Solomon (traditional view)",
+    "date": "c. 10th century BC (traditional view; c. 3rd century BC also proposed)",
+    "place": "Jerusalem (traditional view)",
+    "audience": "The people of Israel",
+    "themes": [
+      {
+        "title": "The Joy of Love",
+        "body": "It sings that love between man and woman, God's gift, is beautiful."
+      },
+      {
+        "title": "Belonging to Each Other",
+        "body": "It sings the joy of two who cherish each other and become one."
+      },
+      {
+        "title": "Love Is Strong",
+        "body": "True love is strong as death; many waters cannot quench it."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 2,
+        "verse": 16
+      },
+      {
+        "chapter": 8,
+        "verse": 6
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 3,
+        "title": "Love Begins",
+        "body": "Longing for and seeking each other",
+        "fromVerse": 1,
+        "toVerse": 5
+      },
+      {
+        "from": 3,
+        "to": 5,
+        "title": "Joy of the Wedding",
+        "body": "The procession and the bride's beauty",
+        "fromVerse": 6,
+        "toVerse": 1
+      },
+      {
+        "from": 5,
+        "to": 8,
+        "title": "Deepening Love",
+        "body": "After a parting, a deeper love",
+        "fromVerse": 2,
+        "toVerse": 14
+      }
+    ]
+  },
+  "이사야": {
+    "category": "Major Prophets",
+    "summary": "Warns sinful Judah of judgment, yet proclaims salvation through the coming Messiah and suffering servant, and hope of new heavens and earth.",
+    "author": "The prophet Isaiah (traditional view)",
+    "date": "c. 740-680 BC (traditional view; many see chapters 40-66 as written after the Exile)",
+    "place": "Jerusalem (traditional view)",
+    "audience": "The people of Judah",
+    "themes": [
+      {
+        "title": "The Holy God",
+        "body": "Before the Holy One of Israel, see your sin and return."
+      },
+      {
+        "title": "The Promised Messiah",
+        "body": "A child will be born who will be the Prince of Peace."
+      },
+      {
+        "title": "Comfort and Restoration",
+        "body": "Through the suffering servant He saves and renews His people."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 9,
+        "verse": 6
+      },
+      {
+        "chapter": 53,
+        "verse": 5
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 12,
+        "title": "A Word to Judah",
+        "body": "Warnings of judgment, Immanuel promised"
+      },
+      {
+        "from": 13,
+        "to": 27,
+        "title": "The Nations and the World",
+        "body": "Judgment on nations and all the earth"
+      },
+      {
+        "from": 28,
+        "to": 35,
+        "title": "Warning and Hope",
+        "body": "Woe unto them, and a promise of restoration"
+      },
+      {
+        "from": 36,
+        "to": 39,
+        "title": "Hezekiah's Story",
+        "body": "Assyria invades, God delivers"
+      },
+      {
+        "from": 40,
+        "to": 55,
+        "title": "Comfort Ye My People",
+        "body": "Return from exile, the suffering servant"
+      },
+      {
+        "from": 56,
+        "to": 66,
+        "title": "New Heavens and Earth",
+        "body": "True worship and glorious restoration"
+      }
+    ]
+  },
+  "예레미야": {
+    "category": "Major Prophets",
+    "summary": "Jeremiah weeps and calls Judah to repent before its fall, and after judgment proclaims hope of a new covenant.",
+    "author": "The prophet Jeremiah (including Baruch's records and later editing)",
+    "date": "Written and edited from c. 627 BC through the Exile",
+    "place": "Jerusalem and Egypt",
+    "audience": "The people of Judah and the exiles in Babylon",
+    "themes": [
+      {
+        "title": "Return",
+        "body": "With tears he cries: forsake idols and return to God."
+      },
+      {
+        "title": "Judgment Cannot Be Escaped",
+        "body": "Judah never turned back and fell to Babylon."
+      },
+      {
+        "title": "A New Covenant",
+        "body": "God promises a new covenant, His law written on hearts."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 29,
+        "verse": 11
+      },
+      {
+        "chapter": 31,
+        "verse": 33
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Jeremiah's Call",
+        "body": "Set apart as prophet from the womb"
+      },
+      {
+        "from": 2,
+        "to": 25,
+        "title": "Warnings to Judah",
+        "body": "Idolatry rebuked, a call to repent"
+      },
+      {
+        "from": 26,
+        "to": 29,
+        "title": "Against False Prophets",
+        "body": "Wearing a yoke, a letter to exiles"
+      },
+      {
+        "from": 30,
+        "to": 33,
+        "title": "Comfort and New Covenant",
+        "body": "Promises of restoration and a new covenant"
+      },
+      {
+        "from": 34,
+        "to": 45,
+        "title": "Jerusalem Falls",
+        "body": "The prophet's suffering, the city's fall"
+      },
+      {
+        "from": 46,
+        "to": 52,
+        "title": "The Nations and the End",
+        "body": "Judgment on nations, the fall recorded"
+      }
+    ]
+  },
+  "예레미야애가": {
+    "category": "Major Prophets",
+    "summary": "Five songs of weeping over ruined Jerusalem, holding on to God's compassion even in deep sorrow.",
+    "author": "Jeremiah (traditional view)",
+    "date": "After the fall of Jerusalem, c. 586 BC",
+    "place": "Near Jerusalem (traditional view)",
+    "audience": "The people of Judah who lost their nation",
+    "themes": [
+      {
+        "title": "A Fallen City",
+        "body": "They mourn Jerusalem's fall as the result of sin."
+      },
+      {
+        "title": "Honest Grief",
+        "body": "Pain and tears are poured out to God, not hidden."
+      },
+      {
+        "title": "New Every Morning",
+        "body": "God's compassions fail not; they are new every morning."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 3,
+        "verse": 22
+      },
+      {
+        "chapter": 3,
+        "verse": 23
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "The City Sits Alone",
+        "body": "The grief of forsaken Jerusalem"
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "The Lord's Anger",
+        "body": "Judgment that came because of sin"
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "title": "Hope in Suffering",
+        "body": "Still, His compassions fail not"
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "title": "Zion Laid Waste",
+        "body": "The pain of siege and famine"
+      },
+      {
+        "from": 5,
+        "to": 5,
+        "title": "A Prayer for Restoration",
+        "body": "Turn thou us unto thee, O LORD"
+      }
+    ]
+  },
+  "에스겔": {
+    "category": "Major Prophets",
+    "summary": "Visions given to Ezekiel, a priest taken to Babylon, proclaiming God who after judgment restores with a new heart and a new temple.",
+    "author": "Ezekiel, priest and prophet",
+    "date": "Written mainly from prophecies of c. 593-571 BC",
+    "place": "By the river Chebar in Babylon",
+    "audience": "The exiles in Babylon and the people of Judah",
+    "themes": [
+      {
+        "title": "The Glory of God",
+        "body": "Even in exile God revealed His glory."
+      },
+      {
+        "title": "Each One Responsible",
+        "body": "Each person bears his own sin and must turn back."
+      },
+      {
+        "title": "A New Heart and Breath",
+        "body": "He gives a new spirit for a stony heart and brings life again."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 36,
+        "verse": 26
+      },
+      {
+        "chapter": 37,
+        "verse": 5
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 3,
+        "title": "Visions and Calling",
+        "body": "God's glory by the river Chebar"
+      },
+      {
+        "from": 4,
+        "to": 24,
+        "title": "Judgment on Jerusalem",
+        "body": "Sign acts and the departing glory"
+      },
+      {
+        "from": 25,
+        "to": 32,
+        "title": "Judgment on the Nations",
+        "body": "Words to the surrounding nations"
+      },
+      {
+        "from": 33,
+        "to": 39,
+        "title": "Promise of Restoration",
+        "body": "The true shepherd, dry bones live"
+      },
+      {
+        "from": 40,
+        "to": 48,
+        "title": "A New Temple",
+        "body": "Glory returns, a river of life"
+      }
+    ]
+  },
+  "다니엘": {
+    "category": "Major Prophets",
+    "summary": "Stories of Daniel and his friends, faithful to God in Babylon and Persia, and visions of God who rules over the kingdoms of the world.",
+    "author": "Daniel (traditional view)",
+    "date": "6th century BC (traditional view); modern scholars mostly date it to the 2nd century BC",
+    "place": "Babylon (traditional view)",
+    "audience": "Jews living under foreign rule",
+    "themes": [
+      {
+        "title": "A Purposed Faith",
+        "body": "Even in a foreign land, Daniel resolved to serve God alone."
+      },
+      {
+        "title": "God Who Protects",
+        "body": "God kept them in the fiery furnace and the lions' den."
+      },
+      {
+        "title": "An Everlasting Kingdom",
+        "body": "World kingdoms pass away; God's kingdom lasts for ever."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 8
+      },
+      {
+        "chapter": 7,
+        "verse": 14
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Daniel Purposes in Heart",
+        "body": "Four youths refuse the king's meat"
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "The King's Dream",
+        "body": "The great image and the stone explained"
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "title": "The Fiery Furnace",
+        "body": "Three friends won't bow to the gold image"
+      },
+      {
+        "from": 4,
+        "to": 6,
+        "title": "Kings and the Lions' Den",
+        "body": "Humbled kings, Daniel among lions"
+      },
+      {
+        "from": 7,
+        "to": 12,
+        "title": "Visions of the End",
+        "body": "Four beasts and the Son of man's kingdom"
+      }
+    ]
+  },
+  "호세아": {
+    "category": "Minor Prophets",
+    "summary": "Through Hosea's marriage and the command to love his wife again, it shows God who loves idolatrous Israel to the end.",
+    "author": "The prophet Hosea",
+    "date": "c. 750-715 BC",
+    "place": "Unknown (prophesied mainly in northern Israel)",
+    "audience": "The northern kingdom of Israel",
+    "themes": [
+      {
+        "title": "A People Who Strayed",
+        "body": "Israel left God and served other gods."
+      },
+      {
+        "title": "Knowing God",
+        "body": "God desires knowing and loving Him more than sacrifice."
+      },
+      {
+        "title": "Unending Love",
+        "body": "Though betrayed, God does not let His people go."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 6,
+        "verse": 6
+      },
+      {
+        "chapter": 11,
+        "verse": 8
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 3,
+        "title": "Hosea's Marriage",
+        "body": "Love your unfaithful wife again"
+      },
+      {
+        "from": 4,
+        "to": 10,
+        "title": "Israel's Sin",
+        "body": "A land with no truth or mercy"
+      },
+      {
+        "from": 11,
+        "to": 14,
+        "title": "Unchanging Love",
+        "body": "Return, and I will heal you"
+      }
+    ]
+  },
+  "요엘": {
+    "category": "Minor Prophets",
+    "summary": "Using a locust plague to warn of the day of the LORD, it urges a return with torn hearts and promises restoration and the outpoured Spirit.",
+    "author": "The prophet Joel",
+    "date": "Unknown (9th century BC or post-exile 5th-4th century BC suggested, among others)",
+    "place": "Judah (probably Jerusalem)",
+    "audience": "The people of Judah",
+    "themes": [
+      {
+        "title": "The Day of the LORD",
+        "body": "A great and terrible day of God's judgment is coming."
+      },
+      {
+        "title": "Rend Your Heart",
+        "body": "Return to God with your heart, not just outward show."
+      },
+      {
+        "title": "The Spirit Poured Out",
+        "body": "God will pour out His spirit upon all flesh."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 2,
+        "verse": 13
+      },
+      {
+        "chapter": 2,
+        "verse": 28
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "The Locust Plague",
+        "body": "Locusts sweep the land, mourning"
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "Return",
+        "body": "Call to repent, restoration, the Spirit"
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "title": "Nations Judged, Zion Restored",
+        "body": "Nations judged, Zion kept safe"
+      }
+    ]
+  },
+  "아모스": {
+    "category": "Minor Prophets",
+    "summary": "Rebukes the injustice and false worship of seemingly prosperous Israel and demands that justice roll down like waters.",
+    "author": "Amos, a herdsman of Tekoa",
+    "date": "c. 760 BC",
+    "place": "Unknown (prophesied mainly in northern Israel)",
+    "audience": "The northern kingdom of Israel",
+    "themes": [
+      {
+        "title": "Justice and Righteousness",
+        "body": "God hates the injustice that crushes the poor."
+      },
+      {
+        "title": "False Worship",
+        "body": "If life is not right, He will not accept worship."
+      },
+      {
+        "title": "Raised Up Again",
+        "body": "After judgment He will raise up David's fallen tabernacle."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 5,
+        "verse": 24
+      },
+      {
+        "chapter": 8,
+        "verse": 11
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 2,
+        "title": "Judgment on the Nations",
+        "body": "Sins of neighbours, Judah and Israel"
+      },
+      {
+        "from": 3,
+        "to": 6,
+        "title": "Warning to Israel",
+        "body": "Seek ye me, and ye shall live"
+      },
+      {
+        "from": 7,
+        "to": 9,
+        "title": "Visions and Restoration",
+        "body": "Five visions, a promise to rebuild"
+      }
+    ]
+  },
+  "오바댜": {
+    "category": "Minor Prophets",
+    "summary": "The shortest Old Testament book: God judges proud Edom, who gloated over and harmed brother Judah, and declares the kingdom is the LORD's.",
+    "author": "The prophet Obadiah",
+    "date": "Unknown (soon after Jerusalem's fall in 586 BC suggested, among others)",
+    "place": "Unknown",
+    "audience": "The people of Judah (a prophecy about Edom)",
+    "themes": [
+      {
+        "title": "Pride Judged",
+        "body": "Edom, boasting of its high dwelling, is brought low."
+      },
+      {
+        "title": "Harming a Brother",
+        "body": "God holds them to account for hurting a brother in trouble."
+      },
+      {
+        "title": "The LORD's Kingdom",
+        "body": "In the end the kingdom shall be the LORD's."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 15
+      },
+      {
+        "chapter": 1,
+        "verse": 21
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Edom's Pride and Sin",
+        "body": "Edom harmed his brother Jacob",
+        "fromVerse": 1,
+        "toVerse": 14
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Day of the LORD",
+        "body": "Zion saved, the kingdom is the LORD's",
+        "fromVerse": 15,
+        "toVerse": 21
+      }
+    ]
+  },
+  "요나": {
+    "category": "Minor Prophets",
+    "summary": "Jonah flees God, passes through a great fish and preaches to Nineveh, revealing God's heart that cares even for enemies.",
+    "author": "Unknown (Jonah himself in traditional view, among others)",
+    "date": "Jonah lived in the 8th century BC (date of writing disputed)",
+    "place": "Unknown",
+    "audience": "The people of Israel",
+    "themes": [
+      {
+        "title": "No Escaping God",
+        "body": "Though Jonah fled to the sea, God found him."
+      },
+      {
+        "title": "Repentance and Mercy",
+        "body": "When Nineveh turned from evil, God did not send the disaster."
+      },
+      {
+        "title": "God Cares for All",
+        "body": "God cares for foreigners and even their cattle."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 2,
+        "verse": 9
+      },
+      {
+        "chapter": 4,
+        "verse": 11
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Jonah Runs Away",
+        "body": "Bound for Tarshish, cast into the sea"
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "Prayer in the Fish",
+        "body": "Salvation is of the LORD"
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "title": "Nineveh Repents",
+        "body": "The whole city turns at the word"
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "title": "The Heart of God",
+        "body": "Angry Jonah and the gourd lesson"
+      }
+    ]
+  },
+  "미가": {
+    "category": "Minor Prophets",
+    "summary": "Rebukes the injustice of leaders and announces judgment, while promising a ruler from Bethlehem and hope of restoration.",
+    "author": "Micah the Morasthite",
+    "date": "c. 735-700 BC",
+    "place": "Judah",
+    "audience": "The people of Judah and Israel",
+    "themes": [
+      {
+        "title": "Leaders' Sin",
+        "body": "He rebukes leaders and false prophets who oppress the people."
+      },
+      {
+        "title": "A King From Bethlehem",
+        "body": "From little Bethlehem comes one to rule Israel."
+      },
+      {
+        "title": "What God Requires",
+        "body": "Do justly, love mercy, and walk humbly with God."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 5,
+        "verse": 2
+      },
+      {
+        "chapter": 6,
+        "verse": 8
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 3,
+        "title": "Sin and Judgment",
+        "body": "Samaria, Jerusalem, leaders' sins"
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "title": "Promise of Restoration",
+        "body": "The LORD's mountain, Bethlehem's ruler"
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "title": "Pleading and Hope",
+        "body": "What the LORD requires, a pardoning God"
+      }
+    ]
+  },
+  "나훔": {
+    "category": "Minor Prophets",
+    "summary": "Announces the fall of Nineveh, capital of Assyria that oppressed Israel, declaring that God surely judges evil.",
+    "author": "Nahum the Elkoshite",
+    "date": "Between 663 and 612 BC",
+    "place": "Unknown (thought to be Judah)",
+    "audience": "The people of Judah",
+    "themes": [
+      {
+        "title": "Righteous Judgment",
+        "body": "God does not leave evil unpunished."
+      },
+      {
+        "title": "God Our Refuge",
+        "body": "He knows and protects those who trust in Him."
+      },
+      {
+        "title": "Nineveh's Fall",
+        "body": "The proud and cruel great city falls."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 7
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "The LORD's Wrath and Goodness",
+        "body": "Wrath on foes, a strong hold for His own"
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "Nineveh Falls",
+        "body": "A falling city, a scattered people"
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "title": "Woe to the Bloody City",
+        "body": "The end of a city full of lies and robbery"
+      }
+    ]
+  },
+  "하박국": {
+    "category": "Minor Prophets",
+    "summary": "Habakkuk asks why evil goes on, hears God's answer, and learns to rejoice in God even when everything is gone.",
+    "author": "The prophet Habakkuk",
+    "date": "Around c. 605 BC",
+    "place": "Judah",
+    "audience": "The people of Judah",
+    "themes": [
+      {
+        "title": "Honest Questions",
+        "body": "Habakkuk frankly asks God why evil prevails."
+      },
+      {
+        "title": "The Just Live by Faith",
+        "body": "The just shall live by his faith."
+      },
+      {
+        "title": "Rejoicing Anyway",
+        "body": "Even with nothing, he rejoices because of God."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 2,
+        "verse": 4
+      },
+      {
+        "chapter": 3,
+        "verse": 18
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Habakkuk's Question",
+        "body": "Why does evil go on?"
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "God's Answer",
+        "body": "The watchman waits, woe to the proud"
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "title": "Habakkuk's Prayer",
+        "body": "Though the fig tree fail, I will rejoice"
+      }
+    ]
+  },
+  "스바냐": {
+    "category": "Minor Prophets",
+    "summary": "Warns that Judah and the nations will be judged on the day of the LORD, and shows God who delights in a humble remnant.",
+    "author": "The prophet Zephaniah",
+    "date": "c. 640-609 BC (under King Josiah)",
+    "place": "Judah (Jerusalem)",
+    "audience": "The people of Judah",
+    "themes": [
+      {
+        "title": "The Day of the LORD",
+        "body": "The great and terrible day of judgment on sin is near."
+      },
+      {
+        "title": "Seek Him Humbly",
+        "body": "The meek seek the LORD and seek righteousness."
+      },
+      {
+        "title": "God Who Rejoices",
+        "body": "God rejoices over His people with singing."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 3,
+        "verse": 17
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "The Day of the LORD",
+        "body": "Judah's idolatry and judgment"
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "Repentance and the Nations",
+        "body": "Seek the LORD; neighbours judged"
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "title": "Jerusalem Restored",
+        "body": "God rejoices over the remnant"
+      }
+    ]
+  },
+  "학개": {
+    "category": "Minor Prophets",
+    "summary": "Encourages returned exiles, busy building their own houses, to restart the halted work on the temple.",
+    "author": "The prophet Haggai",
+    "date": "520 BC",
+    "place": "Jerusalem",
+    "audience": "The returned Jews, with Zerubbabel and Joshua",
+    "themes": [
+      {
+        "title": "God's House First",
+        "body": "Rebuild God's neglected house, not just your own houses."
+      },
+      {
+        "title": "God Is With You",
+        "body": "Be strong and work, for I am with you."
+      },
+      {
+        "title": "Greater Glory",
+        "body": "The latter glory of the new temple will be greater."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 5
+      },
+      {
+        "chapter": 2,
+        "verse": 9
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Build the Temple",
+        "body": "Consider your ways, the work restarts"
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "The Latter Glory",
+        "body": "The new temple's glory will be greater",
+        "fromVerse": 1,
+        "toVerse": 9
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "Blessing and Promise",
+        "body": "From this day I will bless; Zerubbabel",
+        "fromVerse": 10,
+        "toVerse": 23
+      }
+    ]
+  },
+  "스가랴": {
+    "category": "Minor Prophets",
+    "summary": "Gives courage through visions to people rebuilding the temple, and promises a humble coming King and the kingdom of God.",
+    "author": "The prophet Zechariah (another author proposed for chapters 9-14)",
+    "date": "c. 520-518 BC (chapters 1-8); date of chapters 9-14 disputed",
+    "place": "Jerusalem",
+    "audience": "The returned Jews",
+    "themes": [
+      {
+        "title": "Not by Might, but by Spirit",
+        "body": "God's work is done not by might, but by His spirit."
+      },
+      {
+        "title": "The Humble King",
+        "body": "He promises a King coming riding upon an ass."
+      },
+      {
+        "title": "The LORD's Kingdom",
+        "body": "In the end the LORD will be king over all the earth."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 4,
+        "verse": 6
+      },
+      {
+        "chapter": 9,
+        "verse": 9
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 6,
+        "title": "Eight Visions",
+        "body": "Night visions to spur temple building"
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "title": "Fasting and True Living",
+        "body": "He wants true judgment and mercy"
+      },
+      {
+        "from": 9,
+        "to": 11,
+        "title": "The Coming King",
+        "body": "A King on an ass, and a shepherd"
+      },
+      {
+        "from": 12,
+        "to": 14,
+        "title": "The Day of the LORD",
+        "body": "Jerusalem restored, King of all the earth"
+      }
+    ]
+  },
+  "말라기": {
+    "category": "Minor Prophets",
+    "summary": "The last Old Testament book wakes a people who doubt God's love and grew cold, and promises a messenger to prepare the Lord's way.",
+    "author": "The prophet Malachi (whether a name or a title is disputed)",
+    "date": "Mid-5th century BC (c. 450-430 BC, probable)",
+    "place": "Jerusalem",
+    "audience": "The returned Jews and the priests",
+    "themes": [
+      {
+        "title": "Love Doubted",
+        "body": "The people asked: wherein hast thou loved us?"
+      },
+      {
+        "title": "Careless Worship",
+        "body": "He rebukes blemished offerings and withheld tithes and offerings."
+      },
+      {
+        "title": "The Coming Messenger",
+        "body": "He promises a messenger to prepare the way, and Elijah."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 3,
+        "verse": 1
+      },
+      {
+        "chapter": 3,
+        "verse": 10
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Love and Contempt",
+        "body": "Love doubted, blemished offerings"
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "A Broken Covenant",
+        "body": "Priests' faults, wives betrayed"
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "title": "The Lord's Messenger",
+        "body": "Purifying, bring all the tithes"
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "title": "The Day of the LORD",
+        "body": "The Sun of righteousness, Elijah sent"
+      }
+    ]
+  },
+  "마태복음": {
+    "category": "Gospel",
+    "summary": "Shows that Jesus is the King and Messiah promised in the Old Testament, and shares His teaching on the kingdom of heaven.",
+    "author": "The apostle Matthew (traditional view)",
+    "date": "AD 50s-60s (traditional view) or 80s-90s",
+    "place": "Unknown (Antioch or Palestine suggested, among others)",
+    "audience": "A Christian community with a Jewish background (probable)",
+    "themes": [
+      {
+        "title": "Promise Fulfilled",
+        "body": "Jesus is the very One the Old Testament pointed to."
+      },
+      {
+        "title": "The Kingdom of Heaven",
+        "body": "Jesus taught about the kingdom where God reigns."
+      },
+      {
+        "title": "Making Disciples",
+        "body": "He sent them to teach all nations and make disciples."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 6,
+        "verse": 33
+      },
+      {
+        "chapter": 28,
+        "verse": 19
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 4,
+        "title": "The King Comes",
+        "body": "Genealogy, birth, baptism, temptation"
+      },
+      {
+        "from": 5,
+        "to": 7,
+        "title": "Sermon on the Mount",
+        "body": "Beatitudes, Lord's Prayer, house on rock"
+      },
+      {
+        "from": 8,
+        "to": 18,
+        "title": "Ministry in Galilee",
+        "body": "Healings, miracles, parables, training"
+      },
+      {
+        "from": 19,
+        "to": 25,
+        "title": "To Jerusalem",
+        "body": "Entry, debates, teaching on the end"
+      },
+      {
+        "from": 26,
+        "to": 28,
+        "title": "Cross and Resurrection",
+        "body": "Last Supper, His death, Great Commission"
+      }
+    ]
+  },
+  "마가복음": {
+    "category": "Gospel",
+    "summary": "A short, fast-moving Gospel of the ministry and suffering of Jesus, the Son of God who came to serve.",
+    "author": "John Mark (traditional view)",
+    "date": "c. AD 65-75 (late 50s also proposed)",
+    "place": "Rome (traditional view)",
+    "audience": "Gentile Christians in Rome (traditional view)",
+    "themes": [
+      {
+        "title": "The Son of God",
+        "body": "Jesus' words and miracles show who He is."
+      },
+      {
+        "title": "The Serving Servant",
+        "body": "Jesus came to minister and to give His life."
+      },
+      {
+        "title": "The Way of a Disciple",
+        "body": "Take up your cross and follow Jesus."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 15
+      },
+      {
+        "chapter": 10,
+        "verse": 45
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 8,
+        "title": "Ministry in Galilee",
+        "body": "Preaching the gospel, healing, miracles",
+        "fromVerse": 1,
+        "toVerse": 26
+      },
+      {
+        "from": 8,
+        "to": 10,
+        "title": "The Road to Jerusalem",
+        "body": "Peter's confession, suffering foretold",
+        "fromVerse": 27,
+        "toVerse": 52
+      },
+      {
+        "from": 11,
+        "to": 13,
+        "title": "In Jerusalem",
+        "body": "Entry, the temple, teaching on the end"
+      },
+      {
+        "from": 14,
+        "to": 16,
+        "title": "Passion and Resurrection",
+        "body": "Last Supper, the cross, the empty tomb"
+      }
+    ]
+  },
+  "누가복음": {
+    "category": "Gospel",
+    "summary": "An orderly, detailed account of the life of Jesus, who came to seek and to save the lost.",
+    "author": "Luke the physician (traditional view)",
+    "date": "c. AD 60-90 (disputed)",
+    "place": "Unknown (Rome or Caesarea suggested, among others)",
+    "audience": "Theophilus and Christians, including Gentiles",
+    "themes": [
+      {
+        "title": "Saviour of All",
+        "body": "The gospel opens to the poor, sinners and Gentiles."
+      },
+      {
+        "title": "Seeking the Lost",
+        "body": "Lost sheep, lost coin, prodigal son: God's joy."
+      },
+      {
+        "title": "Prayer and the Spirit",
+        "body": "Jesus worked by the Spirit and prayed always."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 2,
+        "verse": 11
+      },
+      {
+        "chapter": 19,
+        "verse": 10
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 2,
+        "title": "Birth Stories",
+        "body": "Births of John the Baptist and Jesus"
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "title": "Preparing for Ministry",
+        "body": "Baptism, genealogy, wilderness test",
+        "fromVerse": 1,
+        "toVerse": 13
+      },
+      {
+        "from": 4,
+        "to": 9,
+        "title": "Ministry in Galilee",
+        "body": "Nazareth sermon, healing, calling disciples",
+        "fromVerse": 14,
+        "toVerse": 50
+      },
+      {
+        "from": 9,
+        "to": 19,
+        "title": "Journey to Jerusalem",
+        "body": "Good Samaritan, the prodigal son",
+        "fromVerse": 51,
+        "toVerse": 27
+      },
+      {
+        "from": 19,
+        "to": 21,
+        "title": "In Jerusalem",
+        "body": "Entry, teaching in the temple",
+        "fromVerse": 28,
+        "toVerse": 38
+      },
+      {
+        "from": 22,
+        "to": 24,
+        "title": "Cross and Resurrection",
+        "body": "Supper, His death, the Emmaus road"
+      }
+    ]
+  },
+  "요한복음": {
+    "category": "Gospel",
+    "summary": "Written so that you might believe that Jesus is the Christ, the Son of God, and have life through His name.",
+    "author": "The apostle John (traditional view)",
+    "date": "c. AD 90-100 (disputed)",
+    "place": "Ephesus (traditional view)",
+    "audience": "Readers both Jewish and Gentile (probable)",
+    "themes": [
+      {
+        "title": "The Word Made Flesh",
+        "body": "The Word who was from the beginning became man and dwelt among us."
+      },
+      {
+        "title": "Signs and Belief",
+        "body": "The signs show who Jesus is and invite us to believe."
+      },
+      {
+        "title": "Life and Love",
+        "body": "Believers receive eternal life and the command to love one another."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 3,
+        "verse": 16
+      },
+      {
+        "chapter": 20,
+        "verse": 31
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "The Word Made Flesh",
+        "body": "In the beginning was the Word; first disciples"
+      },
+      {
+        "from": 2,
+        "to": 12,
+        "title": "Signs and Teaching",
+        "body": "From the wedding at Cana to Lazarus"
+      },
+      {
+        "from": 13,
+        "to": 17,
+        "title": "The Last Night",
+        "body": "Foot washing, upper room talk, His prayer"
+      },
+      {
+        "from": 18,
+        "to": 21,
+        "title": "Cross and Resurrection",
+        "body": "Arrest, death, and rising again"
+      }
+    ]
+  },
+  "사도행전": {
+    "category": "History",
+    "summary": "The early church: filled with the Holy Spirit, the disciples carry the gospel of Jesus from Jerusalem to the ends of the earth.",
+    "author": "Luke the physician (traditional view)",
+    "date": "c. AD 62-90 (disputed)",
+    "place": "Unknown (Rome suggested, among others)",
+    "audience": "Theophilus and Christians, including Gentiles",
+    "themes": [
+      {
+        "title": "The Spirit's Power",
+        "body": "When the Spirit came, the disciples preached boldly."
+      },
+      {
+        "title": "To the Ends of the Earth",
+        "body": "The gospel spread beyond the Jews to the Gentiles."
+      },
+      {
+        "title": "The Church Begins",
+        "body": "Believers prayed and shared together, forming the church."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 8
+      },
+      {
+        "chapter": 4,
+        "verse": 12
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 7,
+        "title": "The Jerusalem Church",
+        "body": "Ascension, Pentecost, Stephen"
+      },
+      {
+        "from": 8,
+        "to": 12,
+        "title": "The Gospel Spreads",
+        "body": "Samaria, Saul's conversion, Cornelius"
+      },
+      {
+        "from": 13,
+        "to": 20,
+        "title": "Paul's Missionary Journeys",
+        "body": "Churches planted in Gentile lands"
+      },
+      {
+        "from": 21,
+        "to": 28,
+        "title": "Paul in Chains",
+        "body": "Arrested in Jerusalem, on to Rome"
+      }
+    ]
+  },
+  "로마서": {
+    "category": "Pauline Epistle",
+    "summary": "The most step-by-step letter on the gospel: all are under sin, but are made righteous through faith in Jesus Christ.",
+    "author": "The apostle Paul",
+    "date": "c. AD 57",
+    "place": "Corinth",
+    "audience": "The church in Rome",
+    "themes": [
+      {
+        "title": "All Have Sinned",
+        "body": "Jew or Gentile, no one is righteous on his own."
+      },
+      {
+        "title": "Justified by Faith",
+        "body": "We are justified by faith in Jesus, not by works."
+      },
+      {
+        "title": "New Life in the Spirit",
+        "body": "No condemnation for those in Christ; they walk after the Spirit."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 16
+      },
+      {
+        "chapter": 8,
+        "verse": 1
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 3,
+        "title": "All Have Sinned",
+        "body": "Gentiles and Jews alike under sin",
+        "fromVerse": 1,
+        "toVerse": 20
+      },
+      {
+        "from": 3,
+        "to": 5,
+        "title": "Justified by Faith",
+        "body": "Abraham's faith, peace with God",
+        "fromVerse": 21,
+        "toVerse": 21
+      },
+      {
+        "from": 6,
+        "to": 8,
+        "title": "New Life in the Spirit",
+        "body": "Dead to sin, walking after the Spirit"
+      },
+      {
+        "from": 9,
+        "to": 11,
+        "title": "Israel's Salvation",
+        "body": "God is faithful to the end"
+      },
+      {
+        "from": 12,
+        "to": 16,
+        "title": "Living the Gospel",
+        "body": "Living sacrifice, love, unity"
+      }
+    ]
+  },
+  "고린도전서": {
+    "category": "Pauline Epistle",
+    "summary": "To the Corinthian church, shaken by divisions and many problems, Paul urges unity in Christ and a life of love.",
+    "author": "The apostle Paul",
+    "date": "c. AD 54-55",
+    "place": "Ephesus",
+    "audience": "The church in Corinth",
+    "themes": [
+      {
+        "title": "Unity",
+        "body": "The church is the one body of Christ, made of many members."
+      },
+      {
+        "title": "Love",
+        "body": "Love is the most excellent way to use every gift."
+      },
+      {
+        "title": "Resurrection",
+        "body": "Because Christ rose again, we too shall be raised."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 10,
+        "verse": 31
+      },
+      {
+        "chapter": 13,
+        "verse": 13
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 4,
+        "title": "Divisions in the Church",
+        "body": "Wisdom of the cross, God's labourers"
+      },
+      {
+        "from": 5,
+        "to": 7,
+        "title": "Problems of Life",
+        "body": "Answers on immorality, lawsuits, marriage"
+      },
+      {
+        "from": 8,
+        "to": 10,
+        "title": "Food Offered to Idols",
+        "body": "Put your brother before your liberty"
+      },
+      {
+        "from": 11,
+        "to": 14,
+        "title": "Worship and Gifts",
+        "body": "The Lord's Supper, one body, love"
+      },
+      {
+        "from": 15,
+        "to": 16,
+        "title": "Resurrection and Close",
+        "body": "Hope of resurrection, collection, greetings"
+      }
+    ]
+  },
+  "고린도후서": {
+    "category": "Pauline Epistle",
+    "summary": "Paul, who served in weakness and suffering by God's power, reconciles with the Corinthian church and opens his heart to them.",
+    "author": "The apostle Paul",
+    "date": "c. AD 55-56",
+    "place": "Macedonia",
+    "audience": "The church in Corinth and the saints in Achaia",
+    "themes": [
+      {
+        "title": "Strength in Weakness",
+        "body": "God's strength is made perfect in weakness."
+      },
+      {
+        "title": "A New Creature",
+        "body": "Anyone in Christ is a new creature."
+      },
+      {
+        "title": "Giving Cheerfully",
+        "body": "Give gladly, not grudgingly or of necessity."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 5,
+        "verse": 17
+      },
+      {
+        "chapter": 12,
+        "verse": 9
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 7,
+        "title": "Paul's Ministry",
+        "body": "Comfort, new covenant, reconciliation"
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "title": "Gift for Jerusalem",
+        "body": "God loveth a cheerful giver"
+      },
+      {
+        "from": 10,
+        "to": 13,
+        "title": "Defending His Apostleship",
+        "body": "False apostles, boasting in weakness"
+      }
+    ]
+  },
+  "갈라디아서": {
+    "category": "Pauline Epistle",
+    "summary": "Against the claim that keeping the law is needed for salvation, Paul declares we are justified and set free by faith alone.",
+    "author": "The apostle Paul",
+    "date": "c. AD 48-55 (depends on South or North Galatia view)",
+    "place": "Unknown (Antioch or Ephesus suggested, among others)",
+    "audience": "The churches of Galatia",
+    "themes": [
+      {
+        "title": "Justified by Faith",
+        "body": "We are justified by faith, not by works of the law."
+      },
+      {
+        "title": "Liberty in Christ",
+        "body": "Christ has made us free."
+      },
+      {
+        "title": "Fruit of the Spirit",
+        "body": "Walk in the Spirit and bear fruit of love and joy."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 2,
+        "verse": 20
+      },
+      {
+        "chapter": 5,
+        "verse": 22,
+        "toVerse": 23
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 2,
+        "title": "Paul's Gospel",
+        "body": "A gospel from Christ, not from man"
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "title": "Faith and Law",
+        "body": "Abraham's faith; sons, not servants"
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "title": "Freedom and the Spirit",
+        "body": "Fruit of the Spirit, bear one another"
+      }
+    ]
+  },
+  "에베소서": {
+    "category": "Pauline Epistle",
+    "summary": "Shows the amazing blessings and grace we have in Christ and urges a life worthy of a church made one.",
+    "author": "The apostle Paul (traditional view)",
+    "date": "c. AD 60-62 (traditional view)",
+    "place": "Prison in Rome (traditional view)",
+    "audience": "Ephesus and nearby churches (probable)",
+    "themes": [
+      {
+        "title": "Saved by Grace",
+        "body": "Salvation is the gift of God, not of works."
+      },
+      {
+        "title": "One Church",
+        "body": "Jews and Gentiles became one body in Christ."
+      },
+      {
+        "title": "The Whole Armour of God",
+        "body": "Put on the whole armour of God and stand firm against evil."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 2,
+        "verse": 8
+      },
+      {
+        "chapter": 6,
+        "verse": 11
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Heavenly Blessings",
+        "body": "Chosen, redeemed, Paul's prayer"
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "title": "Grace and Unity",
+        "body": "Saved by grace, the wall broken down"
+      },
+      {
+        "from": 4,
+        "to": 6,
+        "title": "A Worthy Walk",
+        "body": "The new man, family, the armour"
+      }
+    ]
+  },
+  "빌립보서": {
+    "category": "Pauline Epistle",
+    "summary": "A letter of joy written by Paul from prison to his beloved Philippian church: rejoice in the Lord always.",
+    "author": "The apostle Paul",
+    "date": "c. AD 60-62 (assuming the Roman imprisonment)",
+    "place": "Prison in Rome (traditional view; Ephesus also proposed)",
+    "audience": "The church in Philippi",
+    "themes": [
+      {
+        "title": "Joy",
+        "body": "In any circumstance we can rejoice in the Lord."
+      },
+      {
+        "title": "The Mind of Christ",
+        "body": "Like Jesus who humbled Himself, esteem others better."
+      },
+      {
+        "title": "Toward the Mark",
+        "body": "Forgetting what is behind, press on toward what is ahead."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 4,
+        "verse": 4
+      },
+      {
+        "chapter": 4,
+        "verse": 13
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Joy in Chains",
+        "body": "To live is Christ, to die is gain"
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "Christ's Humility",
+        "body": "Follow the example of the humbled Jesus"
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "title": "Toward the Mark",
+        "body": "Knowing Christ is worth the most"
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "title": "Joy in the Lord",
+        "body": "Prayer instead of worry, contentment"
+      }
+    ]
+  },
+  "골로새서": {
+    "category": "Pauline Epistle",
+    "summary": "Facing false teaching, it shows that Christ, above all things, is all we need, and urges a new life.",
+    "author": "The apostle Paul (traditional view)",
+    "date": "c. AD 60-62 (traditional view)",
+    "place": "Prison in Rome (traditional view)",
+    "audience": "The church in Colossae",
+    "themes": [
+      {
+        "title": "Christ Preeminent",
+        "body": "All things were created by Christ."
+      },
+      {
+        "title": "Christ Is Enough",
+        "body": "Hold to Christ, not vain philosophy or rules."
+      },
+      {
+        "title": "Seek Things Above",
+        "body": "Put off the old man and put on new life in Christ."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 15,
+        "toVerse": 17
+      },
+      {
+        "chapter": 3,
+        "verse": 23
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Christ Above All",
+        "body": "Thanks, prayer, a hymn to Christ"
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "Beware False Teaching",
+        "body": "Complete in Christ"
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "title": "Life of the New Man",
+        "body": "Love, home and work, final greetings"
+      }
+    ]
+  },
+  "데살로니가전서": {
+    "category": "Pauline Epistle",
+    "summary": "Praises the Thessalonian church for keeping faith under persecution and urges them to live in hope of the Lord's return.",
+    "author": "The apostle Paul",
+    "date": "c. AD 50-51",
+    "place": "Corinth",
+    "audience": "The church in Thessalonica",
+    "themes": [
+      {
+        "title": "An Example of Faith",
+        "body": "In hardship, their faith became an example to other churches."
+      },
+      {
+        "title": "A Holy Life",
+        "body": "God wants us to live holy lives."
+      },
+      {
+        "title": "The Lord Will Return",
+        "body": "Stay watchful, hoping for the day the Lord comes again."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 4,
+        "verse": 16,
+        "toVerse": 17
+      },
+      {
+        "chapter": 5,
+        "verse": 16,
+        "toVerse": 18
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "An Example of Faith",
+        "body": "They turned to God from idols"
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "title": "Paul's Love",
+        "body": "Past ministry, news from Timothy"
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "title": "Holiness and His Coming",
+        "body": "A holy life, the day of the Lord"
+      }
+    ]
+  },
+  "데살로니가후서": {
+    "category": "Pauline Epistle",
+    "summary": "To a church shaken by claims that the day of the Lord had already come, Paul gives true hope and urges diligent living.",
+    "author": "The apostle Paul (traditional view)",
+    "date": "c. AD 51-52 (traditional view)",
+    "place": "Corinth (traditional view)",
+    "audience": "The church in Thessalonica",
+    "themes": [
+      {
+        "title": "Comfort in Suffering",
+        "body": "God will justly repay those who persecute His saints."
+      },
+      {
+        "title": "The Day of the Lord",
+        "body": "The day has not yet come, so do not be shaken."
+      },
+      {
+        "title": "A Diligent Life",
+        "body": "Do not be idle; work quietly and do good."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 2,
+        "verse": 15
+      },
+      {
+        "chapter": 3,
+        "verse": 10
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Comfort in Persecution",
+        "body": "Patience, faith, God's justice"
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "The Day of the Lord",
+        "body": "The man of sin; stand fast"
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "title": "Prayer and Work",
+        "body": "Beware idleness, do what is good"
+      }
+    ]
+  },
+  "디모데전서": {
+    "category": "Pauline Epistle",
+    "summary": "Paul guides young Timothy, in charge of the church at Ephesus, in sound teaching and how to care for the church.",
+    "author": "The apostle Paul (traditional view)",
+    "date": "c. AD 62-64 (traditional view)",
+    "place": "Macedonia (traditional view)",
+    "audience": "Timothy, in charge of the church at Ephesus",
+    "themes": [
+      {
+        "title": "Sound Doctrine",
+        "body": "Stop false teaching and keep to the true word."
+      },
+      {
+        "title": "Church Leaders",
+        "body": "Bishops and deacons must be examples in life."
+      },
+      {
+        "title": "Godliness and Contentment",
+        "body": "Do not love money; be godly and content."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 4,
+        "verse": 12
+      },
+      {
+        "chapter": 6,
+        "verse": 10
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Beware False Doctrine",
+        "body": "Jesus came to save sinners"
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "title": "Worship and Offices",
+        "body": "Prayer, bishops and deacons"
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "title": "A Good Minister",
+        "body": "Exercise godliness, be an example"
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "title": "Caring for Believers",
+        "body": "Widows, elders, money, contentment"
+      }
+    ]
+  },
+  "디모데후서": {
+    "category": "Pauline Epistle",
+    "summary": "Facing death, Paul urges Timothy, his son in the faith, to endure hardship for the gospel and preach the word.",
+    "author": "The apostle Paul (traditional view)",
+    "date": "c. AD 64-67 (traditional view)",
+    "place": "Prison in Rome (traditional view)",
+    "audience": "Timothy",
+    "themes": [
+      {
+        "title": "Not Ashamed of the Gospel",
+        "body": "When hardship comes, endure together for the gospel."
+      },
+      {
+        "title": "The Word of God",
+        "body": "All scripture is given by inspiration of God."
+      },
+      {
+        "title": "Finishing the Race",
+        "body": "Paul kept the faith and finished his course."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 3,
+        "verse": 16
+      },
+      {
+        "chapter": 4,
+        "verse": 7
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 2,
+        "title": "Be Strong",
+        "body": "Be not ashamed; be a good soldier"
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "title": "Last Days and Scripture",
+        "body": "Perilous times, Scripture's power"
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "title": "Preach the Word",
+        "body": "The good fight, final charge, greetings"
+      }
+    ]
+  },
+  "디도서": {
+    "category": "Pauline Epistle",
+    "summary": "Paul writes to Titus, in charge of the churches on Crete, to appoint good leaders and do good works fitting sound doctrine.",
+    "author": "The apostle Paul (traditional view)",
+    "date": "c. AD 62-67 (traditional view)",
+    "place": "Unknown (Macedonia or Nicopolis suggested, among others)",
+    "audience": "Titus, in charge of the churches on Crete",
+    "themes": [
+      {
+        "title": "Good Leaders",
+        "body": "An elder must be blameless."
+      },
+      {
+        "title": "Sound Doctrine",
+        "body": "Show faith in life, fitting each age and station."
+      },
+      {
+        "title": "Grace and Good Works",
+        "body": "Those saved by grace are careful to do good works."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 2,
+        "verse": 11
+      },
+      {
+        "chapter": 3,
+        "verse": 5
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Appoint Elders",
+        "body": "Leaders' qualities, false teachers"
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "Sound Doctrine",
+        "body": "Teaching for every kind of life"
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "title": "Good Works",
+        "body": "Saved by grace, devoted to good works"
+      }
+    ]
+  },
+  "빌레몬서": {
+    "category": "Pauline Epistle",
+    "summary": "A short letter in which Paul asks Philemon to receive Onesimus, a servant who left him and met Paul, as a brother.",
+    "author": "The apostle Paul",
+    "date": "c. AD 60-62 (assuming the Roman imprisonment)",
+    "place": "Prison in Rome (traditional view)",
+    "audience": "Philemon, Apphia, Archippus and the church in his house",
+    "themes": [
+      {
+        "title": "Forgive and Reconcile",
+        "body": "In Christ, forgive one another and receive each other in love."
+      },
+      {
+        "title": "Brothers in Christ",
+        "body": "Servant and master are beloved brothers in the Lord."
+      },
+      {
+        "title": "A Plea of Love",
+        "body": "Paul appealed with love instead of giving an order."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 16
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Thanks and Prayer",
+        "body": "Thanks for Philemon's love and faith",
+        "fromVerse": 1,
+        "toVerse": 7
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "title": "A Plea for Onesimus",
+        "body": "Receive him as a brother, not a servant",
+        "fromVerse": 8,
+        "toVerse": 21
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Final Greetings",
+        "body": "A lodging request, co-workers' greetings",
+        "fromVerse": 22,
+        "toVerse": 25
+      }
+    ]
+  },
+  "히브리서": {
+    "category": "General Epistle",
+    "summary": "Shows that Jesus is greater than angels, Moses and the old priests, and that the new covenant is fulfilled in Him.",
+    "author": "Unknown (Paul, Barnabas or Apollos suggested, among others)",
+    "date": "c. AD 60-90 (before or after the temple's destruction)",
+    "place": "Unknown",
+    "audience": "Christians wavering under suffering (probably of Jewish background)",
+    "themes": [
+      {
+        "title": "Jesus Is Greater",
+        "body": "Jesus is greater than angels and Moses, our eternal high priest."
+      },
+      {
+        "title": "The New Covenant",
+        "body": "His once-for-all sacrifice opened the way to forgiveness."
+      },
+      {
+        "title": "Faith to the End",
+        "body": "Like the faithful of old, look unto Jesus and run to the end."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 4,
+        "verse": 14,
+        "toVerse": 16
+      },
+      {
+        "chapter": 12,
+        "verse": 2
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 2,
+        "title": "The Son Above Angels",
+        "body": "God has spoken by His Son"
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "title": "Greater Than Moses; Rest",
+        "body": "Enter into God's rest",
+        "fromVerse": 1,
+        "toVerse": 13
+      },
+      {
+        "from": 4,
+        "to": 7,
+        "title": "Our Eternal High Priest",
+        "body": "A priest after the order of Melchisedec",
+        "fromVerse": 14,
+        "toVerse": 28
+      },
+      {
+        "from": 8,
+        "to": 10,
+        "title": "New Covenant and Sacrifice",
+        "body": "The body of Jesus offered once for all"
+      },
+      {
+        "from": 11,
+        "to": 11,
+        "title": "People of Faith",
+        "body": "From Abel to the prophets"
+      },
+      {
+        "from": 12,
+        "to": 13,
+        "title": "The Race of Faith",
+        "body": "Chastening, patience, a life of love"
+      }
+    ]
+  },
+  "야고보서": {
+    "category": "General Epistle",
+    "summary": "A practical, down-to-earth letter of wisdom teaching that true faith shows itself in words and deeds.",
+    "author": "James the brother of Jesus (traditional view)",
+    "date": "Late AD 40s to c. 62 (traditional view)",
+    "place": "Jerusalem (traditional view)",
+    "audience": "The twelve tribes scattered abroad (mainly Jewish Christians)",
+    "themes": [
+      {
+        "title": "Trials and Patience",
+        "body": "Trials strengthen faith and work patience."
+      },
+      {
+        "title": "Faith With Works",
+        "body": "Faith that does the word, not only hears it."
+      },
+      {
+        "title": "Words and Humility",
+        "body": "Guard the tongue and humble yourself before God."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 22
+      },
+      {
+        "chapter": 2,
+        "verse": 17
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Trials and Wisdom",
+        "body": "Be patient, be doers of the word"
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "Faith and Works",
+        "body": "No partiality; faith without works"
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "title": "The Tongue and Wisdom",
+        "body": "Power of words, wisdom from above"
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "title": "Humility and Waiting",
+        "body": "Draw nigh to God, patience, prayer"
+      }
+    ]
+  },
+  "베드로전서": {
+    "category": "General Epistle",
+    "summary": "Encourages suffering believers to hold on to a lively hope, live holy lives and do good.",
+    "author": "The apostle Peter (traditional view; Silvanus may have carried or helped write it)",
+    "date": "c. AD 62-64 (traditional view)",
+    "place": "Babylon, taken to mean Rome (traditional view)",
+    "audience": "Believers scattered across Asia Minor",
+    "themes": [
+      {
+        "title": "A Lively Hope",
+        "body": "Through Jesus' resurrection we have a hope that never fades."
+      },
+      {
+        "title": "A Holy Life",
+        "body": "As God's people, live honestly and do good in the world."
+      },
+      {
+        "title": "Joy in Suffering",
+        "body": "Endure suffering like Christ, and glory will follow."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 2,
+        "verse": 9
+      },
+      {
+        "chapter": 5,
+        "verse": 7
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 2,
+        "title": "A People Born Again",
+        "body": "A lively hope, a royal priesthood",
+        "fromVerse": 1,
+        "toVerse": 10
+      },
+      {
+        "from": 2,
+        "to": 4,
+        "title": "Life in the World",
+        "body": "Submission, home, doing good",
+        "fromVerse": 11,
+        "toVerse": 11
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "title": "Suffering and Community",
+        "body": "Rejoice in trials; elders and flock",
+        "fromVerse": 12,
+        "toVerse": 14
+      }
+    ]
+  },
+  "베드로후서": {
+    "category": "General Epistle",
+    "summary": "Warns against false teachers and urges believers to trust the promise of the Lord's return and grow in grace and knowledge.",
+    "author": "The apostle Peter (traditional view; disputed by scholars)",
+    "date": "c. AD 64-68 (traditional view; later date also proposed)",
+    "place": "Rome (traditional view)",
+    "audience": "Believers in Christ (possibly the same readers as 1 Peter)",
+    "themes": [
+      {
+        "title": "A Growing Faith",
+        "body": "Add to your faith virtue, knowledge and love."
+      },
+      {
+        "title": "Beware False Teachers",
+        "body": "Do not be deceived by teaching that twists the truth."
+      },
+      {
+        "title": "The Lord's Return",
+        "body": "He is not slack, but waits patiently for repentance."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 3,
+        "verse": 9
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 1,
+        "title": "Growing in Faith",
+        "body": "The divine nature, a sure word of prophecy"
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "title": "False Teachers",
+        "body": "Their deeds and coming judgment"
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "title": "The Day of the Lord",
+        "body": "Looking for new heavens and earth"
+      }
+    ]
+  },
+  "요한1서": {
+    "category": "General Epistle",
+    "summary": "God is light and God is love, so believers in Jesus walk in the light, love one another and know they have eternal life.",
+    "author": "The apostle John (traditional view)",
+    "date": "c. AD 90-110 (disputed)",
+    "place": "Ephesus (traditional view)",
+    "audience": "Believers in the churches of Asia Minor (probable)",
+    "themes": [
+      {
+        "title": "Walking in the Light",
+        "body": "Confess your sins and walk with God who cleanses us."
+      },
+      {
+        "title": "God Is Love",
+        "body": "God loved us first, so we love one another."
+      },
+      {
+        "title": "Assurance of Eternal Life",
+        "body": "Those who believe in the Son may know they have eternal life."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 9
+      },
+      {
+        "chapter": 4,
+        "verse": 8
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 2,
+        "title": "Light and Fellowship",
+        "body": "Confessing sin, keeping commandments"
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "title": "Children of God",
+        "body": "Doing right, loving the brethren"
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "title": "Love and Faith",
+        "body": "Try the spirits, assurance of life"
+      }
+    ]
+  },
+  "요한2서": {
+    "category": "General Epistle",
+    "summary": "A short letter urging believers to love one another in the truth and reject false teaching that denies Jesus.",
+    "author": "The apostle John (calls himself 'the elder'; traditional view)",
+    "date": "c. AD 90-100 (disputed)",
+    "place": "Ephesus (traditional view)",
+    "audience": "The elect lady and her children (sometimes seen as a church)",
+    "themes": [
+      {
+        "title": "Truth and Love",
+        "body": "In the truth, love one another as He commanded."
+      },
+      {
+        "title": "The Doctrine of Christ",
+        "body": "Beware of those who deny Jesus came in the flesh."
+      },
+      {
+        "title": "Discerning Hospitality",
+        "body": "Do not receive false teachers or bid them God speed."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 6
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "fromVerse": 1,
+        "to": 1,
+        "toVerse": 6,
+        "title": "Love in the Truth",
+        "body": "Love that walks after His commands"
+      },
+      {
+        "from": 1,
+        "fromVerse": 7,
+        "to": 1,
+        "toVerse": 11,
+        "title": "Beware Deceivers",
+        "body": "Abide in the doctrine of Christ"
+      },
+      {
+        "from": 1,
+        "fromVerse": 12,
+        "to": 1,
+        "toVerse": 13,
+        "title": "Final Greetings",
+        "body": "Hoping to speak face to face"
+      }
+    ]
+  },
+  "요한3서": {
+    "category": "General Epistle",
+    "summary": "A short letter praising Gaius for kindly hosting those who preach the gospel, and rebuking proud Diotrephes.",
+    "author": "The apostle John (calls himself 'the elder'; traditional view)",
+    "date": "c. AD 90-100 (disputed)",
+    "place": "Ephesus (traditional view)",
+    "audience": "The well-beloved Gaius",
+    "themes": [
+      {
+        "title": "Walking in Truth",
+        "body": "No greater joy than hearing they walk in truth."
+      },
+      {
+        "title": "Hosting Strangers",
+        "body": "Helping those who preach makes us fellowhelpers to the truth."
+      },
+      {
+        "title": "Follow What Is Good",
+        "body": "Follow not that which is evil, but that which is good."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 4
+      },
+      {
+        "chapter": 1,
+        "verse": 11
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "fromVerse": 1,
+        "to": 1,
+        "toVerse": 8,
+        "title": "Gaius Praised",
+        "body": "Walking in truth, hosting strangers"
+      },
+      {
+        "from": 1,
+        "fromVerse": 9,
+        "to": 1,
+        "toVerse": 12,
+        "title": "Diotrephes and Demetrius",
+        "body": "One loves preeminence; one has good report"
+      },
+      {
+        "from": 1,
+        "fromVerse": 13,
+        "to": 1,
+        "toVerse": 15,
+        "title": "Final Greetings",
+        "body": "Hoping to see him shortly"
+      }
+    ]
+  },
+  "유다서": {
+    "category": "General Epistle",
+    "summary": "Warns against false teachers who crept into the church and urges believers to contend for the faith once delivered.",
+    "author": "Jude, brother of Jesus and of James (traditional view)",
+    "date": "c. AD 50-90 (disputed)",
+    "place": "Unknown",
+    "audience": "Those who are called",
+    "themes": [
+      {
+        "title": "Keeping the Faith",
+        "body": "Earnestly contend for the faith once delivered."
+      },
+      {
+        "title": "False Teachers Judged",
+        "body": "Those who turn grace into an excuse for sin face judgment."
+      },
+      {
+        "title": "God Who Keeps Us",
+        "body": "Praise God who is able to keep us from falling."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 1,
+        "verse": 3
+      },
+      {
+        "chapter": 1,
+        "verse": 24,
+        "toVerse": 25
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "fromVerse": 1,
+        "to": 1,
+        "toVerse": 4,
+        "title": "Greeting and Purpose",
+        "body": "Earnestly contend for the faith"
+      },
+      {
+        "from": 1,
+        "fromVerse": 5,
+        "to": 1,
+        "toVerse": 16,
+        "title": "Beware False Teachers",
+        "body": "Past judgments and what they are like"
+      },
+      {
+        "from": 1,
+        "fromVerse": 17,
+        "to": 1,
+        "toVerse": 23,
+        "title": "How Believers Should Stand",
+        "body": "Build up your faith, have compassion"
+      },
+      {
+        "from": 1,
+        "fromVerse": 24,
+        "to": 1,
+        "toVerse": 25,
+        "title": "Doxology",
+        "body": "Glory to God who is able to keep you"
+      }
+    ]
+  },
+  "요한계시록": {
+    "category": "Prophecy",
+    "summary": "Visions for a suffering church showing that God will finally defeat evil and bring a new heaven and a new earth.",
+    "author": "John (traditionally the apostle John)",
+    "date": "c. AD 95 (some date it to the late 60s)",
+    "place": "The isle of Patmos (where he received the visions; probably also where he wrote)",
+    "audience": "The seven churches of Asia Minor",
+    "themes": [
+      {
+        "title": "The Lamb's Victory",
+        "body": "Jesus, the Lamb that was slain, wins in the end."
+      },
+      {
+        "title": "Overcome to the End",
+        "body": "It urges faithful endurance even under persecution."
+      },
+      {
+        "title": "New Heaven and Earth",
+        "body": "A new world is coming with no tears and no death."
+      }
+    ],
+    "keyVerses": [
+      {
+        "chapter": 21,
+        "verse": 4
+      },
+      {
+        "chapter": 22,
+        "verse": 20
+      }
+    ],
+    "outline": [
+      {
+        "from": 1,
+        "to": 3,
+        "title": "Seven Churches",
+        "body": "The glorious Lord and His word to churches"
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "title": "The Heavenly Throne",
+        "body": "Worship at the throne and the Lamb"
+      },
+      {
+        "from": 6,
+        "to": 16,
+        "title": "Seals, Trumpets, Vials",
+        "body": "Visions of judgment on the earth"
+      },
+      {
+        "from": 17,
+        "to": 20,
+        "title": "Evil Destroyed",
+        "body": "Babylon falls, the Lord triumphs"
+      },
+      {
+        "from": 21,
+        "to": 22,
+        "title": "New Jerusalem",
+        "body": "New heaven and earth; I come quickly"
+      }
+    ]
+  }
+}

@@ -59,6 +59,30 @@ void main() {
     expect(raw.keys, [for (final b in bibleBooks) b.fullName]);
   });
 
+  test('영어(KJV) 소개: 66권, 숫자는 한국어와 같고 핵심 구절이 KJV에 있다', () async {
+    final kjv = (jsonDecode(File('assets/bible_kjv.json').readAsStringSync())
+            as Map<String, dynamic>)
+        .cast<String, String>();
+    for (final book in bibleBooks) {
+      final ko = (await BookIntro.of(book.fullName))!;
+      final en = (await BookIntro.of(book.fullName, english: true))!;
+      expect(en.keyVerses, ko.keyVerses, reason: book.fullName);
+      expect(
+        [for (final o in en.outline) (o.from, o.fromVerse, o.to, o.toVerse)],
+        [for (final o in ko.outline) (o.from, o.fromVerse, o.to, o.toVerse)],
+        reason: book.fullName,
+      );
+      expect(en.summary, isNot(matches(RegExp('[가-힣]'))));
+      for (final v in en.keyVerses) {
+        for (var n = v.verse; n <= (v.toVerse ?? v.verse); n++) {
+          expect(kjv['${book.getLocalizedName(false)}${v.chapter}:$n'],
+              isNotNull,
+              reason: '${book.eng} ${v.chapter}:$n');
+        }
+      }
+    }
+  });
+
   testWidgets('구성·핵심 구절·1장부터 읽기를 누르면 그곳으로 간다', (tester) async {
     final book = bibleBooks.firstWhere((b) => b.fullName == '창세기');
     final intro = (await tester.runAsync(() => BookIntro.of('창세기')))!;

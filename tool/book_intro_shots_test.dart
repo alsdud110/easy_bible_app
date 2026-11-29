@@ -20,6 +20,47 @@ BibleData bookNamed(String name) =>
 void main() {
   setUpAll(loadFonts);
 
+  for (final (name, english) in [('창세기', true), ('시편', true), ('빌레몬서', true)]) {
+    testWidgets('$name 영어', (tester) async {
+      final book = bookNamed(name);
+      tester.view.devicePixelRatio = 3;
+      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      addTearDown(tester.view.reset);
+      final intro = (await tester.runAsync(() async {
+        await BibleLoader.loadEnglishBible();
+        return BookIntro.of(name, english: english);
+      }))!;
+      await tester.pumpWidget(MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: appTheme,
+        home: BookIntroScreen(
+          book: book,
+          intro: intro,
+          english: true,
+          onOpenChapter: (_) {},
+          onOpenVerse: (_, __) {},
+        ),
+      ));
+      await tester.pump();
+      await tester.pump();
+      var height = 844.0;
+      for (var n = 0; n < 5; n++) {
+        final extent = tester
+            .state<ScrollableState>(find.byType(Scrollable).first)
+            .position
+            .maxScrollExtent;
+        if (extent < 1) break;
+        height += extent;
+        tester.view.physicalSize = Size(390 * 3, height * 3);
+        await tester.pump();
+      }
+      await expectLater(
+        find.byType(BookIntroScreen),
+        matchesGoldenFile('shots/book_intro/en_${book.eng.toLowerCase()}.png'),
+      );
+    });
+  }
+
   for (final (name, dark, height) in [
     ('창세기', false, 1800.0),
     ('창세기', true, 1800.0),
