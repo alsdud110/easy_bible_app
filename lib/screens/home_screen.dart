@@ -11,6 +11,7 @@ import '../providers/plan_progress_provider.dart';
 import '../services/quiz_history_service.dart';
 import 'biblePlan/plan_screens.dart';
 import 'biblePlan/plan_start_screen.dart';
+import '../widgets/plan_pace_icon.dart';
 
 /// 홈 화면.
 /// 오늘 할 일(읽을 곳, 오늘의 말씀)을 첫 화면에 두고,
@@ -592,25 +593,21 @@ void _showPlanBottomSheet(BuildContext context) {
                   _PlanOption(
                     provider: provider,
                     planType: PlanType.day60,
-                    icon: Icons.bolt_outlined,
                   ),
                   const SizedBox(height: 8),
                   _PlanOption(
                     provider: provider,
                     planType: PlanType.day120,
-                    icon: Icons.trending_up_rounded,
                   ),
                   const SizedBox(height: 8),
                   _PlanOption(
                     provider: provider,
                     planType: PlanType.day180,
-                    icon: Icons.spa_outlined,
                   ),
                   const SizedBox(height: 8),
                   _PlanOption(
                     provider: provider,
                     planType: PlanType.day365,
-                    icon: Icons.wb_sunny_outlined,
                   ),
                 ],
               ),
@@ -627,12 +624,10 @@ void _showPlanBottomSheet(BuildContext context) {
 class _PlanOption extends StatelessWidget {
   final PlanProgressProvider provider;
   final PlanType planType;
-  final IconData icon;
 
   const _PlanOption({
     required this.provider,
     required this.planType,
-    required this.icon,
   });
 
   String get title => planType.title;
@@ -695,7 +690,10 @@ class _PlanOption extends StatelessWidget {
                   color: hasPlan ? cs.surfaceContainerHighest : cs.surface,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(icon, color: cs.onSurfaceVariant, size: 22),
+                child: Center(
+                  child: PlanPaceIcon(
+                      planType: planType, color: cs.onSurfaceVariant),
+                ),
               ),
               const SizedBox(width: 16),
               // 텍스트

@@ -1,6 +1,6 @@
 import '../../widgets/themed_lottie.dart';
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
+import 'onboarding_art.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../utils/responsive_utils.dart';
 
@@ -26,28 +26,25 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     OnboardingPage(
       title: '전체 성경',
       description: '한글/영어 성경을 자유롭게 읽고\n성경 구절 빠른 검색과 단어 검색을 활용하세요',
-      lottieAsset: 'assets/lottie/bible_book.json',
+      art: const BibleArt(),
       icon: Icons.menu_book_rounded,
-      lottieSize: 260,
     ),
     OnboardingPage(
       title: '성경 읽기 플랜',
       description: '60일부터 365일까지, 나에게 맞는 속도로\n매일 꾸준히 성경을 읽어 보세요',
-      lottieAsset: 'assets/lottie/calender.json',
+      art: const PlanArt(),
       icon: Icons.calendar_month_rounded,
-      lottieSize: 200,
     ),
     OnboardingPage(
       title: '오늘의 말씀 카드',
       description: '매일 새로운 성경 구절을 받아보고\n나만의 말씀 카드를 만들어 공유하세요',
-      lottieAsset: 'assets/lottie/Microsoft Designer.json',
+      art: const VerseCardArt(),
       icon: Icons.auto_awesome_rounded,
-      lottieSize: 200,
     ),
     OnboardingPage(
       title: '묵상과 기록',
       description: '마음에 드는 구절을 북마크하고\n나만의 말씀 묵상을 기록해보세요',
-      lottieAsset: 'assets/lottie/note.json',
+      art: const NoteArt(),
       icon: Icons.edit_note_rounded,
     ),
   ];
@@ -288,7 +285,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       ),
                     );
                   },
-                  child: page.lottieAsset != null
+                  child: page.art != null
+                      ? SizedBox(width: 260, height: 260, child: page.art)
+                      : page.lottieAsset != null
                       ? SizedBox(
                           width: 260,
                           height: 260,
@@ -392,6 +391,9 @@ class OnboardingPage {
   final Color? color; // 사용 안 함 (페이지별 색 제거)
   final double? lottieSize;
 
+  /// 로티 대신 쓰는 그림
+  final Widget? art;
+
   OnboardingPage({
     required this.title,
     required this.description,
@@ -399,5 +401,6 @@ class OnboardingPage {
     this.icon,
     this.color,
     this.lottieSize,
+    this.art,
   });
 }

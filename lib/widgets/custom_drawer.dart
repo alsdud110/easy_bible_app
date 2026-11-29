@@ -9,6 +9,7 @@ import '../../screens/bible/bible_home_screen.dart'; // 전체 성경
 import '../../screens/home_screen.dart'; // 어성경 바이블(홈)
 import '../../screens/biblePlan/plan_screens.dart';
 import '../models/plan_progress.dart';
+import 'plan_pace_icon.dart';
 import '../../screens/favorite/favorite_list_screen.dart';
 import '../../screens/subscription/paywall_screen.dart';
 import '../providers/subscription_provider.dart';
@@ -251,7 +252,7 @@ class _DrawerButton extends StatelessWidget {
 
 // 아이콘 버튼 (성경일독 플랜용)
 class _DrawerNumberButton extends StatelessWidget {
-  final IconData icon;
+  final Widget icon;
   final String label;
   final Color color;
   final VoidCallback onTap;
@@ -270,7 +271,7 @@ class _DrawerNumberButton extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(left: 0, right: 0, bottom: 4),
       child: ListTile(
-        leading: Icon(icon, color: color, size: 20),
+        leading: icon,
         title: Text(
           label,
           style: theme.textTheme.bodyLarge?.copyWith(
@@ -382,12 +383,8 @@ class _PlanExpansionMenuState extends State<_PlanExpansionMenu>
               padding: const EdgeInsets.only(left: 32, right: 16),
               child: Column(
                 children: [
-                  _buildPlanButton(0, PlanType.day60, Icons.bolt_outlined),
-                  _buildPlanButton(
-                      1, PlanType.day120, Icons.trending_up_rounded),
-                  _buildPlanButton(2, PlanType.day180, Icons.spa_outlined),
-                  _buildPlanButton(
-                      3, PlanType.day365, Icons.wb_sunny_outlined),
+                  for (final (i, type) in PlanType.values.indexed)
+                    _buildPlanButton(i, type),
                 ],
               ),
             ),
@@ -397,16 +394,17 @@ class _PlanExpansionMenuState extends State<_PlanExpansionMenu>
     );
   }
 
-  Widget _buildPlanButton(int index, PlanType planType, IconData icon) {
+  Widget _buildPlanButton(int index, PlanType planType) {
     final cs = Theme.of(context).colorScheme;
     final available = planType.isAvailable;
+    final color = available
+        ? cs.onSurfaceVariant
+        : cs.onSurfaceVariant.withValues(alpha: 0.5);
     return _buildAnimatedButton(
       index,
-      icon,
+      PlanPaceIcon(planType: planType, color: color, size: 20),
       available ? planType.title : '${planType.title} (준비 중)',
-      available
-          ? cs.onSurfaceVariant
-          : cs.onSurfaceVariant.withValues(alpha: 0.5),
+      color,
       () => available
           ? widget.navigateToScreen(buildPlanDayScreen(planType))
           : showPlanComingSoon(context, planType),
@@ -414,7 +412,7 @@ class _PlanExpansionMenuState extends State<_PlanExpansionMenu>
   }
 
   Widget _buildAnimatedButton(
-      int index, IconData icon, String label, Color color, VoidCallback onTap) {
+      int index, Widget icon, String label, Color color, VoidCallback onTap) {
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {

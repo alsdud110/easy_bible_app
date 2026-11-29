@@ -182,7 +182,7 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
-                    Icons.sentiment_dissatisfied_outlined,
+                    Icons.bookmark_border_rounded,
                     size: 80,
                     color: cs.onSurface.withOpacity(0.3),
                   ),
