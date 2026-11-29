@@ -11,7 +11,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 
 import '../models/bible_card_layout.dart';
-import '../models/bible_card_theme.dart';
 import '../widgets/multi_layout_bible_card.dart';
 import '../services/interstitial_ad_manager.dart';
 import 'package:provider/provider.dart';
@@ -44,7 +43,7 @@ class _BibleCardPreviewScreenState extends State<BibleCardPreviewScreen> {
   final InterstitialAdManager _interstitialAdManager = InterstitialAdManager();
 
   int _currentIndex = 0;
-  CardLayoutType selectedLayout = CardLayoutType.minimal;
+  CardLayoutType selectedLayout = CardLayoutType.paper;
 
   @override
   void initState() {
@@ -71,7 +70,7 @@ class _BibleCardPreviewScreenState extends State<BibleCardPreviewScreen> {
         selectedLayout = CardLayoutType.values[savedLayoutIndex];
         _currentIndex = savedLayoutIndex;
       } else {
-        selectedLayout = CardLayoutType.minimal;
+        selectedLayout = CardLayoutType.paper;
         _currentIndex = 0;
       }
     });
@@ -386,7 +385,6 @@ $appLink''';
                                             verse: widget.verse,
                                             reference: widget.reference,
                                             layoutType: layoutType,
-                                            theme: BibleCardTheme.presets[0],
                                             shareTitle: widget.shareTitle),
                                       ),
                                     ),
@@ -442,6 +440,14 @@ $appLink''';
                   ],
                 ),
               ),
+            ),
+
+            Text(
+              layoutName,
+              style: Theme.of(context)
+                  .textTheme
+                  .titleSmall
+                  ?.copyWith(fontWeight: FontWeight.w600),
             ),
 
             // 페이지 인디케이터
