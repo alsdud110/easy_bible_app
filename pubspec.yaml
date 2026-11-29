@@ -94,6 +94,7 @@ flutter:
     - assets/bible_kjv.json
     - assets/bible_snb.json
     - assets/bible_subtitles.json
+    - assets/book_intro_ko.json
     - assets/bible_subtitles_snb.json
     - assets/icon/app_icon.png
     - assets/icon/bible_icon.png

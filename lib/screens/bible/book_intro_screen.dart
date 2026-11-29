@@ -1,0 +1,404 @@
+import 'package:flutter/material.dart';
+
+import '../../models/bible_data.dart';
+import '../../models/book_intro.dart';
+import '../../utils/bible_loader.dart';
+import '../../utils/keep_words.dart';
+
+/// 성경 각 권 소개: 기본 정보, 핵심 주제, 핵심 구절, 구성. 구절·구성을 누르면 그곳으로 간다.
+class BookIntroScreen extends StatelessWidget {
+  final BibleData book;
+  final BookIntro intro;
+  final void Function(int chapter) onOpenChapter;
+  final void Function(int chapter, int verse) onOpenVerse;
+
+  const BookIntroScreen({
+    super.key,
+    required this.book,
+    required this.intro,
+    required this.onOpenChapter,
+    required this.onOpenVerse,
+  });
+
+  /// 시편은 장 대신 편으로 센다.
+  String get _unit => book.name == '시' ? '편' : '장';
+
+  /// 구성 범위 표기: 1–11장 / 12:1–25:18 / (한 장짜리 책) 1–14절
+  String _range(
+    ({
+      int from,
+      int? fromVerse,
+      int to,
+      int? toVerse,
+      String title,
+      String body
+    }) o,
+  ) {
+    if (o.fromVerse == null) {
+      return o.from == o.to ? '${o.from}$_unit' : '${o.from}–${o.to}$_unit';
+    }
+    if (book.chapters == 1) return '${o.fromVerse}–${o.toVerse}절';
+    return '${o.from}:${o.fromVerse}–${o.to}:${o.toVerse}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final muted = cs.onSurface.withValues(alpha: 0.6);
+
+    return Scaffold(
+      backgroundColor: theme.scaffoldBackgroundColor,
+      appBar: AppBar(
+        title: Text('${book.fullName} 소개'),
+        centerTitle: true,
+        backgroundColor: theme.appBarTheme.backgroundColor,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        children: [
+          Row(
+            children: [
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: cs.primary.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(100),
+                ),
+                child: Text(
+                  intro.category,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: cs.primary,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                '${book.isOldTestament ? '구약' : '신약'} · ${book.chapters}$_unit',
+                style: TextStyle(fontSize: 13, color: muted),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(
+            book.fullName,
+            style: TextStyle(
+              fontFamily: 'ChosunCentennial',
+              fontSize: 34,
+              height: 1.2,
+              color: cs.onSurface,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            book.eng,
+            style: TextStyle(fontSize: 14, letterSpacing: 1, color: muted),
+          ),
+          const SizedBox(height: 18),
+          Text(
+            keepWords(intro.summary),
+            style: TextStyle(fontSize: 16, height: 1.7, color: cs.onSurface),
+          ),
+          _Section(
+            title: '기본 정보',
+            child: _Panel(
+              child: Column(
+                children: [
+                  for (final (i, (label, value)) in [
+                    ('저자', intro.author),
+                    ('기록 시기', intro.date),
+                    ('기록 장소', intro.place),
+                    ('대상 독자', intro.audience),
+                  ].indexed) ...[
+                    if (i > 0)
+                      Divider(
+                          height: 1, color: cs.outline.withValues(alpha: 0.5)),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            width: 76,
+                            child: Text(
+                              label,
+                              style: TextStyle(fontSize: 14, color: muted),
+                            ),
+                          ),
+                          Expanded(
+                            child: Text(
+                              keepWords(value),
+                              style: TextStyle(
+                                fontSize: 15,
+                                height: 1.45,
+                                fontWeight: FontWeight.w500,
+                                color: cs.onSurface,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          _Section(
+            title: '핵심 주제',
+            child: Column(
+              children: [
+                for (final (i, t) in intro.themes.indexed)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 26,
+                          height: 26,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: cs.primary,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Text(
+                            '${i + 1}',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: cs.onPrimary,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                t.title,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                  color: cs.onSurface,
+                                ),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                keepWords(t.body),
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  height: 1.55,
+                                  color: muted,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          _Section(
+            title: '핵심 구절',
+            child: FutureBuilder<Map<String, String>>(
+              future: BibleLoader.loadKoreanBible(),
+              builder: (context, snap) => Column(
+                children: [
+                  for (final v in intro.keyVerses)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: _Panel(
+                        onTap: () => onOpenVerse(v.chapter, v.verse),
+                        child: IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Container(width: 3, color: cs.primary),
+                              const SizedBox(width: 14),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      keepWords([
+                                        for (var n = v.verse;
+                                            n <= (v.toVerse ?? v.verse);
+                                            n++)
+                                          snap.data?[
+                                                  '${book.name}${v.chapter}:$n'] ??
+                                              '',
+                                      ].join(' ')),
+                                      style: TextStyle(
+                                        fontFamily: 'ChosunCentennial',
+                                        fontSize: 16,
+                                        height: 1.7,
+                                        color: cs.onSurface,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      '${book.fullName} ${v.chapter}:${v.verse}'
+                                      '${v.toVerse == null ? '' : '–${v.toVerse}'}',
+                                      style: TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                        color: cs.primary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          _Section(
+            title: '구성',
+            child: _Panel(
+              padding: EdgeInsets.zero,
+              child: Column(
+                children: [
+                  for (final (i, o) in intro.outline.indexed) ...[
+                    if (i > 0)
+                      Divider(
+                          height: 1, color: cs.outline.withValues(alpha: 0.5)),
+                    InkWell(
+                      onTap: () => o.fromVerse == null
+                          ? onOpenChapter(o.from)
+                          : onOpenVerse(o.from, o.fromVerse!),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: 96,
+                              child: Text(
+                                _range(o),
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                  color: cs.primary,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    o.title,
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w600,
+                                      color: cs.onSurface,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    o.body,
+                                    style:
+                                        TextStyle(fontSize: 13, color: muted),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Icon(Icons.chevron_right, color: muted),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+        child: FilledButton(
+          onPressed: () => onOpenChapter(1),
+          style: FilledButton.styleFrom(
+            minimumSize: const Size.fromHeight(52),
+            textStyle: const TextStyle(
+                fontFamily: 'Pretendard',
+                fontSize: 16,
+                fontWeight: FontWeight.w600),
+          ),
+          child: const Text('1장부터 읽기'),
+        ),
+      ),
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  final String title;
+  final Widget child;
+  const _Section({required this.title, required this.child});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 32),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
+            const SizedBox(height: 12),
+            child,
+          ],
+        ),
+      );
+}
+
+class _Panel extends StatelessWidget {
+  final Widget child;
+  final VoidCallback? onTap;
+  final EdgeInsets padding;
+  const _Panel({
+    required this.child,
+    this.onTap,
+    this.padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Material(
+      color: cs.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: cs.outline.withValues(alpha: 0.6)),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: onTap == null ? padding : const EdgeInsets.all(16),
+          child: child,
+        ),
+      ),
+    );
+  }
+}

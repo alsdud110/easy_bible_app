@@ -20,6 +20,9 @@ Future<void> loadFonts() async {
   }
 
   await load('ChosunCentennial', ['assets/fonts/ChosunCentennial_ttf.ttf']);
+  await load('MaterialIcons', [
+    '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+  ]);
   await load(
     'Pretendard',
     Directory('assets/fonts')

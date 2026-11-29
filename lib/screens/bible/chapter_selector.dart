@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../models/bible_data.dart';
+import '../../models/book_intro.dart';
+import 'book_intro_screen.dart';
 import '../../providers/language_provider.dart';
 import '../../utils/responsive_utils.dart';
 import '../../widgets/breadcrumb_bar.dart';
@@ -52,6 +54,28 @@ class _ChapterSelectorState extends State<ChapterSelector>
       curve: Curves.easeOutCubic,
     ));
     _animationController.forward();
+  }
+
+  late final Future<BookIntro?> _intro = BookIntro.of(widget.book.fullName);
+
+  void _openIntro(BookIntro intro) {
+    final bookIdx = bibleBooks.indexOf(widget.book);
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (route) => BookIntroScreen(
+          book: widget.book,
+          intro: intro,
+          onOpenChapter: (chapter) {
+            Navigator.of(route).pop();
+            widget.onSelect(chapter - 1);
+          },
+          onOpenVerse: (chapter, verse) {
+            Navigator.of(route).pop();
+            widget.onDirectNavigate?.call(bookIdx, chapter, verse);
+          },
+        ),
+      ),
+    );
   }
 
   @override
@@ -136,12 +160,24 @@ class _ChapterSelectorState extends State<ChapterSelector>
                     onTap: widget.onBack,
                   ),
                   BreadcrumbItem(
-                    label: widget.book.getLocalizedFullName(languageProvider.isKorean),
+                    label: widget.book
+                        .getLocalizedFullName(languageProvider.isKorean),
                     onTap: () {},
                     isActive: true,
                   ),
                 ],
               ),
+              if (languageProvider.isKorean)
+                FutureBuilder<BookIntro?>(
+                  future: _intro,
+                  builder: (context, snap) => snap.data == null
+                      ? const SizedBox.shrink()
+                      : _IntroEntry(
+                          book: widget.book,
+                          intro: snap.data!,
+                          onTap: () => _openIntro(snap.data!),
+                        ),
+                ),
               Expanded(
                 child: GridView.builder(
                   padding: const EdgeInsets.all(16),
@@ -203,6 +239,72 @@ class _ChapterSelectorState extends State<ChapterSelector>
               // 부모에서 전달받은 배너 위젯 사용 (없으면 새로 생성)
               widget.bannerAdWidget ?? const BannerAdWidget(),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 장 목록 위의 책 소개 바로가기
+class _IntroEntry extends StatelessWidget {
+  final BibleData book;
+  final BookIntro intro;
+  final VoidCallback onTap;
+  const _IntroEntry({
+    required this.book,
+    required this.intro,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: Material(
+        color: cs.primary.withValues(alpha: 0.07),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(color: cs.primary.withValues(alpha: 0.18)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
+            child: Row(
+              children: [
+                Icon(Icons.menu_book_outlined, color: cs.primary),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${book.fullName} 소개',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: cs.onSurface,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        intro.summary,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: cs.onSurface.withValues(alpha: 0.6),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_right, color: cs.primary),
+              ],
+            ),
           ),
         ),
       ),
