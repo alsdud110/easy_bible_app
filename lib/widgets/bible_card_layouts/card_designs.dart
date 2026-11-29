@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:easy_bible_app/utils/keep_words.dart';
 import 'package:flutter/material.dart';
 
@@ -176,28 +174,30 @@ class BibleCardDesign extends StatelessWidget {
   // 5. 새벽: 흐린 빛 번짐 위에 반투명 판
   Widget _dawn() {
     const ink = Color(0xFF2A2522);
-    Widget glow(double x, double y, double d, Color c) => Positioned(
-          left: x,
-          top: y,
+    // 블러 필터는 기기에서 격자 자국이 생겨서, 원형 그라데이션으로 빛 번짐을 낸다.
+    Widget glow(double cx, double cy, double r, Color c) => Positioned(
+          left: cx - r,
+          top: cy - r,
           child: Container(
-            width: d,
-            height: d,
-            decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+            width: r * 2,
+            height: r * 2,
+            decoration: BoxDecoration(
+              gradient: RadialGradient(
+                colors: [c, c.withValues(alpha: 0)],
+              ),
+            ),
           ),
         );
     return Stack(
       children: [
         Positioned.fill(
-          child: ImageFiltered(
-            imageFilter: ui.ImageFilter.blur(sigmaX: 140, sigmaY: 140),
-            child: Stack(
-              children: [
-                Container(color: const Color(0xFFF6F0EA)),
-                glow(-160, -120, 760, const Color(0xFFF5C6AE)),
-                glow(520, 260, 720, const Color(0xFFD8CBF0)),
-                glow(-80, 820, 760, const Color(0xFFC6DCEF)),
-              ],
-            ),
+          child: Stack(
+            children: [
+              Container(color: const Color(0xFFF6F0EA)),
+              glow(160, 200, 820, const Color(0xFFF5C6AE)),
+              glow(960, 640, 760, const Color(0xFFD8CBF0)),
+              glow(240, 1260, 820, const Color(0xFFC6DCEF)),
+            ],
           ),
         ),
         Padding(
