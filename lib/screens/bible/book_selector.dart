@@ -6,6 +6,7 @@ import '../../models/bible_data.dart';
 import '../../providers/language_provider.dart';
 import '../../services/bible_search_service.dart';
 import '../../services/bible_search_history_service.dart';
+import '../../services/reading_progress_service.dart';
 import '../../utils/responsive_utils.dart';
 import '../../widgets/banner_ad_widget.dart';
 import '../../utils/premium_gate.dart';
@@ -84,6 +85,9 @@ class _BookSelectorState extends State<BookSelector>
   final BibleSearchHistoryService _searchHistoryService = BibleSearchHistoryService();
   List<BibleSearchHistory> _searchHistory = [];
 
+  // 이어 읽기
+  ({int book, int chapter, int verse})? _lastRead;
+
   @override
   void initState() {
     super.initState();
@@ -107,6 +111,11 @@ class _BookSelectorState extends State<BookSelector>
     // 비동기로 검색 기록 로드 (UI 차단 방지)
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _loadSearchHistory();
+    });
+    ReadingProgress.last().then((last) {
+      if (!mounted || last == null) return;
+      if (last.book < 0 || last.book >= widget.books.length) return;
+      setState(() => _lastRead = last);
     });
   }
 
@@ -832,6 +841,20 @@ class _BookSelectorState extends State<BookSelector>
                           )
                         : ListView(
                             children: [
+                              if (_lastRead != null &&
+                                  _searchQuery.isEmpty &&
+                                  widget.onDirectNavigate != null)
+                                _ContinueEntry(
+                                  label: languageProvider.isKorean
+                                      ? '${widget.books[_lastRead!.book].getLocalizedFullName(true)} ${_lastRead!.chapter}장'
+                                      : '${widget.books[_lastRead!.book].getLocalizedFullName(false)} ${_lastRead!.chapter}',
+                                  isKorean: languageProvider.isKorean,
+                                  onTap: () => widget.onDirectNavigate!(
+                                    _lastRead!.book,
+                                    _lastRead!.chapter,
+                                    _lastRead!.verse,
+                                  ),
+                                ),
                               if (oldBooks.isNotEmpty) ...[
                                 _SectionTitle(
                                     title: languageProvider.isKorean
@@ -1379,6 +1402,70 @@ class _BookSelectorState extends State<BookSelector>
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 책 목록 위의 이어 읽기 바로가기
+class _ContinueEntry extends StatelessWidget {
+  final String label;
+  final bool isKorean;
+  final VoidCallback onTap;
+  const _ContinueEntry({
+    required this.label,
+    required this.isKorean,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+      child: Material(
+        color: cs.primary.withValues(alpha: 0.07),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(color: cs.primary.withValues(alpha: 0.18)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
+            child: Row(
+              children: [
+                Icon(Icons.auto_stories_outlined, color: cs.primary),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        isKorean ? '이어 읽기' : 'Continue Reading',
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: cs.onSurface.withValues(alpha: 0.6),
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        label,
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: cs.onSurface,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_right, color: cs.primary),
+              ],
+            ),
+          ),
         ),
       ),
     );

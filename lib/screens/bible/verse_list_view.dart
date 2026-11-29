@@ -11,6 +11,7 @@ import '../../providers/highlight_provider.dart';
 import '../../providers/language_provider.dart';
 import '../../providers/font_size_provider.dart';
 import '../../services/bible_subtitle_service.dart';
+import '../../services/reading_progress_service.dart';
 import '../../utils/responsive_utils.dart';
 import '../../widgets/breadcrumb_bar.dart';
 import '../../providers/subscription_provider.dart';
@@ -153,8 +154,33 @@ class _VerseListViewState extends State<VerseListView>
       await Future.delayed(const Duration(milliseconds: 1));
       _measureItemHeight();
       _scrollToSelectedOnce();
+      _checkReadToEnd();
     });
     _loadSwipeHint();
+    _scrollController.addListener(_checkReadToEnd);
+    _saveLastRead();
+  }
+
+  int get _bookIdx =>
+      bibleBooks.indexWhere((b) => b.fullName == widget.book.fullName);
+
+  /// 이어 읽기용 마지막 위치. 단어 검색처럼 장 일부만 받은 화면은 기록하지 않는다.
+  void _saveLastRead() {
+    if (!_canSwipeChapters) return;
+    ReadingProgress.saveLast(_bookIdx, widget.chapter, widget.selectedVerse);
+  }
+
+  bool _markedRead = false;
+
+  /// 마지막 절이 거의 다 보이면 그 장을 읽은 것으로 표시
+  void _checkReadToEnd() {
+    if (_markedRead || !_canSwipeChapters || !_scrollController.hasClients) {
+      return;
+    }
+    final position = _scrollController.position;
+    if (position.pixels < position.maxScrollExtent - 48) return;
+    _markedRead = true;
+    ReadingProgress.markRead(_bookIdx, widget.chapter);
   }
 
   /// 단어 검색 결과처럼 본문을 고정으로 받은 화면에서는 장을 넘기지 않음
@@ -298,6 +324,8 @@ class _VerseListViewState extends State<VerseListView>
     }
 
     if (widget.chapter != oldWidget.chapter) {
+      _markedRead = false;
+      _saveLastRead();
       setState(() {
         _selectedVerse = 1;
         _exitSelectionMode();
@@ -307,6 +335,7 @@ class _VerseListViewState extends State<VerseListView>
 
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _scrollToSelected();
+        _checkReadToEnd();
       });
       return;
     }
@@ -1071,6 +1100,37 @@ class _VerseListViewState extends State<VerseListView>
         // ⭐ 선택 모드에서는 AppBar actions 숨김
         actions: !_isSelectionMode
             ? [
+                ValueListenableBuilder<bool>(
+                  valueListenable: KeepScreenOn.enabled,
+                  builder: (context, on, _) => IconButton(
+                    icon: Icon(
+                      on ? Icons.lightbulb : Icons.lightbulb_outline,
+                      color: on
+                          ? cs.primary
+                          : theme.appBarTheme.iconTheme?.color ?? cs.onSurface,
+                    ),
+                    tooltip: languageProvider.isKorean
+                        ? '화면 항상 켜기'
+                        : 'Keep Screen On',
+                    onPressed: () {
+                      KeepScreenOn.set(!on);
+                      final ko = languageProvider.isKorean;
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(SnackBar(
+                          content: Text(!on
+                              ? (ko
+                                  ? '읽는 동안 화면이 꺼지지 않아요'
+                                  : 'Screen will stay on')
+                              : (ko
+                                  ? '화면 항상 켜기를 껐어요'
+                                  : 'Keep screen on is off')),
+                          duration: const Duration(seconds: 2),
+                          behavior: SnackBarBehavior.floating,
+                        ));
+                    },
+                  ),
+                ),
                 IconButton(
                   icon: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 300),

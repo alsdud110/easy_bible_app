@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../models/bible_data.dart';
 import '../../models/book_intro.dart';
+import '../../services/reading_progress_service.dart';
 import 'book_intro_screen.dart';
 import '../../providers/language_provider.dart';
 import '../../utils/responsive_utils.dart';
@@ -54,7 +55,13 @@ class _ChapterSelectorState extends State<ChapterSelector>
       curve: Curves.easeOutCubic,
     ));
     _animationController.forward();
+    ReadingProgress.readChapters(bibleBooks.indexOf(widget.book)).then((read) {
+      if (mounted) setState(() => _read = read);
+    });
   }
+
+  /// 끝까지 읽은 장 번호
+  Set<int> _read = {};
 
   final _intros = <bool, Future<BookIntro?>>{};
   Future<BookIntro?> _intro(bool english) => _intros.putIfAbsent(
@@ -215,7 +222,11 @@ class _ChapterSelectorState extends State<ChapterSelector>
                         onTap: () => widget.onSelect(i),
                         child: Container(
                           decoration: BoxDecoration(
-                            color: cs.surface,
+                            color: _read.contains(i + 1)
+                                ? Color.alphaBlend(
+                                    cs.primary.withValues(alpha: 0.14),
+                                    cs.surface)
+                                : cs.surface,
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(
                                 color: cs.secondary.withOpacity(0.33)),
@@ -228,16 +239,30 @@ class _ChapterSelectorState extends State<ChapterSelector>
                             ],
                           ),
                           alignment: Alignment.center,
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              '${i + 1}',
-                              style: theme.textTheme.labelLarge?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                fontSize: ResponsiveUtils.bodyFontSize(context),
-                                color: cs.primary,
+                          child: Stack(
+                            fit: StackFit.expand,
+                            alignment: Alignment.center,
+                            children: [
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  '${i + 1}',
+                                  style: theme.textTheme.labelLarge?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize:
+                                        ResponsiveUtils.bodyFontSize(context),
+                                    color: cs.primary,
+                                  ),
+                                ),
                               ),
-                            ),
+                              if (_read.contains(i + 1))
+                                Positioned(
+                                  top: 2,
+                                  right: 3,
+                                  child: Icon(Icons.check_rounded,
+                                      size: 11, color: cs.primary),
+                                ),
+                            ],
                           ),
                         ),
                       ),

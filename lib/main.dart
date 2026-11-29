@@ -25,6 +25,7 @@ import 'services/notification_service.dart';
 import 'services/bible_subtitle_service.dart';
 import 'services/interstitial_ad_manager.dart';
 import 'services/app_version_service.dart';
+import 'services/reading_progress_service.dart';
 import 'widgets/update_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -150,6 +151,8 @@ void main() async {
 
   final favoriteProvider = FavoriteProvider();
   await favoriteProvider.loadFavorites();
+
+  await KeepScreenOn.load();
 
   final highlightProvider = HighlightProvider();
   // HighlightProvider는 생성자에서 자동으로 _loadHighlights() 호출
