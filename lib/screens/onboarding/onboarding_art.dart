@@ -74,29 +74,233 @@ Widget _chip({required Widget child, Color? color, Gradient? gradient}) =>
       child: child,
     );
 
-/// 1. 전체 성경: 왼쪽 한글·오른쪽 영어로 펼친 성경책, 위에 빠른 찾기
-class BibleArt extends StatelessWidget {
+/// 1. 전체 성경: 왼쪽 한글·오른쪽 영어로 펼친 성경책, 위에 빠른 찾기.
+/// 오른쪽 장이 주기적으로 왼쪽으로 넘어간다. 넘어가는 장의 앞면은 오른쪽 장,
+/// 뒷면은 왼쪽 장과 같아서 다 넘긴 모습이 처음과 같아 끊김 없이 반복된다.
+class BibleArt extends StatefulWidget {
   const BibleArt({super.key});
 
-  Widget _page(bool left, Widget child) => Expanded(
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(12, 14, 12, 10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.horizontal(
-              left: Radius.circular(left ? 8 : 0),
-              right: Radius.circular(left ? 0 : 8),
-            ),
-            // 가운데 제본 쪽으로 살짝 어두워진다
-            gradient: LinearGradient(
-              begin: left ? Alignment.centerRight : Alignment.centerLeft,
-              end: left ? Alignment.centerLeft : Alignment.centerRight,
-              colors: const [Color(0xFFE6DFD2), _paper, _paper],
-              stops: const [0, 0.18, 1],
-            ),
+  @override
+  State<BibleArt> createState() => _BibleArtState();
+}
+
+class _BibleArtState extends State<BibleArt>
+    with SingleTickerProviderStateMixin {
+  // 한 주기: 멈춤 → 넘김 → 멈춤
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 4200),
+  );
+  // 손끝으로 천천히 들어 올렸다가, 가운데를 빠르게 지나, 사뿐히 내려앉는 속도
+  late final Animation<double> _flip = CurvedAnimation(
+    parent: _controller,
+    curve: const Interval(0.3, 0.72, curve: Cubic(0.45, 0.05, 0.2, 1.0)),
+  );
+
+  /// 넘어가는 장을 세로 띠로 나눈 수. 띠마다 각도를 조금씩 달리해 종이가 휘게 한다
+  static const _strips = 12;
+
+  // 책 펼친 면의 위치 (_Art 260×260 기준)
+  static const _bookLeft = 18.0;
+  static const _bookTop = 76.0;
+  static const _pageWidth = 112.0;
+  static const _pageHeight = 150.0;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // 시스템 '애니메이션 줄이기'가 켜져 있으면 멈춘 그림으로 둔다
+    if (MediaQuery.of(context).disableAnimations) {
+      _controller.stop();
+      _controller.value = 0;
+    } else if (!_controller.isAnimating) {
+      _controller.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Widget _page(bool left, Widget child) => Container(
+        padding: const EdgeInsets.fromLTRB(12, 14, 12, 10),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.horizontal(
+            left: Radius.circular(left ? 8 : 0),
+            right: Radius.circular(left ? 0 : 8),
           ),
-          child: child,
+          // 가운데 제본 쪽으로 살짝 어두워진다
+          gradient: LinearGradient(
+            begin: left ? Alignment.centerRight : Alignment.centerLeft,
+            end: left ? Alignment.centerLeft : Alignment.centerRight,
+            colors: const [Color(0xFFE6DFD2), _paper, _paper],
+            stops: const [0, 0.18, 1],
+          ),
+        ),
+        child: child,
+      );
+
+  Widget _leftPage() => _page(
+        true,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('요한복음 3장', style: _label(_accent)),
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.all(3),
+              decoration: BoxDecoration(
+                color: _accent.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(3),
+              ),
+              child: Text(
+                keepWords('16 하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니'),
+                style: _verse(_ink, 7),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 3),
+              child: Text(keepWords('17 하나님이 그 아들을 세상에 보내신 것은'),
+                  style: _verse(_ink, 7)),
+            ),
+          ],
         ),
       );
+
+  Widget _rightPage() => _page(
+        false,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('JOHN 3', style: _label(_accent)),
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.all(3),
+              child: Text(
+                '16 For God so loved the world, that he gave his only '
+                'begotten Son',
+                style: _verse(_ink, 7),
+              ),
+            ),
+          ],
+        ),
+      );
+
+  /// 넘김 진행 t(0~1)에서 띠마다의 각도. 0 = 오른쪽에 펼침, π = 왼쪽에 펼침.
+  /// 들어 올릴 때는 바깥 가장자리가 앞서고(손끝으로 집어 넘기듯),
+  /// 내려앉을 때는 가장자리가 살짝 뒤처져(공기에 받치듯) 종이가 휜다.
+  List<double> _stripAngles(double t) {
+    final curl = 1.3 * math.sin(math.pi * t) * (1 - 1.5 * t);
+    return [
+      for (var i = 0; i < _strips; i++)
+        (math.pi * t + curl * ((i + 0.5) / _strips - 0.5))
+            .clamp(0.0, math.pi)
+            .toDouble(),
+    ];
+  }
+
+  /// 띠 하나: [content]에서 제본선으로부터 [from]만큼 떨어진 곳을 잘라 보인다
+  Widget _slice(Widget content, double from, double width) => SizedBox(
+        width: width,
+        height: _pageHeight,
+        child: ClipRect(
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned(
+                left: -from,
+                top: 0,
+                width: _pageWidth,
+                height: _pageHeight,
+                child: content,
+              ),
+            ],
+          ),
+        ),
+      );
+
+  /// 넘어가는 장. 띠들을 이어 붙여 휘어진 종이를 만든다.
+  /// 띠가 90°를 넘으면 뒷면(왼쪽 장을 좌우 반전한 것)을 보인다.
+  Widget _turningPage(double t) {
+    final angles = _stripAngles(t);
+    const w = _pageWidth / _strips;
+    final front = _rightPage();
+    final back = Transform(
+      alignment: Alignment.center,
+      transform: Matrix4.diagonal3Values(-1, 1, 1),
+      child: _leftPage(),
+    );
+
+    final strips = <Widget>[];
+    var x = 0.0, z = 0.0;
+    for (var i = 0; i < _strips; i++) {
+      final a = angles[i];
+      final isBack = a > math.pi / 2;
+      // 세워질수록 빛을 덜 받아 어두워진다
+      final shade = 0.16 * math.sin(a);
+      strips.add(
+        Transform(
+          alignment: Alignment.centerLeft,
+          transform: Matrix4.identity()
+            ..setEntry(3, 2, 0.0016) // 원근감
+            ..translateByDouble(x, 0.0, z, 1.0)
+            ..rotateY(a),
+          child: Stack(
+            children: [
+              // 띠 사이 틈이 보이지 않게 살짝 겹친다
+              _slice(isBack ? back : front, i * w, w + 0.8),
+              Positioned.fill(
+                child: ColoredBox(
+                  color: Colors.black.withValues(alpha: shade),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+      x += w * math.cos(a);
+      z -= w * math.sin(a); // 음수 = 보는 사람 쪽으로 들림
+    }
+
+    return Stack(clipBehavior: Clip.none, children: strips);
+  }
+
+  /// 넘어가는 장이 아래 장에 드리우는 그림자. 들린 쪽 장의 제본선 가까이에 진다
+  Widget _castShadow(double t) {
+    final strength = 0.2 * math.sin(math.pi * t);
+    // 장이 덮고 있는 폭만큼 그림자가 퍼진다
+    final reach = (math.cos(math.pi * t).abs() * 0.9 + 0.1).clamp(0.1, 1.0);
+    final onRight = t < 0.5;
+    return Row(
+      children: [
+        for (final right in [false, true])
+          Expanded(
+            child: right == onRight
+                ? DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: right
+                            ? Alignment.centerLeft
+                            : Alignment.centerRight,
+                        end: right
+                            ? Alignment.centerRight
+                            : Alignment.centerLeft,
+                        colors: [
+                          Colors.black.withValues(alpha: strength),
+                          Colors.black.withValues(alpha: 0),
+                        ],
+                        stops: [0, reach],
+                      ),
+                    ),
+                  )
+                : const SizedBox.shrink(),
+          ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) => _Art([
@@ -115,59 +319,44 @@ class BibleArt extends StatelessWidget {
           ),
         ),
         Positioned(
-          left: 18,
-          right: 18,
-          top: 76,
-          height: 150,
+          left: _bookLeft,
+          top: _bookTop,
+          width: _pageWidth * 2,
+          height: _pageHeight,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _page(
-                true,
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('요한복음 3장', style: _label(_accent)),
-                    const SizedBox(height: 8),
-                    Container(
-                      padding: const EdgeInsets.all(3),
-                      decoration: BoxDecoration(
-                        color: _accent.withValues(alpha: 0.08),
-                        borderRadius: BorderRadius.circular(3),
-                      ),
-                      child: Text(
-                        keepWords('16 하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니'),
-                        style: _verse(_ink, 7),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 3),
-                      child: Text(keepWords('17 하나님이 그 아들을 세상에 보내신 것은'),
-                          style: _verse(_ink, 7)),
-                    ),
-                  ],
-                ),
-              ),
-              _page(
-                false,
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('JOHN 3', style: _label(_accent)),
-                    const SizedBox(height: 8),
-                    Padding(
-                      padding: const EdgeInsets.all(3),
-                      child: Text(
-                        '16 For God so loved the world, that he gave his only '
-                        'begotten Son',
-                        style: _verse(_ink, 7),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              Expanded(child: _leftPage()),
+              Expanded(child: _rightPage()),
             ],
+          ),
+        ),
+        // 아래 장에 지는 그림자
+        Positioned(
+          left: _bookLeft,
+          top: _bookTop,
+          width: _pageWidth * 2,
+          height: _pageHeight,
+          child: IgnorePointer(
+            child: AnimatedBuilder(
+              animation: _flip,
+              builder: (context, _) => _flip.value == 0 || _flip.value == 1
+                  ? const SizedBox.shrink()
+                  : _castShadow(_flip.value),
+            ),
+          ),
+        ),
+        // 넘어가는 장
+        Positioned(
+          left: _bookLeft + _pageWidth,
+          top: _bookTop,
+          width: _pageWidth,
+          height: _pageHeight,
+          child: AnimatedBuilder(
+            animation: _flip,
+            builder: (context, _) => _flip.value == 0 || _flip.value == 1
+                ? const SizedBox.shrink()
+                : _turningPage(_flip.value),
           ),
         ),
         // 가름끈
@@ -345,8 +534,8 @@ class _RingPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 7
       ..strokeCap = StrokeCap.round;
-    canvas.drawArc(rect, 0, math.pi * 2, false,
-        p..color = _accent.withValues(alpha: 0.1));
+    canvas.drawArc(
+        rect, 0, math.pi * 2, false, p..color = _accent.withValues(alpha: 0.1));
     canvas.drawArc(
         rect, -math.pi / 2, math.pi * 2 * value, false, p..color = _accent);
   }
@@ -355,47 +544,109 @@ class _RingPainter extends CustomPainter {
   bool shouldRepaint(_RingPainter old) => old.value != value;
 }
 
-/// 3. 오늘의 말씀 카드: 실제 공유 카드 세 장을 부채꼴로
-class VerseCardArt extends StatelessWidget {
+/// 3. 오늘의 말씀 카드: 실제 공유 카드 세 장을 부채꼴로.
+/// 페이지가 보이면 왼쪽 → 오른쪽 → 가운데 순으로 한 장씩 튀어나온다.
+class VerseCardArt extends StatefulWidget {
   const VerseCardArt({super.key});
 
   @override
+  State<VerseCardArt> createState() => _VerseCardArtState();
+}
+
+class _VerseCardArtState extends State<VerseCardArt>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2100),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    // 페이지 넘김이 끝날 즈음 시작
+    Future.delayed(const Duration(milliseconds: 250), () {
+      if (!mounted) return;
+      if (MediaQuery.of(context).disableAnimations) {
+        _controller.value = 1;
+      } else {
+        _controller.forward();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    Widget card(CardLayoutType type, double angle, double dx) =>
-        Transform.translate(
-          offset: Offset(dx, 0),
-          child: Transform.rotate(
-            angle: angle,
-            child: Container(
-              width: 128,
-              height: 160,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                boxShadow: _shadow,
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: FittedBox(
-                child: BibleCardDesign(
-                  type: type,
-                  verse: '여호와는 나의 목자시니 내게 부족함이 없으리로다',
-                  reference: '시편 23:1',
-                  shareTitle: '오늘의 말씀',
-                ),
+    // order번째 카드의 진행도 (0~1). 카드마다 시작을 늦춘다
+    Animation<double> step(int order) => CurvedAnimation(
+          parent: _controller,
+          curve:
+              Interval(order * 0.22, order * 0.22 + 0.56, curve: Curves.linear),
+        );
+
+    Widget card(CardLayoutType type, double angle, double dx, int order,
+        String verse, String reference) {
+      final t = step(order);
+      return AnimatedBuilder(
+        animation: t,
+        builder: (context, child) {
+          final v = t.value;
+          // 가운데서 작게 튀어나와 살짝 커졌다가 제자리로
+          final pop = Curves.easeOutBack.transform(v);
+          final spread = Curves.easeOutCubic.transform(v);
+          return Opacity(
+            opacity: (v * 3).clamp(0.0, 1.0),
+            child: Transform.translate(
+              offset: Offset(dx * spread, 18 * (1 - spread)),
+              child: Transform.rotate(
+                angle: angle * spread,
+                child: Transform.scale(scale: 0.4 + 0.6 * pop, child: child),
               ),
             ),
-          ),
-        );
+          );
+        },
+        child: _cardBody(type, verse, reference),
+      );
+    }
+
     return MediaQuery.withNoTextScaling(
       child: Stack(
         alignment: Alignment.center,
         children: [
-          card(CardLayoutType.sage, -0.2, -62),
-          card(CardLayoutType.night, 0.2, 62),
-          card(CardLayoutType.paper, 0, 0),
+          card(CardLayoutType.sage, -0.2, -62, 0,
+              '내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라', '빌립보서 4:13'),
+          card(CardLayoutType.night, 0.2, 62, 1,
+              '수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라', '마태복음 11:28'),
+          card(CardLayoutType.paper, 0, 0, 2, '여호와는 나의 목자시니 내게 부족함이 없으리로다',
+              '시편 23:1'),
         ],
       ),
     );
   }
+
+  Widget _cardBody(CardLayoutType type, String verse, String reference) =>
+      Container(
+        width: 128,
+        height: 160,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          boxShadow: _shadow,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: FittedBox(
+          child: BibleCardDesign(
+            type: type,
+            verse: verse,
+            reference: reference,
+            shareTitle: '오늘의 말씀',
+          ),
+        ),
+      );
 }
 
 /// 4. 묵상과 기록: 형광펜 칠한 구절 위에 테이프로 붙인 메모지
