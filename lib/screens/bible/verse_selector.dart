@@ -60,11 +60,18 @@ class _VerseSelectorState extends State<VerseSelector>
     _animationController.forward();
   }
 
+  /// 직전 언어. 언어가 실제로 바뀔 때만 등장 애니메이션을 다시 돌린다.
+  /// (부모가 다시 그려질 때마다 돌리면 다른 화면에서 돌아올 때도 재생된다)
+  bool? _wasKorean;
+
   @override
-  void didUpdateWidget(covariant VerseSelector oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // 언어가 변경되면 애니메이션 재실행
-    _animationController.forward(from: 0);
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final isKorean = context.watch<LanguageProvider>().isKorean;
+    if (_wasKorean != null && _wasKorean != isKorean) {
+      _animationController.forward(from: 0);
+    }
+    _wasKorean = isKorean;
   }
 
   @override
@@ -142,13 +149,16 @@ class _VerseSelectorState extends State<VerseSelector>
                     onTap: widget.onGoHome,
                   ),
                   BreadcrumbItem(
-                    label: widget.book.getLocalizedFullName(languageProvider.isKorean),
+                    label: widget.book
+                        .getLocalizedFullName(languageProvider.isKorean),
                     onTap: () {
                       widget.onBack();
                     },
                   ),
                   BreadcrumbItem(
-                    label: languageProvider.isKorean ? '${widget.chapter}장' : 'Ch ${widget.chapter}',
+                    label: languageProvider.isKorean
+                        ? '${widget.chapter}장'
+                        : 'Ch ${widget.chapter}',
                     onTap: () {},
                     isActive: true,
                   ),
