@@ -74,6 +74,10 @@ android {
     buildTypes {
         release {
             signingConfig signingConfigs.release
+            // R8 코드 축소 + 안 쓰는 리소스 제거 (Play 권장: 메모리·성능 개선)
+            // 이름으로만 참조하는 리소스는 res/raw/keep.xml 에서 보존한다
+            minifyEnabled true
+            shrinkResources true
         }
     }
     
@@ -91,4 +95,6 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+    // MainActivity 의 WindowCompat (edge-to-edge)
+    implementation "androidx.core:core-ktx:1.13.1"
 }

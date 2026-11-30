@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- shrinkResources 가 지우지 않도록 보존할 리소스.
+     알림 아이콘은 Dart 코드에서 '@mipmap/ic_launcher' 문자열로만 참조한다 (notification_service.dart). -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@mipmap/ic_launcher,@drawable/android12splash,@drawable/launch_background" />
