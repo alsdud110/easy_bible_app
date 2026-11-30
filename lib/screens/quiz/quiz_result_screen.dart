@@ -1,4 +1,5 @@
 import '../../widgets/themed_lottie.dart';
+import '../../widgets/attention_glow.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:lottie/lottie.dart';
@@ -227,7 +228,10 @@ class _QuizResultScreenState extends State<QuizResultScreen>
                 style: TextStyle(
                   fontSize: ResponsiveUtils.bodyFontSize(context),
                   fontWeight: FontWeight.w600,
-                  color: Theme.of(context).colorScheme.onPrimary.withValues(alpha: 0.85),
+                  color: Theme.of(context)
+                      .colorScheme
+                      .onPrimary
+                      .withValues(alpha: 0.85),
                 ),
               ),
             ),
@@ -450,7 +454,8 @@ class _QuizResultScreenState extends State<QuizResultScreen>
         SizedBox(
           height: 56,
           width: double.infinity,
-          child: ElevatedButton(
+          child: AttentionGlow(
+              child: ElevatedButton(
             onPressed: () async {
               await provider.restartQuiz();
               if (context.mounted) {
@@ -477,7 +482,7 @@ class _QuizResultScreenState extends State<QuizResultScreen>
                 letterSpacing: 0,
               ),
             ),
-          ),
+          )),
         ),
         const SizedBox(height: 12),
         // 홈으로
@@ -664,4 +669,3 @@ class _DifficultyStatRow extends StatelessWidget {
     );
   }
 }
-

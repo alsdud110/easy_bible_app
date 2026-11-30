@@ -1,5 +1,6 @@
 import '../../widgets/themed_lottie.dart';
 import 'package:flutter/material.dart';
+import '../../widgets/attention_glow.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lottie/lottie.dart';
@@ -273,7 +274,8 @@ class _PlanStartScreenState extends State<PlanStartScreen>
               const SizedBox(height: 32),
               SizedBox(
                 width: double.infinity,
-                child: ElevatedButton(
+                child: AttentionGlow(
+                    child: ElevatedButton(
                   onPressed: () {
                     Navigator.of(context).pop(); // 다이얼로그 닫기
                     _navigateToDayScreen();
@@ -294,7 +296,7 @@ class _PlanStartScreenState extends State<PlanStartScreen>
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                ),
+                )),
               ),
             ],
           ),
@@ -355,47 +357,47 @@ class _PlanStartScreenState extends State<PlanStartScreen>
                     return Stack(
                       children: [
                         Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.all(padding),
-                      decoration: BoxDecoration(
-                        color: cs.surface,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: cs.outlineVariant),
-                      ),
-                      child: Column(
-                        children: [
-                          Icon(
-                            Icons.auto_stories_outlined,
-                            size: iconSize,
-                            color: cs.onSurfaceVariant,
+                          width: double.infinity,
+                          padding: EdgeInsets.all(padding),
+                          decoration: BoxDecoration(
+                            color: cs.surface,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: cs.outlineVariant),
                           ),
-                          const SizedBox(height: 12),
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              widget.planType.title,
-                              style: TextStyle(
-                                fontSize: titleFontSize + 2,
-                                color: cs.onSurface,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              '하루하루 성경을 읽으며\n말씀과 함께하는 ${widget.planType.totalDays}일',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: bodyFontSize,
+                          child: Column(
+                            children: [
+                              Icon(
+                                Icons.auto_stories_outlined,
+                                size: iconSize,
                                 color: cs.onSurfaceVariant,
-                                height: 1.5,
                               ),
-                            ),
+                              const SizedBox(height: 12),
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  widget.planType.title,
+                                  style: TextStyle(
+                                    fontSize: titleFontSize + 2,
+                                    color: cs.onSurface,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  '하루하루 성경을 읽으며\n말씀과 함께하는 ${widget.planType.totalDays}일',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: bodyFontSize,
+                                    color: cs.onSurfaceVariant,
+                                    height: 1.5,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
                         ),
                         Positioned(
                           top: 0,
@@ -444,12 +446,13 @@ class _PlanStartScreenState extends State<PlanStartScreen>
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
-                              borderSide:
-                                  BorderSide(color: cs.outline.withOpacity(0.5)),
+                              borderSide: BorderSide(
+                                  color: cs.outline.withOpacity(0.5)),
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide(color: cs.primary, width: 2),
+                              borderSide:
+                                  BorderSide(color: cs.primary, width: 2),
                             ),
                             contentPadding: const EdgeInsets.symmetric(
                               horizontal: 16,
@@ -557,25 +560,28 @@ class _PlanStartScreenState extends State<PlanStartScreen>
                       children: [
                         SizedBox(
                           width: double.infinity,
-                          child: ElevatedButton(
-                            onPressed: _startPlan,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: cs.primary,
-                              foregroundColor: cs.onPrimary,
-                              padding: const EdgeInsets.symmetric(vertical: 14),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
+                          child: AttentionGlow(
+                            child: ElevatedButton(
+                              onPressed: _startPlan,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: cs.primary,
+                                foregroundColor: cs.onPrimary,
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 14),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                elevation: 0,
+                                shadowColor: Colors.transparent,
                               ),
-                              elevation: 0,
-                              shadowColor: Colors.transparent,
-                            ),
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                '시작하기',
-                                style: TextStyle(
-                                  fontSize: buttonFontSize,
-                                  fontWeight: FontWeight.w600,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  '시작하기',
+                                  style: TextStyle(
+                                    fontSize: buttonFontSize,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
                               ),
                             ),
@@ -946,7 +952,8 @@ class _CustomTimePickerDialogState extends State<_CustomTimePickerDialog> {
             // 저장 버튼
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(
+              child: AttentionGlow(
+                  child: ElevatedButton(
                 onPressed: () {
                   Navigator.of(context).pop({
                     'time':
@@ -970,7 +977,7 @@ class _CustomTimePickerDialogState extends State<_CustomTimePickerDialog> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-              ),
+              )),
             ),
           ],
         ),

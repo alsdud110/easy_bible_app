@@ -1,3 +1,4 @@
+import 'attention_glow.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../services/app_version_service.dart';
@@ -106,10 +107,11 @@ class UpdateDialog extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     height: 48,
-                    child: ElevatedButton(
+                    child: AttentionGlow(
+                        child: ElevatedButton(
                       onPressed: () => _launchStore(context),
                       child: const Text('업데이트'),
-                    ),
+                    )),
                   )
                 else
                   Row(
@@ -127,13 +129,14 @@ class UpdateDialog extends StatelessWidget {
                       Expanded(
                         child: SizedBox(
                           height: 48,
-                          child: ElevatedButton(
+                          child: AttentionGlow(
+                              child: ElevatedButton(
                             onPressed: () {
                               Navigator.of(context).pop();
                               _launchStore(context);
                             },
                             child: const Text('업데이트'),
-                          ),
+                          )),
                         ),
                       ),
                     ],

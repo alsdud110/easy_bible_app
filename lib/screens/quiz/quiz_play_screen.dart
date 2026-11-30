@@ -1,3 +1,4 @@
+import '../../widgets/attention_glow.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:lottie/lottie.dart';
@@ -658,7 +659,8 @@ class _QuizPlayScreenState extends State<QuizPlayScreen>
         child: SizedBox(
           width: double.infinity,
           height: 54,
-          child: ElevatedButton(
+          child: AttentionGlow(
+              child: ElevatedButton(
             onPressed: () => _handleNext(context),
             style: ElevatedButton.styleFrom(
               backgroundColor: cs.primary,
@@ -680,7 +682,7 @@ class _QuizPlayScreenState extends State<QuizPlayScreen>
                 ),
               ),
             ),
-          ),
+          )),
         ),
       ),
     );

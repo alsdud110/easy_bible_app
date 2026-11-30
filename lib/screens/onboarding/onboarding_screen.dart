@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'onboarding_art.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../utils/responsive_utils.dart';
+import '../../widgets/attention_glow.dart';
 
 class OnboardingScreen extends StatefulWidget {
   final VoidCallback onComplete;
@@ -195,44 +196,45 @@ class _OnboardingScreenState extends State<OnboardingScreen>
             // 하단 버튼
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 300),
-                width: double.infinity,
-                height: 52,
+              child: AttentionGlow(
                 // 모든 페이지에서 같은 주 버튼(버건디). 페이지마다 색을 바꾸지 않는다
-                decoration: BoxDecoration(
+                child: Material(
                   color: theme.colorScheme.primary,
                   borderRadius: BorderRadius.circular(10),
-                ),
-                child: Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    onTap: _nextPage,
-                    borderRadius: BorderRadius.circular(10),
-                    child: Center(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              _currentPage < _pages.length - 1 ? '다음' : '시작하기',
-                              style: TextStyle(
-                                fontSize: ResponsiveUtils.buttonFontSize(context),
-                                fontWeight: FontWeight.w600,
-                                color: theme.colorScheme.onPrimary,
+                  child: SizedBox(
+                    width: double.infinity,
+                    height: 52,
+                    child: InkWell(
+                      onTap: _nextPage,
+                      borderRadius: BorderRadius.circular(10),
+                      child: Center(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                _currentPage < _pages.length - 1
+                                    ? '다음'
+                                    : '시작하기',
+                                style: TextStyle(
+                                  fontSize:
+                                      ResponsiveUtils.buttonFontSize(context),
+                                  fontWeight: FontWeight.w600,
+                                  color: theme.colorScheme.onPrimary,
+                                ),
                               ),
                             ),
-                          ),
-                          const SizedBox(width: 8),
-                          Icon(
-                            _currentPage < _pages.length - 1
-                                ? Icons.arrow_forward_rounded
-                                : Icons.check_rounded,
-                            color: theme.colorScheme.onPrimary,
-                            size: 20,
-                          ),
-                        ],
+                            const SizedBox(width: 8),
+                            Icon(
+                              _currentPage < _pages.length - 1
+                                  ? Icons.arrow_forward_rounded
+                                  : Icons.check_rounded,
+                              color: theme.colorScheme.onPrimary,
+                              size: 20,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -288,31 +290,32 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   child: page.art != null
                       ? SizedBox(width: 260, height: 260, child: page.art)
                       : page.lottieAsset != null
-                      ? SizedBox(
-                          width: 260,
-                          height: 260,
-                          child: Center(
-                            child: ThemedLottie.asset(
-                              page.lottieAsset!,
-                              width: page.lottieSize ?? 240,
-                              height: page.lottieSize ?? 240,
-                              fit: BoxFit.contain,
+                          ? SizedBox(
+                              width: 260,
+                              height: 260,
+                              child: Center(
+                                child: ThemedLottie.asset(
+                                  page.lottieAsset!,
+                                  width: page.lottieSize ?? 240,
+                                  height: page.lottieSize ?? 240,
+                                  fit: BoxFit.contain,
+                                ),
+                              ),
+                            )
+                          : Container(
+                              width: 160,
+                              height: 160,
+                              decoration: BoxDecoration(
+                                color:
+                                    theme.colorScheme.surfaceContainerHighest,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                page.icon,
+                                size: 80,
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
                             ),
-                          ),
-                        )
-                      : Container(
-                          width: 160,
-                          height: 160,
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.surfaceContainerHighest,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            page.icon,
-                            size: 80,
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
                 ),
 
                 const SizedBox(height: 32),
@@ -368,7 +371,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       style: theme.textTheme.bodyLarge?.copyWith(
                         fontSize: ResponsiveUtils.bodyFontSize(context),
                         height: 1.6,
-                        color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                        color:
+                            theme.colorScheme.onSurface.withValues(alpha: 0.7),
                       ),
                       textAlign: TextAlign.center,
                     ),

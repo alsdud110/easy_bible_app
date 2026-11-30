@@ -1,6 +1,7 @@
 import 'package:easy_bible_app/screens/todayVerseCard/today_verse_card.dart';
 import 'package:easy_bible_app/screens/favorite/favorite_list_screen.dart';
 import 'package:flutter/material.dart';
+import '../widgets/attention_glow.dart';
 import 'package:provider/provider.dart';
 import '../widgets/custom_drawer.dart';
 import '../widgets/ribbon_mark.dart';
@@ -211,7 +212,8 @@ class _TodayReadingCard extends StatelessWidget {
     final type = plan.planType;
     final day = plan.nextDay;
     final readings = type.readings;
-    final range = day - 1 < readings.length ? readings[day - 1].join(' · ') : '';
+    final range =
+        day - 1 < readings.length ? readings[day - 1].join(' · ') : '';
     final done = plan.completedDays.length;
     final otherCount = provider.plans.length - 1;
 
@@ -281,22 +283,24 @@ class _TodayReadingCard extends StatelessWidget {
                 const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
-                  child: FilledButton(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => buildPlanDayScreen(type),
+                  child: AttentionGlow(
+                    child: FilledButton(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => buildPlanDayScreen(type),
+                        ),
                       ),
-                    ),
-                    style: FilledButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
+                      style: FilledButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                       ),
-                    ),
-                    child: const Text(
-                      '이어서 읽기',
-                      style:
-                          TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                      child: const Text(
+                        '이어서 읽기',
+                        style: TextStyle(
+                            fontSize: 15, fontWeight: FontWeight.w600),
+                      ),
                     ),
                   ),
                 ),
@@ -363,17 +367,19 @@ class _StartPlanCard extends StatelessWidget {
           const SizedBox(height: 16),
           SizedBox(
             width: double.infinity,
-            child: FilledButton(
-              onPressed: () => _showPlanBottomSheet(context),
-              style: FilledButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+            child: AttentionGlow(
+              child: FilledButton(
+                onPressed: () => _showPlanBottomSheet(context),
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
-              ),
-              child: const Text(
-                '플랜 고르기',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                child: const Text(
+                  '플랜 고르기',
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                ),
               ),
             ),
           ),
@@ -643,146 +649,148 @@ class _PlanOption extends StatelessWidget {
     return Opacity(
       opacity: isAvailable ? 1.0 : 0.55,
       child: Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () {
-          if (!isAvailable) {
-            showPlanComingSoon(context, planType);
-            return;
-          }
-          Navigator.pop(context);
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () {
+            if (!isAvailable) {
+              showPlanComingSoon(context, planType);
+              return;
+            }
+            Navigator.pop(context);
 
-          final Widget page = hasPlan
-              ? buildPlanDayScreen(planType)
-              : PlanStartScreen(planType: planType);
+            final Widget page = hasPlan
+                ? buildPlanDayScreen(planType)
+                : PlanStartScreen(planType: planType);
 
-          Navigator.of(context).push(
-            MaterialPageRoute(builder: (context) => page),
-          );
-        },
-        borderRadius: BorderRadius.circular(16),
-        child: Ink(
-          decoration: BoxDecoration(
-            color: hasPlan ? cs.surface : cs.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: hasPlan ? cs.outline : cs.outlineVariant,
-            ),
-          ),
-          child: Stack(
-            children: [
-              // 진행 중인 플랜에만 가름끈
-              if (hasPlan)
-                const Positioned(
-                  top: 0,
-                  right: 48,
-                  child: RibbonMark(width: 10, height: 22),
-                ),
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-            children: [
-              // 아이콘 (나머지 모서리: 16 - 16 패딩 → 최소값 8)
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: hasPlan ? cs.surfaceContainerHighest : cs.surface,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Center(
-                  child: PlanPaceIcon(
-                      planType: planType, color: cs.onSurfaceVariant),
-                ),
+            Navigator.of(context).push(
+              MaterialPageRoute(builder: (context) => page),
+            );
+          },
+          borderRadius: BorderRadius.circular(16),
+          child: Ink(
+            decoration: BoxDecoration(
+              color: hasPlan ? cs.surface : cs.surfaceContainerHighest,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: hasPlan ? cs.outline : cs.outlineVariant,
               ),
-              const SizedBox(width: 16),
-              // 텍스트
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          title,
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w500,
-                            color: cs.onSurface,
-                          ),
+            ),
+            child: Stack(
+              children: [
+                // 진행 중인 플랜에만 가름끈
+                if (hasPlan)
+                  const Positioned(
+                    top: 0,
+                    right: 48,
+                    child: RibbonMark(width: 10, height: 22),
+                  ),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      // 아이콘 (나머지 모서리: 16 - 16 패딩 → 최소값 8)
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color:
+                              hasPlan ? cs.surfaceContainerHighest : cs.surface,
+                          borderRadius: BorderRadius.circular(10),
                         ),
-                        if (hasPlan || !isAvailable) ...[
-                          const SizedBox(width: 8),
-                          Text(
-                            isAvailable ? '진행 중' : '준비 중',
-                            style: TextStyle(
-                              color: isAvailable
-                                  ? cs.primary
-                                  : cs.onSurfaceVariant,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      description,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: cs.onSurfaceVariant,
+                        child: Center(
+                          child: PlanPaceIcon(
+                              planType: planType, color: cs.onSurfaceVariant),
+                        ),
                       ),
-                    ),
-                    if (hasPlan && progress > 0) ...[
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(4),
-                              child: LinearProgressIndicator(
-                                value: progress / 100,
-                                backgroundColor: cs.surfaceContainerHighest,
-                                valueColor:
-                                    AlwaysStoppedAnimation<Color>(cs.primary),
-                                minHeight: 4,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Text(
-                            '${progress.toInt()}%',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
-                              color: cs.onSurfaceVariant,
-                              fontFeatures: const [
-                                FontFeature.tabularFigures()
+                      const SizedBox(width: 16),
+                      // 텍스트
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Text(
+                                  title,
+                                  style: TextStyle(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w500,
+                                    color: cs.onSurface,
+                                  ),
+                                ),
+                                if (hasPlan || !isAvailable) ...[
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    isAvailable ? '진행 중' : '준비 중',
+                                    style: TextStyle(
+                                      color: isAvailable
+                                          ? cs.primary
+                                          : cs.onSurfaceVariant,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
                               ],
                             ),
-                          ),
-                        ],
+                            const SizedBox(height: 4),
+                            Text(
+                              description,
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: cs.onSurfaceVariant,
+                              ),
+                            ),
+                            if (hasPlan && progress > 0) ...[
+                              const SizedBox(height: 8),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(4),
+                                      child: LinearProgressIndicator(
+                                        value: progress / 100,
+                                        backgroundColor:
+                                            cs.surfaceContainerHighest,
+                                        valueColor:
+                                            AlwaysStoppedAnimation<Color>(
+                                                cs.primary),
+                                        minHeight: 4,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Text(
+                                    '${progress.toInt()}%',
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w500,
+                                      color: cs.onSurfaceVariant,
+                                      fontFeatures: const [
+                                        FontFeature.tabularFigures()
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                      // 화살표
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        color: cs.onSurfaceVariant,
+                        size: 22,
                       ),
                     ],
-                  ],
+                  ),
                 ),
-              ),
-              // 화살표
-              Icon(
-                Icons.chevron_right_rounded,
-                color: cs.onSurfaceVariant,
-                size: 22,
-              ),
-            ],
-          ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
       ),
     );
   }
 }
-

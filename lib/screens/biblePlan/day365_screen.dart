@@ -1,4 +1,5 @@
 import '../../widgets/themed_lottie.dart';
+import '../../widgets/attention_glow.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -551,13 +552,13 @@ class _Day365ScreenState extends State<Day365Screen>
                                     ),
                                     decoration: BoxDecoration(
                                       // 지금 읽을 날만 버건디, 완료/잠김은 조용한 면
-                                        color: !isCompleted && canAccess
-                                            ? cs.primary
-                                            : isCompleted
-                                              ? CommonColors.success.withOpacity(0.15)
+                                      color: !isCompleted && canAccess
+                                          ? cs.primary
+                                          : isCompleted
+                                              ? CommonColors.success
+                                                  .withOpacity(0.15)
                                               : cs.surfaceContainerHighest,
                                       borderRadius: BorderRadius.circular(8),
-                                      
                                     ),
                                     child: FittedBox(
                                       fit: BoxFit.scaleDown,
@@ -566,12 +567,14 @@ class _Day365ScreenState extends State<Day365Screen>
                                         style:
                                             theme.textTheme.bodyLarge?.copyWith(
                                           fontWeight: FontWeight.w600,
-                                          fontSize: ResponsiveUtils.buttonFontSize(context),
+                                          fontSize:
+                                              ResponsiveUtils.buttonFontSize(
+                                                  context),
                                           color: !isCompleted && canAccess
-                                                ? cs.onPrimary
-                                                : isCompleted
-                                                    ? CommonColors.success
-                                                    : cs.onSurfaceVariant,
+                                              ? cs.onPrimary
+                                              : isCompleted
+                                                  ? CommonColors.success
+                                                  : cs.onSurfaceVariant,
                                         ),
                                       ),
                                     ),
@@ -582,9 +585,11 @@ class _Day365ScreenState extends State<Day365Screen>
                                       fit: BoxFit.scaleDown,
                                       child: Text(
                                         prettyRangeLabel(rangeLabel),
-                                        style:
-                                            theme.textTheme.bodyMedium?.copyWith(
-                                          fontSize: ResponsiveUtils.bodyFontSize(context),
+                                        style: theme.textTheme.bodyMedium
+                                            ?.copyWith(
+                                          fontSize:
+                                              ResponsiveUtils.bodyFontSize(
+                                                  context),
                                           color: canAccess
                                               ? cs.onSurface
                                               : cs.onSurface.withOpacity(0.5),
@@ -1002,7 +1007,8 @@ class _NotificationTimeDialogState extends State<_NotificationTimeDialog> {
             // 저장 버튼
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(
+              child: AttentionGlow(
+                  child: ElevatedButton(
                 onPressed: () {
                   Navigator.of(context).pop({
                     'time':
@@ -1028,7 +1034,7 @@ class _NotificationTimeDialogState extends State<_NotificationTimeDialog> {
                     ),
                   ),
                 ),
-              ),
+              )),
             ),
           ],
         ),

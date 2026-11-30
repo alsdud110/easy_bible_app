@@ -1,3 +1,4 @@
+import '../widgets/attention_glow.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/language_provider.dart';
@@ -83,7 +84,8 @@ class _PremiumLanguageSheet extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 height: 52,
-                child: ElevatedButton(
+                child: AttentionGlow(
+                    child: ElevatedButton(
                   onPressed: () {
                     Navigator.of(context).pop();
                     Navigator.of(context).push(
@@ -93,7 +95,7 @@ class _PremiumLanguageSheet extends StatelessWidget {
                     );
                   },
                   child: const Text('프리미엄 알아보기'),
-                ),
+                )),
               ),
               const SizedBox(height: 4),
               Center(

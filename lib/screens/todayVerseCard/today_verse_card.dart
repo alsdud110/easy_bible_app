@@ -2,6 +2,7 @@ import 'package:easy_bible_app/utils/keep_words.dart';
 import '../../widgets/themed_lottie.dart';
 import 'dart:math';
 
+import '../../widgets/attention_glow.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart'; // ← RenderRepaintBoundary 타입
 import 'package:shared_preferences/shared_preferences.dart';
@@ -210,7 +211,8 @@ class _TodayVerseCardState extends State<TodayVerseCard>
                       const SizedBox(height: 18),
                       Align(
                         alignment: Alignment.center,
-                        child: ElevatedButton(
+                        child: AttentionGlow(
+                            child: ElevatedButton(
                           onPressed: () async {
                             Navigator.of(context).pop();
                             await _fadeCtrl.reverse();
@@ -245,7 +247,8 @@ class _TodayVerseCardState extends State<TodayVerseCard>
                           style: ElevatedButton.styleFrom(
                             backgroundColor:
                                 Theme.of(context).colorScheme.primary,
-                            foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                            foregroundColor:
+                                Theme.of(context).colorScheme.onPrimary,
                             padding: const EdgeInsets.symmetric(
                                 vertical: 11, horizontal: 36),
                             shape: RoundedRectangleBorder(
@@ -260,7 +263,7 @@ class _TodayVerseCardState extends State<TodayVerseCard>
                                     fontSize:
                                         ResponsiveUtils.bodyFontSize(context))),
                           ),
-                        ),
+                        )),
                       ),
                     ],
                   ),
@@ -649,7 +652,8 @@ class _TodayVerseCardState extends State<TodayVerseCard>
                       left: 8,
                       top: 8,
                       child: IconButton(
-                        icon: Icon(Icons.history_rounded, color: _verseInk(context)),
+                        icon: Icon(Icons.history_rounded,
+                            color: _verseInk(context)),
                         tooltip: '오늘의 말씀 히스토리',
                         onPressed: _showHistory,
                         splashRadius: 22,
@@ -660,7 +664,8 @@ class _TodayVerseCardState extends State<TodayVerseCard>
                       right: 8,
                       top: 8,
                       child: IconButton(
-                        icon: Icon(Icons.refresh_rounded, color: _verseInk(context)),
+                        icon: Icon(Icons.refresh_rounded,
+                            color: _verseInk(context)),
                         tooltip: '오늘의 구절 다시 뽑기',
                         onPressed: _resetVerse,
                         splashRadius: 22,
@@ -671,7 +676,8 @@ class _TodayVerseCardState extends State<TodayVerseCard>
                       right: 8,
                       bottom: 8,
                       child: IconButton(
-                        icon: Icon(Icons.share_rounded, color: _verseInk(context)),
+                        icon: Icon(Icons.share_rounded,
+                            color: _verseInk(context)),
                         tooltip: '성경 카드 공유하기',
                         onPressed: _handleShareButton,
                         splashRadius: 22,
@@ -883,8 +889,7 @@ class _StaggerRevealState extends State<_StaggerReveal>
     final items = widget.children.map((child) {
       if (child is SizedBox) return child;
       final start = (order++ * 0.2).clamp(0.0, 0.45);
-      final curve =
-          Interval(start, start + 0.55, curve: Curves.easeOutCubic);
+      final curve = Interval(start, start + 0.55, curve: Curves.easeOutCubic);
       return AnimatedBuilder(
         animation: _ctrl,
         builder: (context, child) {

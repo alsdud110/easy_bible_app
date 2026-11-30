@@ -1,4 +1,5 @@
 import 'dart:io' show Platform;
+import '../../widgets/attention_glow.dart';
 import 'package:flutter/material.dart';
 import '../../theme/colors.dart';
 import 'package:flutter/services.dart';
@@ -284,10 +285,11 @@ class _VerseListViewState extends State<VerseListView>
                 ),
               ),
               const SizedBox(height: 24),
-              ElevatedButton(
+              AttentionGlow(
+                  child: ElevatedButton(
                 onPressed: _dismissSwipeHint,
                 child: const Text('확인'),
-              ),
+              )),
             ],
           ),
         ),
@@ -1429,7 +1431,8 @@ class _VerseListViewState extends State<VerseListView>
                       child: Row(
                         children: [
                           Expanded(
-                            child: ElevatedButton.icon(
+                            child: AttentionGlow(
+                                child: ElevatedButton.icon(
                               onPressed:
                                   _hasPrevChapter ? () => _goChapter(-1) : null,
                               icon: const Icon(Icons.arrow_back_ios_new,
@@ -1451,11 +1454,12 @@ class _VerseListViewState extends State<VerseListView>
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 18, vertical: 10),
                               ),
-                            ),
+                            )),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
-                            child: ElevatedButton.icon(
+                            child: AttentionGlow(
+                                child: ElevatedButton.icon(
                               onPressed:
                                   _hasNextChapter ? () => _goChapter(1) : null,
                               icon:
@@ -1475,7 +1479,7 @@ class _VerseListViewState extends State<VerseListView>
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 18, vertical: 10),
                               ),
-                            ),
+                            )),
                           ),
                         ],
                       ),

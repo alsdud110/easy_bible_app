@@ -1,6 +1,7 @@
 import '../widgets/themed_lottie.dart';
 import 'dart:io';
 import 'dart:ui' as ui;
+import '../widgets/attention_glow.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:gal/gal.dart';
@@ -482,7 +483,8 @@ $appLink''';
               child: Row(
                 children: [
                   Expanded(
-                    child: ElevatedButton.icon(
+                    child: AttentionGlow(
+                        child: ElevatedButton.icon(
                       onPressed: _saveToGallery,
                       icon: const Icon(Icons.download_rounded),
                       label: const Text('저장'),
@@ -493,11 +495,12 @@ $appLink''';
                         textStyle: const TextStyle(
                             fontSize: 16, fontWeight: FontWeight.w600),
                       ),
-                    ),
+                    )),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: ElevatedButton.icon(
+                    child: AttentionGlow(
+                        child: ElevatedButton.icon(
                       onPressed: _shareCard,
                       icon: const Icon(Icons.share_rounded),
                       label: const Text('공유'),
@@ -509,7 +512,7 @@ $appLink''';
                         textStyle: const TextStyle(
                             fontSize: 16, fontWeight: FontWeight.w600),
                       ),
-                    ),
+                    )),
                   ),
                 ],
               ),

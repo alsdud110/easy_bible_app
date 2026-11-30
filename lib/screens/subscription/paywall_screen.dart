@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../widgets/attention_glow.dart';
 import 'package:provider/provider.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import '../../models/subscription_plan.dart';
@@ -99,9 +100,9 @@ class _PaywallScreenState extends State<PaywallScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _HeroBanner(cs: cs, isDark: theme.brightness == Brightness.dark),
+                  _HeroBanner(
+                      cs: cs, isDark: theme.brightness == Brightness.dark),
                   const SizedBox(height: 20),
-
                   _SectionTitle(
                     title: '프리미엄 혜택',
                     icon: Icons.auto_awesome_rounded,
@@ -109,7 +110,6 @@ class _PaywallScreenState extends State<PaywallScreen>
                   ),
                   const SizedBox(height: 10),
                   ..._benefits.map((b) => _BenefitTile(benefit: b, cs: cs)),
-
                   const SizedBox(height: 8),
                   _SectionTitle(
                     title: '플랜 선택',
@@ -117,7 +117,6 @@ class _PaywallScreenState extends State<PaywallScreen>
                     cs: cs,
                   ),
                   const SizedBox(height: 10),
-
                   if (!provider.storeAvailable) _StoreUnavailableNotice(cs: cs),
                   if (provider.errorMessage != null)
                     Padding(
@@ -128,7 +127,6 @@ class _PaywallScreenState extends State<PaywallScreen>
                             ?.copyWith(color: CommonColors.error),
                       ),
                     ),
-
                   Row(
                     children: SubscriptionPlan.all
                         .map((plan) => Expanded(
@@ -146,27 +144,29 @@ class _PaywallScreenState extends State<PaywallScreen>
                             ))
                         .toList(),
                   ),
-
                   const SizedBox(height: 24),
-
                   SizedBox(
                     height: 52,
-                    child: ElevatedButton(
-                      onPressed:
-                          _purchasing ? null : () => _handlePurchase(provider),
-                      child: _purchasing
-                          ? SizedBox(
-                              width: 22,
-                              height: 22,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2.4,
-                                color: Theme.of(context).colorScheme.onPrimary,
-                              ),
-                            )
-                          : const Text('구독하기'),
+                    child: AttentionGlow(
+                      enabled: !_purchasing,
+                      child: ElevatedButton(
+                        onPressed: _purchasing
+                            ? null
+                            : () => _handlePurchase(provider),
+                        child: _purchasing
+                            ? SizedBox(
+                                width: 22,
+                                height: 22,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.4,
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary,
+                                ),
+                              )
+                            : const Text('구독하기'),
+                      ),
                     ),
                   ),
-
                   const SizedBox(height: 8),
                   Center(
                     child: TextButton(
@@ -174,7 +174,6 @@ class _PaywallScreenState extends State<PaywallScreen>
                       child: const Text('이전 구매 복원하기'),
                     ),
                   ),
-
                   const SizedBox(height: 4),
                   Center(
                     child: FittedBox(
@@ -183,8 +182,8 @@ class _PaywallScreenState extends State<PaywallScreen>
                         '구독은 언제든 스토어(Play 스토어/App Store)에서 해지할 수 있어요.',
                         maxLines: 1,
                         softWrap: false,
-                        style: theme.textTheme.bodySmall
-                            ?.copyWith(color: cs.onSurface.withValues(alpha: 0.5)),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                            color: cs.onSurface.withValues(alpha: 0.5)),
                       ),
                     ),
                   ),
@@ -231,8 +230,11 @@ class _HeroBanner extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             '더 깊이 있는 말씀 생활을 위한 구독',
-            style: theme.textTheme.bodyMedium
-                ?.copyWith(color: Theme.of(context).colorScheme.onPrimary.withValues(alpha: 0.85)),
+            style: theme.textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context)
+                    .colorScheme
+                    .onPrimary
+                    .withValues(alpha: 0.85)),
           ),
         ],
       ),

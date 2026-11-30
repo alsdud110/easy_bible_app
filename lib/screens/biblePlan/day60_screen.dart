@@ -1,4 +1,5 @@
 import '../../widgets/themed_lottie.dart';
+import '../../widgets/attention_glow.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -587,19 +588,21 @@ class _Day60ScreenState extends State<Day60Screen>
                                         color: !isCompleted && canAccess
                                             ? cs.primary
                                             : isCompleted
-                                              ? CommonColors.success.withOpacity(0.15)
-                                              : cs.surfaceContainerHighest,
+                                                ? CommonColors.success
+                                                    .withOpacity(0.15)
+                                                : cs.surfaceContainerHighest,
                                         borderRadius: BorderRadius.circular(8),
-                                        
                                       ),
                                       child: FittedBox(
                                         fit: BoxFit.scaleDown,
                                         child: Text(
                                           dayLabel,
-                                          style:
-                                              theme.textTheme.bodyLarge?.copyWith(
+                                          style: theme.textTheme.bodyLarge
+                                              ?.copyWith(
                                             fontWeight: FontWeight.w600,
-                                            fontSize: ResponsiveUtils.buttonFontSize(context),
+                                            fontSize:
+                                                ResponsiveUtils.buttonFontSize(
+                                                    context),
                                             color: !isCompleted && canAccess
                                                 ? cs.onPrimary
                                                 : isCompleted
@@ -616,9 +619,11 @@ class _Day60ScreenState extends State<Day60Screen>
                                       fit: BoxFit.scaleDown,
                                       child: Text(
                                         prettyRangeLabel(rangeLabel),
-                                        style:
-                                            theme.textTheme.bodyMedium?.copyWith(
-                                          fontSize: ResponsiveUtils.bodyFontSize(context),
+                                        style: theme.textTheme.bodyMedium
+                                            ?.copyWith(
+                                          fontSize:
+                                              ResponsiveUtils.bodyFontSize(
+                                                  context),
                                           color: canAccess
                                               ? cs.onSurface
                                               : cs.onSurface.withOpacity(0.5),
@@ -1035,7 +1040,8 @@ class _NotificationTimeDialogState extends State<_NotificationTimeDialog> {
             // 저장 버튼
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(
+              child: AttentionGlow(
+                  child: ElevatedButton(
                 onPressed: () {
                   Navigator.of(context).pop({
                     'time':
@@ -1061,7 +1067,7 @@ class _NotificationTimeDialogState extends State<_NotificationTimeDialog> {
                     ),
                   ),
                 ),
-              ),
+              )),
             ),
           ],
         ),

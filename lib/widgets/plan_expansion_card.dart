@@ -1,3 +1,4 @@
+import 'attention_glow.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/plan_progress_provider.dart';
@@ -142,8 +143,9 @@ class _PlanExpansionCardState extends State<PlanExpansionCard>
             ...List.generate(titles.length, (i) {
               // 이 타입의 플랜이 있는지 확인
               final isCurrentPlan = planProvider.hasPlan(planTypes[i]);
-              final progressPercent =
-                  isCurrentPlan ? planProvider.getProgressPercent(planTypes[i]) : 0;
+              final progressPercent = isCurrentPlan
+                  ? planProvider.getProgressPercent(planTypes[i])
+                  : 0;
 
               return AnimatedBuilder(
                 animation: _boxFadeCtrl,
@@ -151,7 +153,8 @@ class _PlanExpansionCardState extends State<PlanExpansionCard>
                   // 각 버튼마다 약간의 지연 효과
                   final delay = i * 0.15;
                   final progress =
-                      (_boxFadeCtrl.value - delay).clamp(0.0, 1.0) / (1 - delay);
+                      (_boxFadeCtrl.value - delay).clamp(0.0, 1.0) /
+                          (1 - delay);
 
                   return Opacity(
                     opacity: progress,
@@ -172,7 +175,8 @@ class _PlanExpansionCardState extends State<PlanExpansionCard>
                                     child: Align(
                                       alignment: Alignment.bottomCenter,
                                       child: AnimatedContainer(
-                                        duration: const Duration(milliseconds: 800),
+                                        duration:
+                                            const Duration(milliseconds: 800),
                                         curve: Curves.easeInOut,
                                         height: (progressPercent / 100) *
                                             56, // 버튼 높이 기준
@@ -191,7 +195,8 @@ class _PlanExpansionCardState extends State<PlanExpansionCard>
                                   ),
                                 ),
                               // 버튼 본체
-                              ElevatedButton(
+                              AttentionGlow(
+                                  child: ElevatedButton(
                                 style: ElevatedButton.styleFrom(
                                   elevation: 0,
                                   backgroundColor: Colors.transparent,
@@ -208,12 +213,14 @@ class _PlanExpansionCardState extends State<PlanExpansionCard>
                                   ),
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 16, horizontal: 16),
-                                  textStyle: theme.textTheme.bodyLarge?.copyWith(
+                                  textStyle:
+                                      theme.textTheme.bodyLarge?.copyWith(
                                     fontWeight: FontWeight.w600,
                                     fontSize: 16,
                                   ),
                                 ),
-                                onPressed: () => widget.onPlanTap(context, values[i]),
+                                onPressed: () =>
+                                    widget.onPlanTap(context, values[i]),
                                 child: Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
@@ -242,7 +249,8 @@ class _PlanExpansionCardState extends State<PlanExpansionCard>
                                             color: cs.primary.withOpacity(0.35),
                                             width: 1,
                                           ),
-                                          borderRadius: BorderRadius.circular(8),
+                                          borderRadius:
+                                              BorderRadius.circular(8),
                                         ),
                                         child: Text(
                                           '진행중 $progressPercent%',
@@ -256,7 +264,7 @@ class _PlanExpansionCardState extends State<PlanExpansionCard>
                                     ],
                                   ],
                                 ),
-                              ),
+                              )),
                             ],
                           ),
                         ),

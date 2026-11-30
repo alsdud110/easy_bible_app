@@ -1,5 +1,6 @@
 import '../../widgets/themed_lottie.dart';
 import 'package:flutter/material.dart';
+import '../../widgets/attention_glow.dart';
 import '../../theme/colors.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -513,7 +514,9 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
                             ),
                             child: Icon(
                               Icons.format_color_reset,
-                              color: Theme.of(context).colorScheme.onSurfaceVariant,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
                               size: 28,
                             ),
                           ),
@@ -940,7 +943,8 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
           if (!_isSelectionMode)
             Positioned(
               right: 18,
-              bottom: (widget.dayNumber != null ? 88 : 24) + MediaQuery.of(context).viewPadding.bottom,
+              bottom: (widget.dayNumber != null ? 88 : 24) +
+                  MediaQuery.of(context).viewPadding.bottom,
               child: AnimatedOpacity(
                 opacity: _showFAB ? 1 : 0,
                 duration: const Duration(milliseconds: 220),
@@ -991,65 +995,71 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
                   return AnimatedOpacity(
                     opacity: isCompleted ? 0.6 : 1.0,
                     duration: const Duration(milliseconds: 300),
-                    child: ElevatedButton.icon(
-                      onPressed: isCompleted || isLocked
-                          ? null
-                          : () async {
-                              if (widget.planType != null &&
-                                  widget.dayNumber != null) {
-                                await planProvider.markDayAsCompleted(
-                                    widget.planType!, widget.dayNumber!);
+                    // 끝까지 읽어 잠금이 풀리면 눌러 달라고 반짝인다
+                    child: AttentionGlow(
+                      enabled: !isCompleted && !isLocked,
+                      child: ElevatedButton.icon(
+                        onPressed: isCompleted || isLocked
+                            ? null
+                            : () async {
+                                if (widget.planType != null &&
+                                    widget.dayNumber != null) {
+                                  await planProvider.markDayAsCompleted(
+                                      widget.planType!, widget.dayNumber!);
 
-                                if (!mounted) return;
+                                  if (!mounted) return;
 
-                                // 완주 체크
-                                if (planProvider
-                                    .isPlanCompleted(widget.planType!)) {
-                                  _showCompletionDialog();
-                                } else {
-                                  _showDayCompletionDialog();
+                                  // 완주 체크
+                                  if (planProvider
+                                      .isPlanCompleted(widget.planType!)) {
+                                    _showCompletionDialog();
+                                  } else {
+                                    _showDayCompletionDialog();
+                                  }
                                 }
-                              }
-                            },
-                      icon: Icon(
-                        isCompleted
-                            ? Icons.check_circle
-                            : (isLocked
-                                ? Icons.keyboard_double_arrow_down_rounded
-                                : Icons.check),
-                        size: 20,
-                      ),
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          isLocked ? '끝까지 읽으면 완료할 수 있어요' : '일독 완료',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: ResponsiveUtils.bodyFontSize(context),
+                              },
+                        icon: Icon(
+                          isCompleted
+                              ? Icons.check_circle
+                              : (isLocked
+                                  ? Icons.keyboard_double_arrow_down_rounded
+                                  : Icons.check),
+                          size: 20,
+                        ),
+                        label: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            isLocked ? '끝까지 읽으면 완료할 수 있어요' : '일독 완료',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: ResponsiveUtils.bodyFontSize(context),
+                            ),
                           ),
                         ),
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        foregroundColor: isCompleted ? cs.onSurface : cs.onPrimary,
-                        backgroundColor: isCompleted ? cs.surface : cs.primary,
-                        // 비활성 상태 색: 완료는 테두리 버튼, 잠금은 옅은 강조색
-                        disabledForegroundColor: isCompleted
-                            ? cs.onSurface
-                            : cs.onPrimary.withOpacity(0.9),
-                        disabledBackgroundColor: isCompleted
-                            ? cs.surface
-                            : cs.primary.withOpacity(0.35),
-                        elevation: 0,
-                        shadowColor: Colors.transparent,
-                        side: isCompleted
-                            ? BorderSide(color: cs.outline)
-                            : BorderSide.none,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 24,
-                          vertical: 14,
+                        style: ElevatedButton.styleFrom(
+                          foregroundColor:
+                              isCompleted ? cs.onSurface : cs.onPrimary,
+                          backgroundColor:
+                              isCompleted ? cs.surface : cs.primary,
+                          // 비활성 상태 색: 완료는 테두리 버튼, 잠금은 옅은 강조색
+                          disabledForegroundColor: isCompleted
+                              ? cs.onSurface
+                              : cs.onPrimary.withOpacity(0.9),
+                          disabledBackgroundColor: isCompleted
+                              ? cs.surface
+                              : cs.primary.withOpacity(0.35),
+                          elevation: 0,
+                          shadowColor: Colors.transparent,
+                          side: isCompleted
+                              ? BorderSide(color: cs.outline)
+                              : BorderSide.none,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 14,
+                          ),
                         ),
                       ),
                     ),
@@ -1239,7 +1249,8 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
               const SizedBox(height: 32),
               SizedBox(
                 width: double.infinity,
-                child: ElevatedButton(
+                child: AttentionGlow(
+                    child: ElevatedButton(
                   onPressed: () {
                     Navigator.of(context).pop(); // 다이얼로그 닫기
                   },
@@ -1262,7 +1273,7 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
                       ),
                     ),
                   ),
-                ),
+                )),
               ),
             ],
           ),
@@ -1373,7 +1384,8 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
                     Row(
                       children: [
                         Expanded(
-                          child: ElevatedButton(
+                          child: AttentionGlow(
+                              child: ElevatedButton(
                             onPressed: () {
                               Navigator.of(context).pop();
                             },
@@ -1391,17 +1403,19 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
                               child: Text(
                                 '확인',
                                 style: TextStyle(
-                                  fontSize: ResponsiveUtils.bodyFontSize(context),
+                                  fontSize:
+                                      ResponsiveUtils.bodyFontSize(context),
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ),
-                          ),
+                          )),
                         ),
                         if (widget.hasNextDay) ...[
                           const SizedBox(width: 12),
                           Expanded(
-                            child: ElevatedButton.icon(
+                            child: AttentionGlow(
+                                child: ElevatedButton.icon(
                               onPressed: () {
                                 Navigator.of(context).pop();
                                 if (widget.onNextDay != null) {
@@ -1411,7 +1425,8 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: cs.primary,
                                 foregroundColor: cs.onPrimary,
-                                padding: const EdgeInsets.symmetric(vertical: 12),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 12),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
@@ -1423,12 +1438,13 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
                                 child: Text(
                                   '다음',
                                   style: TextStyle(
-                                    fontSize: ResponsiveUtils.bodyFontSize(context),
+                                    fontSize:
+                                        ResponsiveUtils.bodyFontSize(context),
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
                               ),
-                            ),
+                            )),
                           ),
                         ],
                       ],

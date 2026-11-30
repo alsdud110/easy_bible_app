@@ -1,3 +1,4 @@
+import '../widgets/attention_glow.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../models/bible_data.dart';
@@ -218,10 +219,11 @@ class _BibleViewState extends State<BibleView> {
         itemCount: _selectedBook!.chapters,
         itemBuilder: (context, index) {
           final chapter = index + 1;
-          return ElevatedButton(
+          return AttentionGlow(
+              child: ElevatedButton(
             onPressed: () => _selectChapter(chapter),
             child: Text('$chapter'),
-          );
+          ));
         },
       ),
     );
