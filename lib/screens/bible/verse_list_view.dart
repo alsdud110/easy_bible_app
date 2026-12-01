@@ -1,6 +1,7 @@
 import 'dart:io' show Platform;
 import '../../widgets/attention_glow.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollDirection;
 import '../../theme/colors.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -57,9 +58,10 @@ class _VerseListViewState extends State<VerseListView>
   // 함께 보기(서브) 번역본 본문. 번역본·책·장이 바뀌면 다시 불러온다
   Map<int, String> _subVerses = {};
   String? _subKey;
-  final _itemKey = GlobalKey();
-
-  double? itemHeight;
+  // 고른 절로 정확히 스크롤하려고 절마다 키를 단다
+  final Map<int, GlobalKey> _verseKeys = {};
+  // 사용자가 직접 스크롤했으면 함께 보기 본문이 늦게 와도 위치를 다시 맞추지 않는다
+  bool _userScrolled = false;
   late int _selectedVerse;
 
   int? _rangeStart;
@@ -156,7 +158,6 @@ class _VerseListViewState extends State<VerseListView>
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await Future.delayed(const Duration(milliseconds: 1));
-      _measureItemHeight();
       _scrollToSelectedOnce();
       _checkReadToEnd();
     });
@@ -355,45 +356,37 @@ class _VerseListViewState extends State<VerseListView>
     }
   }
 
-  void _scrollToSelectedOnce() {
+  void _scrollToSelectedOnce([int attempt = 0]) {
     if (!_scrollController.hasClients) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        _scrollToSelectedOnce();
+        _scrollToSelectedOnce(attempt);
       });
       return;
     }
 
+    // 절이 그려져 있으면 그 위치로 정확히 맞춘다
+    final ctx = _verseKeys[_selectedVerse]?.currentContext;
+    if (ctx != null) {
+      Scrollable.ensureVisible(ctx, alignment: 0.1);
+      return;
+    }
+    if (attempt >= 5) return;
+
+    // 아직 안 그려진 절: 절 순서 비율로 근처까지 점프한 뒤 다음 프레임에 다시 맞춘다
     final verseNums = widget.verses.keys.toList()..sort();
     final selectedIdx = verseNums.indexOf(_selectedVerse);
     if (selectedIdx == -1) return;
-
-    final RenderBox? listBox = context.findRenderObject() as RenderBox?;
-    final double viewportHeight = listBox?.size.height ?? 600;
-    final int totalVerses = verseNums.length;
-    final double maxOffset = _scrollController.position.maxScrollExtent;
-
-    final double ratio = selectedIdx / totalVerses;
-    final double estimatedPosition = (maxOffset + viewportHeight) * ratio;
-    double targetOffset = estimatedPosition - (viewportHeight * 0.3);
-
-    if (targetOffset < 0) targetOffset = 0;
-    if (targetOffset > maxOffset) targetOffset = maxOffset;
-
-    _scrollController.jumpTo(targetOffset);
-  }
-
-  void _measureItemHeight() {
-    if (itemHeight != null) return;
-    final ctx = _itemKey.currentContext;
-    if (ctx != null) {
-      final box = ctx.findRenderObject() as RenderBox;
-      setState(() {
-        itemHeight = box.size.height;
-      });
-    }
+    final position = _scrollController.position;
+    final total = position.maxScrollExtent + position.viewportDimension;
+    _scrollController.jumpTo((total * selectedIdx / verseNums.length)
+        .clamp(0.0, position.maxScrollExtent));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _scrollToSelectedOnce(attempt + 1);
+    });
   }
 
   void _scrollToSelected() async {
+    _userScrolled = false;
     await Future.delayed(const Duration(milliseconds: 100));
     _scrollToSelectedOnce();
   }
@@ -778,7 +771,13 @@ class _VerseListViewState extends State<VerseListView>
     if (sub == null) return;
     BibleVerseExtractor.extractVerses(sub, widget.book.name, widget.chapter)
         .then((v) {
-      if (mounted && _subKey == key) setState(() => _subVerses = v);
+      if (!mounted || _subKey != key) return;
+      setState(() => _subVerses = v);
+      // 함께 보기 본문이 들어오면 절 높이가 바뀌어 고른 절이 밀리므로 다시 맞춘다
+      if (!_userScrolled) {
+        WidgetsBinding.instance
+            .addPostFrameCallback((_) => _scrollToSelectedOnce());
+      }
     });
   }
 
@@ -1095,7 +1094,14 @@ class _VerseListViewState extends State<VerseListView>
                     opacity: _languageFadeAnimation,
                     child: SlideTransition(
                       position: _languageSlideAnimation,
-                      child: ListView.builder(
+                      child: NotificationListener<UserScrollNotification>(
+                        onNotification: (n) {
+                          if (n.direction != ScrollDirection.idle) {
+                            _userScrolled = true;
+                          }
+                          return false;
+                        },
+                        child: ListView.builder(
                         controller: _scrollController,
                         itemCount: verseNums.length,
                         physics: const ClampingScrollPhysics(),
@@ -1147,7 +1153,8 @@ class _VerseListViewState extends State<VerseListView>
                           }
 
                           return Column(
-                            key: idx == 0 ? _itemKey : null,
+                            key: _verseKeys.putIfAbsent(
+                                verseNum, () => GlobalKey()),
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               // 소제목이 있으면 표시 (한글/SNB 모드일 때)
@@ -1295,6 +1302,7 @@ class _VerseListViewState extends State<VerseListView>
                             ],
                           );
                         },
+                      ),
                       ),
                     ),
                   ),
