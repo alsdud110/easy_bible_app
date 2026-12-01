@@ -914,12 +914,13 @@ class _VerseListViewState extends State<VerseListView>
       onTap: onPressed,
       borderRadius: BorderRadius.circular(12),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 10),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, size: 22, color: color),
             const SizedBox(height: 4),
+            // 좌우 여백을 줄여 '하이라이트'도 다른 라벨과 같은 크기로 보이게 한다 (아주 좁은 화면에서만 축소)
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
