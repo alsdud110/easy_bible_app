@@ -11,6 +11,7 @@ import '../../screens/biblePlan/plan_screens.dart';
 import '../models/plan_progress.dart';
 import 'plan_pace_icon.dart';
 import '../../screens/favorite/favorite_list_screen.dart';
+import '../../screens/credits_screen.dart';
 import '../../screens/subscription/paywall_screen.dart';
 import '../providers/subscription_provider.dart';
 
@@ -185,6 +186,13 @@ class CustomDrawer extends StatelessWidget {
                     label: '북마크',
                     color: cs.onSurfaceVariant,
                     onTap: () => _navigateToScreen(context, const FavoriteListScreen()),
+                  ),
+
+                  _DrawerButton(
+                    icon: Icons.info_outline_rounded,
+                    label: '출처 및 라이선스',
+                    color: cs.onSurfaceVariant,
+                    onTap: () => _navigateToScreen(context, const CreditsScreen()),
                   ),
                 ],
               ),
