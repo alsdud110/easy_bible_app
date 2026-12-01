@@ -53,7 +53,6 @@ class PlanVerseListView extends StatefulWidget {
 class _PlanVerseListViewState extends State<PlanVerseListView>
     with TickerProviderStateMixin {
   final _scrollController = ScrollController();
-  late String _selectedVerseKey;
   bool _showFAB = false;
   // 본문을 끝까지 내려 봐야 '일독 완료'를 누를 수 있다. 한 번 닿으면 다시 잠그지 않음
   bool _reachedBottom = false;
@@ -76,9 +75,6 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
   @override
   void initState() {
     super.initState();
-    final keys = widget.verses.keys.toList();
-    _selectedVerseKey = keys.isNotEmpty ? keys.first : "";
-
     _scrollController.addListener(() {
       const threshold = 350.0;
       if (_scrollController.offset > threshold && !_showFAB) {
@@ -132,9 +128,7 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
   void didUpdateWidget(covariant PlanVerseListView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.verses != oldWidget.verses) {
-      final keys = widget.verses.keys.toList();
       setState(() {
-        _selectedVerseKey = keys.isNotEmpty ? keys.first : "";
         _reachedBottom = false;
         _exitSelectionMode();
       });
@@ -183,7 +177,6 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
     HapticFeedback.mediumImpact();
 
     setState(() {
-      _selectedVerseKey = verseKey;
       _isSelectionMode = true;
       _rangeStart = verseKey;
       _rangeEnd = verseKey;
@@ -194,50 +187,8 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
   }
 
   void _handleVerseTap(String verseKey) {
-    if (_isSelectionMode) {
-      HapticFeedback.lightImpact();
-      setState(() {
-        // ⭐ 스마트 범위 선택 로직
-        // 현재 범위가 있는 경우
-        if (_rangeStart != null && _rangeEnd != null) {
-          final keys = widget.verses.keys.toList();
-          final startIdx = keys.indexOf(_rangeStart!);
-          final endIdx = keys.indexOf(_rangeEnd!);
-          final clickedIdx = keys.indexOf(verseKey);
-
-          if (startIdx != -1 && endIdx != -1 && clickedIdx != -1) {
-            final currentStart = startIdx < endIdx ? startIdx : endIdx;
-            final currentEnd = startIdx > endIdx ? startIdx : endIdx;
-
-            // 클릭한 절이 현재 범위보다 앞에 있으면 앞으로 확장
-            if (clickedIdx < currentStart) {
-              _rangeStart = verseKey;
-              _rangeEnd = keys[currentEnd];
-            }
-            // 클릭한 절이 현재 범위보다 뒤에 있으면 뒤로 확장
-            else if (clickedIdx > currentEnd) {
-              _rangeStart = keys[currentStart];
-              _rangeEnd = verseKey;
-            }
-            // 클릭한 절이 범위 내에 있으면 그 절만 선택
-            else {
-              _rangeStart = verseKey;
-              _rangeEnd = verseKey;
-            }
-          } else {
-            // 인덱스를 찾을 수 없으면 기존 로직
-            _rangeEnd = verseKey;
-          }
-        } else {
-          // 범위가 없으면 기존 로직
-          _rangeEnd = verseKey;
-        }
-      });
-    } else {
-      setState(() {
-        _selectedVerseKey = verseKey;
-      });
-    }
+    // 선택 중에 다른 곳을 누르면 선택(배경색)을 해제한다
+    if (_isSelectionMode) _exitSelectionMode();
   }
 
   List<String> _getSelectedVerseRange() {
@@ -934,7 +885,6 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
               final text = _mainText(key);
               // 서브 번역이 없거나 본문과 같으면(OKB 미번역 절) 본문만 표시
               final subText = planSub == null ? null : _textIn(planSub, key);
-              final isSelected = !_isSelectionMode && key == _selectedVerseKey;
               final isInRange = _isVerseInRange(key);
               final prettyKey = _prettyVerseKey(key);
 
@@ -964,7 +914,6 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
                 subText: subText == null || subText.isEmpty || subText == text
                     ? null
                     : subText,
-                selected: isSelected,
                 isInRange: isInRange,
                 isFavorited: isFavorited,
                 highlight: highlight,
@@ -1112,7 +1061,6 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
     required String verse,
     required String text,
     String? subText,
-    required bool selected,
     required bool isInRange,
     required bool isFavorited,
     HighlightVerse? highlight,
@@ -1124,17 +1072,9 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
     final cs = theme.colorScheme;
     final isHighlighted = highlight != null;
 
-    Color? backgroundColor;
-    Color? borderColor;
-
-    if (isInRange) {
-      backgroundColor = cs.primary.withOpacity(0.25);
-    } else if (isHighlighted) {
-      backgroundColor = highlight.color.color;
-      borderColor = highlight.color.darkColor;
-    } else if (selected) {
-      backgroundColor = cs.primary.withOpacity(0.15);
-    }
+    // 하이라이트는 줄 전체가 아니라 본문 글자 뒤에만 형광펜처럼 칠한다 (전체 성경과 동일)
+    final textHighlightColor =
+        !isInRange && isHighlighted ? highlight.color.color : null;
 
     return GestureDetector(
       onTap: onTap,
@@ -1143,15 +1083,7 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
-          color: backgroundColor,
-          border: isHighlighted
-              ? Border(
-                  left: BorderSide(
-                    color: borderColor ?? Colors.transparent,
-                    width: 4,
-                  ),
-                )
-              : null,
+          color: isInRange ? cs.primary.withOpacity(0.25) : null,
         ),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
         child: Row(
@@ -1164,13 +1096,13 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
                   verse,
                   style: TextStyle(
                     fontFamily: 'ChosunCentennial',
-                    fontWeight: isInRange || selected
+                    fontWeight: isInRange
                         ? FontWeight.w600
                         : FontWeight.w600,
-                    fontSize: isInRange || selected
+                    fontSize: isInRange
                         ? fontSize.verseNumberSelectedSize
                         : fontSize.verseNumberSize,
-                    color: isInRange || selected ? cs.primary : cs.onSurface,
+                    color: isInRange ? cs.primary : cs.onSurface,
                   ),
                 ),
                 if (isFavorited)
@@ -1194,13 +1126,20 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
                     text,
                     style: TextStyle(
                       fontFamily: 'ChosunCentennial',
-                      fontWeight: isInRange || selected
+                      fontWeight: isInRange
                           ? FontWeight.w600
                           : FontWeight.normal,
-                      fontSize: isInRange || selected
+                      fontSize: isInRange
                           ? fontSize.verseTextSelectedSize
                           : fontSize.verseTextSize,
-                      color: isInRange || selected ? cs.primary : cs.onSurface,
+                      color: isInRange
+                          ? cs.primary
+                          // 형광펜 색이 밝아서 다크 모드에서도 글자는 어둡게
+                          : textHighlightColor != null &&
+                                  theme.brightness == Brightness.dark
+                              ? const Color(0xFF2B2622)
+                              : cs.onSurface,
+                      backgroundColor: textHighlightColor,
                     ),
                     softWrap: true,
                   ),

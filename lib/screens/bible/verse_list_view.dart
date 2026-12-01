@@ -413,41 +413,11 @@ class _VerseListViewState extends State<VerseListView>
   }
 
   void _handleVerseTap(int verseNum) {
+    // 선택 중에 다른 곳을 누르면 선택(배경색)을 해제한다
     if (_isSelectionMode) {
-      HapticFeedback.lightImpact();
-      setState(() {
-        // ⭐ 스마트 범위 선택 로직
-        // 현재 범위가 있는 경우
-        if (_rangeStart != null && _rangeEnd != null) {
-          final currentStart =
-              _rangeStart! < _rangeEnd! ? _rangeStart! : _rangeEnd!;
-          final currentEnd =
-              _rangeStart! > _rangeEnd! ? _rangeStart! : _rangeEnd!;
-
-          // 클릭한 절이 현재 범위보다 앞에 있으면 앞으로 확장
-          if (verseNum < currentStart) {
-            _rangeStart = verseNum;
-            _rangeEnd = currentEnd;
-          }
-          // 클릭한 절이 현재 범위보다 뒤에 있으면 뒤로 확장
-          else if (verseNum > currentEnd) {
-            _rangeStart = currentStart;
-            _rangeEnd = verseNum;
-          }
-          // 클릭한 절이 범위 내에 있으면 그 절만 선택
-          else {
-            _rangeStart = verseNum;
-            _rangeEnd = verseNum;
-          }
-        } else {
-          // 범위가 없으면 기존 로직
-          _rangeEnd = verseNum;
-        }
-      });
+      _exitSelectionMode();
     } else {
-      setState(() {
-        _selectedVerse = verseNum;
-      });
+      setState(() => _selectedVerse = verseNum);
     }
   }
 
@@ -1137,8 +1107,6 @@ class _VerseListViewState extends State<VerseListView>
                           final showSub = subText != null &&
                               subText.isNotEmpty &&
                               subText != text;
-                          final isSelected =
-                              !_isSelectionMode && verseNum == _selectedVerse;
                           final isInRange = _isVerseInRange(verseNum);
                           final isFavorited = favoriteProvider.isVerseFavorited(
                             widget.book.fullName,
@@ -1173,9 +1141,6 @@ class _VerseListViewState extends State<VerseListView>
                             textColor = theme.brightness == Brightness.dark
                                 ? const Color(0xFF2B2622)
                                 : cs.onSurface;
-                          } else if (isSelected) {
-                            backgroundColor = cs.primary.withOpacity(0.1);
-                            textColor = cs.onSurface.withOpacity(0.7);
                           } else {
                             textColor = cs.onSurface;
                           }
@@ -1247,10 +1212,10 @@ class _VerseListViewState extends State<VerseListView>
                                               const Duration(milliseconds: 200),
                                           style: TextStyle(
                                             fontFamily: 'ChosunCentennial',
-                                            fontWeight: isInRange || isSelected
+                                            fontWeight: isInRange
                                                 ? FontWeight.w600
                                                 : FontWeight.w600,
-                                            fontSize: isInRange || isSelected
+                                            fontSize: isInRange
                                                 ? fontSize
                                                     .verseNumberSelectedSize
                                                 : fontSize.verseNumberSize,
@@ -1278,10 +1243,10 @@ class _VerseListViewState extends State<VerseListView>
                                           const Duration(milliseconds: 200),
                                       style: TextStyle(
                                         fontFamily: 'ChosunCentennial',
-                                        fontWeight: isInRange || isSelected
+                                        fontWeight: isInRange
                                             ? FontWeight.w600
                                             : FontWeight.normal,
-                                        fontSize: isInRange || isSelected
+                                        fontSize: isInRange
                                             ? fontSize.verseTextSelectedSize
                                             : fontSize.verseTextSize,
                                         color: textColor,
@@ -1321,7 +1286,7 @@ class _VerseListViewState extends State<VerseListView>
                                                 _openMemo(memoFavorite),
                                           ),
                                     dense: true,
-                                    selected: isInRange || isSelected,
+                                    selected: isInRange,
                                     selectedTileColor: Colors.transparent,
                                   ),
                                 ),
