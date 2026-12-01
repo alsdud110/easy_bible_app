@@ -73,18 +73,7 @@ class BibleSearchService {
 
   /// JSON 데이터 로드
   static Future<void> _loadBibleData(BibleLanguage language) async {
-    final String assetPath;
-    switch (language) {
-      case BibleLanguage.korean:
-        assetPath = 'assets/bible.json';
-        break;
-      case BibleLanguage.snb:
-        assetPath = 'assets/bible_snb.json';
-        break;
-      case BibleLanguage.english:
-        assetPath = 'assets/bible_kjv.json';
-        break;
-    }
+    final String assetPath = language.assetPath;
 
     final String data = await rootBundle.loadString(assetPath);
     _cachedBibleData = json.decode(data);
@@ -112,7 +101,7 @@ class BibleSearchService {
       if (bookIndex == -1) return null;
 
       final book = bibleBooks[bookIndex];
-      final displayBookName = language == BibleLanguage.english
+      final displayBookName = language.isEnglish
           ? book.eng
           : book.fullName;
 
@@ -133,7 +122,7 @@ class BibleSearchService {
 
   /// 책 이름으로 인덱스 찾기
   static int _findBookIndex(String bookName, BibleLanguage language) {
-    if (language == BibleLanguage.korean || language == BibleLanguage.snb) {
+    if (!language.isEnglish) {
       // 한글 책 이름으로 찾기 (약어)
       return bibleBooks.indexWhere((book) => book.name == bookName);
     } else {

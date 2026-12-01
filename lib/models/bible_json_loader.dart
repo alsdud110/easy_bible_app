@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'const/book_full_name.dart';
 
-/// bible.json을 Map<String, String>으로 반환 (한글)
+/// 성경읽기 플랜용 한글 본문(개역한글)을 Map<String, String>으로 반환
 Future<Map<String, String>> loadBibleJson() async {
-  final jsonString = await rootBundle.loadString('assets/bible.json');
+  final jsonString = await rootBundle.loadString('assets/bible_krv.json');
   final Map<String, dynamic> raw = json.decode(jsonString);
   return raw.map((k, v) => MapEntry(k, v as String));
 }

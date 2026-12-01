@@ -15,8 +15,8 @@ import '../../services/bible_subtitle_service.dart';
 import '../../services/reading_progress_service.dart';
 import '../../utils/responsive_utils.dart';
 import '../../widgets/breadcrumb_bar.dart';
-import '../../providers/subscription_provider.dart';
-import '../../utils/premium_gate.dart';
+import '../../widgets/bible_version_sheet.dart';
+import '../../utils/bible_loader.dart';
 import '../bible_card_preview_screen.dart';
 import '../../widgets/memo_bottom_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -54,6 +54,9 @@ class VerseListView extends StatefulWidget {
 class _VerseListViewState extends State<VerseListView>
     with TickerProviderStateMixin {
   final _scrollController = ScrollController();
+  // 함께 보기(서브) 번역본 본문. 번역본·책·장이 바뀌면 다시 불러온다
+  Map<int, String> _subVerses = {};
+  String? _subKey;
   final _itemKey = GlobalKey();
 
   double? itemHeight;
@@ -795,120 +798,18 @@ class _VerseListViewState extends State<VerseListView>
     });
   }
 
-  void _showVersionBottomSheet(
-      BuildContext context, LanguageProvider languageProvider) {
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-    final isPremium = context.read<SubscriptionProvider>().isPremium;
-
-    final versions = [
-      (BibleLanguage.korean, '개역개정', '대한성서공회, 1998'),
-      (BibleLanguage.snb, '표준새번역개정판', '대한성서공회, 2001'),
-      (BibleLanguage.english, 'KJV', 'King James Version, 1769'),
-    ];
-
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: cs.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (ctx) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 36,
-                  height: 4,
-                  margin: const EdgeInsets.only(bottom: 16),
-                  decoration: BoxDecoration(
-                    color: cs.onSurface.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                ...versions.map((v) {
-                  final (lang, name, desc) = v;
-                  final isSelected = languageProvider.currentLanguage == lang;
-                  final isLocked = lang.isPremiumOnly && !isPremium;
-                  return InkWell(
-                    onTap: () async {
-                      Navigator.pop(ctx);
-                      final allowed =
-                          await ensureBibleLanguageUnlocked(context, lang);
-                      if (!allowed) return;
-                      await languageProvider.setLanguage(lang);
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 14),
-                      child: Row(
-                        children: [
-                          AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            width: 22,
-                            height: 22,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color:
-                                  isSelected ? cs.primary : Colors.transparent,
-                              border: Border.all(
-                                color: isSelected
-                                    ? cs.primary
-                                    : cs.onSurface.withValues(alpha: 0.3),
-                                width: 2,
-                              ),
-                            ),
-                            child: isSelected
-                                ? Icon(Icons.check,
-                                    size: 14, color: cs.onPrimary)
-                                : null,
-                          ),
-                          const SizedBox(width: 16),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                name,
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: isSelected
-                                      ? FontWeight.w600
-                                      : FontWeight.w500,
-                                  color: isSelected ? cs.primary : cs.onSurface,
-                                ),
-                              ),
-                              Text(
-                                desc,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: cs.onSurface.withValues(alpha: 0.5),
-                                ),
-                              ),
-                            ],
-                          ),
-                          if (isLocked) ...[
-                            const SizedBox(width: 8),
-                            Icon(
-                              Icons.workspace_premium_rounded,
-                              size: 18,
-                              color: QuizColors.star,
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  );
-                }),
-                const SizedBox(height: 8),
-              ],
-            ),
-          ),
-        );
-      },
-    );
+  void _syncSubVerses(BibleLanguage? sub) {
+    final key = sub == null
+        ? null
+        : '${sub.name}/${widget.book.name}/${widget.chapter}';
+    if (key == _subKey) return;
+    _subKey = key;
+    _subVerses = {};
+    if (sub == null) return;
+    BibleVerseExtractor.extractVerses(sub, widget.book.name, widget.chapter)
+        .then((v) {
+      if (mounted && _subKey == key) setState(() => _subVerses = v);
+    });
   }
 
   bool _isVerseInRange(int verseNum) {
@@ -1079,6 +980,7 @@ class _VerseListViewState extends State<VerseListView>
         .where((f) => f.memos.isNotEmpty)
         .toList();
     final languageProvider = context.watch<LanguageProvider>();
+    _syncSubVerses(languageProvider.subLanguage);
     final fontSizeProvider = context.watch<BibleFontSizeProvider>();
     final fontSize = fontSizeProvider.currentSize;
     final subtitles = languageProvider.currentLanguage == BibleLanguage.snb
@@ -1205,7 +1107,13 @@ class _VerseListViewState extends State<VerseListView>
               // 단어 검색 결과는 본문을 고정으로 받아 번역 전환을 반영할 수 없음
               onVersionTap: widget.hideLanguageToggle
                   ? null
-                  : () => _showVersionBottomSheet(context, languageProvider),
+                  : () => showBibleVersionSheet(
+                        context,
+                        main: languageProvider.currentLanguage,
+                        sub: languageProvider.subLanguage,
+                        onMain: languageProvider.setLanguage,
+                        onSub: languageProvider.setSubLanguage,
+                      ),
             ),
           Expanded(
             child: Stack(
@@ -1224,6 +1132,11 @@ class _VerseListViewState extends State<VerseListView>
                         itemBuilder: (context, idx) {
                           final verseNum = verseNums[idx];
                           final text = widget.verses[verseNum] ?? '';
+                          // 서브 번역이 없거나 메인과 같으면(OKB 미번역 절) 메인만 표시
+                          final subText = _subVerses[verseNum];
+                          final showSub = subText != null &&
+                              subText.isNotEmpty &&
+                              subText != text;
                           final isSelected =
                               !_isSelectionMode && verseNum == _selectedVerse;
                           final isInRange = _isVerseInRange(verseNum);
@@ -1376,6 +1289,24 @@ class _VerseListViewState extends State<VerseListView>
                                       ),
                                       child: Text(text),
                                     ),
+                                    subtitle: showSub
+                                        ? Padding(
+                                            padding:
+                                                const EdgeInsets.only(top: 6),
+                                            child: Text(
+                                              subText,
+                                              style: TextStyle(
+                                                fontFamily: 'ChosunCentennial',
+                                                fontSize:
+                                                    fontSize.verseTextSize *
+                                                        0.88,
+                                                height: 1.5,
+                                                color: cs.onSurface
+                                                    .withValues(alpha: 0.5),
+                                              ),
+                                            ),
+                                          )
+                                        : null,
                                     trailing: memoFavorite == null
                                         ? null
                                         : IconButton(

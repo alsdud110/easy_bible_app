@@ -46,9 +46,9 @@ class SubscriptionPlan {
 }
 
 /// 프리미엄(구독)으로만 제공할 성경 번역본의 언어 코드 목록.
-/// LanguageProvider의 BibleLanguage.code 값과 매칭됩니다 (ko/snb/en).
+/// LanguageProvider의 BibleLanguage.code 값과 매칭됩니다 (ko/snb/krv/okb/en/web).
 ///
 /// 지금은 예시로 영어(KJV)만 잠가두었습니다. 다른 정책을 원하면 이 Set만 수정하세요.
 /// 예) 기존 사용자에게 이미 노출된 번역본은 계속 무료로 두고,
 ///     "새로 추가하는" 번역본만 이 목록에 넣는 방식을 권장합니다.
-const Set<String> premiumBibleLanguageCodes = {'en', 'snb'};
+const Set<String> premiumBibleLanguageCodes = {'en', 'web', 'snb'};

@@ -13,7 +13,10 @@ void main() {
   final bibles = {
     '개역개정': load('assets/bible.json'),
     '표준새번역': load('assets/bible_snb.json'),
+    '개역한글': load('assets/bible_krv.json'),
+    'OKB': load('assets/bible_okb.json'),
     'KJV': load('assets/bible_kjv.json'),
+    'WEB': load('assets/bible_web.json'),
   };
 
   int count(Map<String, dynamic> bible, String prefix) =>
@@ -24,7 +27,7 @@ void main() {
     for (final book in bibleBooks) {
       for (var ch = 1; ch <= book.chapters; ch++) {
         for (final e in bibles.entries) {
-          final name = e.key == 'KJV'
+          final name = e.key == 'KJV' || e.key == 'WEB'
               ? BookNameConverter.koreanToEnglish(book.name)
               : book.name;
           if (count(e.value, '$name$ch:') == 0) {

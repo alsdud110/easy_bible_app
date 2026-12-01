@@ -39,7 +39,7 @@ class _BibleHomeScreenState extends State<BibleHomeScreen> {
 
   bool isLoading = true;
   // _fullBibleData가 어느 번역본 데이터인지. 로드 중엔 provider 언어와 다를 수 있어 키 조회는 이 값 기준
-  BibleLanguage _dataLanguage = BibleLanguage.korean;
+  BibleLanguage _dataLanguage = BibleLanguage.krv;
   // 번역본을 연달아 바꿨을 때 늦게 끝난 이전 로드가 결과를 덮어쓰지 않도록
   int _languageLoadId = 0;
 
@@ -119,18 +119,7 @@ class _BibleHomeScreenState extends State<BibleHomeScreen> {
     final languageProvider = context.read<LanguageProvider>();
     final currentLanguage = languageProvider.currentLanguage;
 
-    final String assetPath;
-    switch (currentLanguage) {
-      case BibleLanguage.korean:
-        assetPath = 'assets/bible.json';
-        break;
-      case BibleLanguage.snb:
-        assetPath = 'assets/bible_snb.json';
-        break;
-      case BibleLanguage.english:
-        assetPath = 'assets/bible_kjv.json';
-        break;
-    }
+    final String assetPath = currentLanguage.assetPath;
 
     print('📖 JSON 로드: $assetPath');
 
@@ -151,7 +140,7 @@ class _BibleHomeScreenState extends State<BibleHomeScreen> {
     final Map<int, String> verses = {};
 
     String searchPrefix;
-    if (currentLanguage == BibleLanguage.english) {
+    if (currentLanguage.isEnglish) {
       final englishBookName = BookNameConverter.koreanToEnglish(bookName);
       searchPrefix = '$englishBookName$chapter:';
     } else {
@@ -193,7 +182,7 @@ class _BibleHomeScreenState extends State<BibleHomeScreen> {
     int count = 0;
     String searchPrefix;
 
-    if (currentLanguage == BibleLanguage.english) {
+    if (currentLanguage.isEnglish) {
       final englishBookName = BookNameConverter.koreanToEnglish(bookName);
       searchPrefix = '$englishBookName$chapter:';
     } else {

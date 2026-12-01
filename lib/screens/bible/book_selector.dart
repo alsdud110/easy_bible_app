@@ -1311,14 +1311,10 @@ class _BookSelectorState extends State<BookSelector>
     final languageProvider = context.read<LanguageProvider>();
     final currentLanguage = languageProvider.currentLanguage;
     // 표준새번역도 한글 책 이름 키를 씀
-    final isKorean = currentLanguage != BibleLanguage.english;
+    final isKorean = !currentLanguage.isEnglish;
 
     // JSON 로드
-    final String assetPath = switch (currentLanguage) {
-      BibleLanguage.korean => 'assets/bible.json',
-      BibleLanguage.snb => 'assets/bible_snb.json',
-      BibleLanguage.english => 'assets/bible_kjv.json',
-    };
+    final String assetPath = currentLanguage.assetPath;
 
     final String data = await rootBundle.loadString(assetPath);
     final Map<String, dynamic> fullBibleData = json.decode(data);

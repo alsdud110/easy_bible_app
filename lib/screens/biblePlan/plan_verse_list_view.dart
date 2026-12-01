@@ -11,6 +11,10 @@ import '../../providers/favorite_provider.dart';
 import '../../providers/highlight_provider.dart';
 import '../../providers/plan_progress_provider.dart';
 import '../../providers/font_size_provider.dart';
+import '../../providers/language_provider.dart';
+import '../../utils/bible_key_converter.dart';
+import '../../utils/bible_loader.dart';
+import '../../widgets/bible_version_sheet.dart';
 import '../../models/favorite_verse.dart';
 import '../../models/highlight_verse.dart';
 import '../../models/const/book_full_name.dart';
@@ -53,6 +57,8 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
   bool _showFAB = false;
   // 본문을 끝까지 내려 봐야 '일독 완료'를 누를 수 있다. 한 번 닿으면 다시 잠그지 않음
   bool _reachedBottom = false;
+  // 플랜 본문은 여러 장에 걸쳐 있어 번역본 전체를 들고 키("창1:1")로 찾는다
+  final Map<BibleLanguage, Map<String, String>> _bibles = {};
 
   String? _rangeStart;
   String? _rangeEnd;
@@ -256,9 +262,9 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
       final match = RegExp(r'^([가-힣]+)(\d+):(\d+)$').firstMatch(key);
       if (match != null) {
         final verseNum = match.group(3)!; // 절 번호만 추출
-        return '$verseNum절: ${widget.verses[key] ?? ''}';
+        return '$verseNum절: ${_mainText(key)}';
       }
-      return widget.verses[key] ?? '';
+      return _mainText(key);
     }).join('\n');
   }
 
@@ -780,6 +786,10 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
     final highlightProvider = context.watch<HighlightProvider>();
     final fontSizeProvider = context.watch<PlanFontSizeProvider>();
     final fontSize = fontSizeProvider.currentSize;
+    final languageProvider = context.watch<LanguageProvider>();
+    final planSub = languageProvider.planSubLanguage;
+    _ensureBible(languageProvider.planLanguage);
+    _ensureBible(planSub);
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
@@ -799,6 +809,27 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
         actions: _isSelectionMode
             ? const [SizedBox(width: 48)]
             : [
+                TextButton(
+                  onPressed: () => showBibleVersionSheet(
+                    context,
+                    main: languageProvider.planLanguage,
+                    sub: planSub,
+                    onMain: languageProvider.setPlanLanguage,
+                    onSub: languageProvider.setPlanSubLanguage,
+                  ),
+                  style: TextButton.styleFrom(
+                    minimumSize: Size.zero,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  child: Text(
+                    languageProvider.planLanguage.displayName,
+                    style: const TextStyle(
+                      fontSize: 13.0,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
                 IconButton(
                   icon: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 300),
@@ -900,7 +931,9 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
             itemCount: verseKeys.length,
             itemBuilder: (context, idx) {
               final key = verseKeys[idx];
-              final text = widget.verses[key] ?? '';
+              final text = _mainText(key);
+              // 서브 번역이 없거나 본문과 같으면(OKB 미번역 절) 본문만 표시
+              final subText = planSub == null ? null : _textIn(planSub, key);
               final isSelected = !_isSelectionMode && key == _selectedVerseKey;
               final isInRange = _isVerseInRange(key);
               final prettyKey = _prettyVerseKey(key);
@@ -928,6 +961,9 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
               return _superLightTile(
                 verse: prettyKey,
                 text: text,
+                subText: subText == null || subText.isEmpty || subText == text
+                    ? null
+                    : subText,
                 selected: isSelected,
                 isInRange: isInRange,
                 isFavorited: isFavorited,
@@ -1075,6 +1111,7 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
   Widget _superLightTile({
     required String verse,
     required String text,
+    String? subText,
     required bool selected,
     required bool isInRange,
     required bool isFavorited,
@@ -1150,19 +1187,37 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
             ),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(
-                text,
-                style: TextStyle(
-                  fontFamily: 'ChosunCentennial',
-                  fontWeight: isInRange || selected
-                      ? FontWeight.w600
-                      : FontWeight.normal,
-                  fontSize: isInRange || selected
-                      ? fontSize.verseTextSelectedSize
-                      : fontSize.verseTextSize,
-                  color: isInRange || selected ? cs.primary : cs.onSurface,
-                ),
-                softWrap: true,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    text,
+                    style: TextStyle(
+                      fontFamily: 'ChosunCentennial',
+                      fontWeight: isInRange || selected
+                          ? FontWeight.w600
+                          : FontWeight.normal,
+                      fontSize: isInRange || selected
+                          ? fontSize.verseTextSelectedSize
+                          : fontSize.verseTextSize,
+                      color: isInRange || selected ? cs.primary : cs.onSurface,
+                    ),
+                    softWrap: true,
+                  ),
+                  if (subText != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6, bottom: 4),
+                      child: Text(
+                        subText,
+                        style: TextStyle(
+                          fontFamily: 'ChosunCentennial',
+                          fontSize: fontSize.verseTextSize * 0.88,
+                          height: 1.5,
+                          color: cs.onSurface.withValues(alpha: 0.5),
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ),
           ],
@@ -1170,6 +1225,33 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
       ),
     );
   }
+
+  void _ensureBible(BibleLanguage? lang) {
+    if (lang == null || _bibles.containsKey(lang)) return;
+    _bibles[lang] = const {}; // 불러오는 중
+    BibleLoader.loadBible(lang).then((b) {
+      if (mounted) setState(() => _bibles[lang] = b);
+    });
+  }
+
+  /// 플랜 키에 해당하는 번역본 본문. 영어 번역본은 영어 책 키로 바꿔 찾는다.
+  /// 아직 불러오는 중이면 null
+  String? _textIn(BibleLanguage lang, String key) {
+    final bible = _bibles[lang];
+    if (bible == null || bible.isEmpty) return null;
+    if (!lang.isEnglish) return bible[key] ?? '';
+    final m = RegExp(r'^([가-힣]+)(\d+:\d+)$').firstMatch(key);
+    if (m == null) return '';
+    return bible[
+            '${BookNameConverter.koreanToEnglish(m.group(1)!)}${m.group(2)}'] ??
+        '';
+  }
+
+  /// 플랜 메인 번역본 본문. 불러오기 전에는 넘겨받은 개역한글 본문을 보여준다
+  String _mainText(String key) =>
+      _textIn(context.read<LanguageProvider>().planLanguage, key) ??
+      widget.verses[key] ??
+      '';
 
   String _prettyVerseKey(String key) {
     final match = RegExp(r'^([가-힣]+)(\d+):(\d+)$').firstMatch(key);
