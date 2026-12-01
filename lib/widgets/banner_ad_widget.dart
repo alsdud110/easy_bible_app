@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:provider/provider.dart';
+import '../config/feature_flags.dart';
 import '../providers/subscription_provider.dart';
 
 class BannerAdWidget extends StatefulWidget {
@@ -45,7 +46,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     // 프리미엄(구독) 사용자에게는 애초에 광고를 요청하지 않음
     final isPremium = context.read<SubscriptionProvider>().isPremium;
     print('🪧 BannerAdWidget.initState - isPremium: $isPremium');
-    if (!isPremium) {
+    if (!isPremium && !kStoreScreenshotMode) {
       _loadAd();
     }
   }

@@ -334,7 +334,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
   /// iOS 광고 추적 권한 요청
   Future<void> _requestTrackingPermission() async {
-    if (!Platform.isIOS) return;
+    // 스토어 스크린샷 촬영 중에는 추적 허용 팝업이 찍히지 않게 묻지 않는다
+    if (!Platform.isIOS || kStoreScreenshotMode) return;
 
     // 앱이 완전히 활성화될 때까지 대기
     await Future.delayed(const Duration(milliseconds: 500));

@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import '../config/feature_flags.dart';
 
 class InterstitialAdManager {
   InterstitialAd? _interstitialAd;
@@ -101,6 +102,7 @@ class InterstitialAdManager {
 
   /// 광고 표시
   Future<void> showAd() async {
+    if (kStoreScreenshotMode) return;
     if (_interstitialAd == null || !_isAdLoaded) {
       print('⚠️ 전면 광고가 아직 로드되지 않았습니다');
       return;

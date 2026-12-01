@@ -11,3 +11,7 @@
 /// 기존에 만들어둔 구독 코드/UI는 전부 그대로 남아있어서 이 플래그만
 /// 바꾸면 다시 동작합니다.
 const bool kPremiumFeatureEnabled = false;
+
+/// 스토어 스크린샷 촬영용 빌드(--dart-define=STORE_SHOTS=true)에서는 광고와 추적 허용 팝업을 띄우지 않는다.
+/// integration_test/store_shots_test.dart 전용. 평소 빌드에서는 항상 false.
+const bool kStoreScreenshotMode = bool.fromEnvironment('STORE_SHOTS');
