@@ -15,6 +15,7 @@ import '../../providers/language_provider.dart';
 import '../../utils/bible_key_converter.dart';
 import '../../utils/bible_loader.dart';
 import '../../widgets/bible_version_sheet.dart';
+import '../../widgets/memo_bottom_sheet.dart';
 import '../../models/favorite_verse.dart';
 import '../../models/highlight_verse.dart';
 import '../../models/const/book_full_name.dart';
@@ -252,20 +253,13 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
     _exitSelectionMode();
   }
 
-  void _addToFavorites() async {
-    final favoriteProvider = context.read<FavoriteProvider>();
+  FavoriteVerse? _favoriteForSelection() {
     final selectedVerses = _getSelectedVerseRange();
-    if (selectedVerses.isEmpty) return;
-
-    final now = DateTime.now().toLocal();
+    if (selectedVerses.isEmpty) return null;
 
     final firstKey = selectedVerses.first;
     final match = RegExp(r'^([가-힣]+)(\d+):(\d+)$').firstMatch(firstKey);
-
-    if (match == null) {
-      _exitSelectionMode();
-      return;
-    }
+    if (match == null) return null;
 
     final shortName = match.group(1)!;
     final bookName = bookFullName[shortName] ?? shortName;
@@ -277,20 +271,39 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
     final endVerse =
         lastMatch != null ? int.parse(lastMatch.group(3)!) : startVerse;
 
-    final favorite = FavoriteVerse(
+    return FavoriteVerse(
       bookName: bookName,
       chapter: chapter,
       startVerse: startVerse,
       endVerse: endVerse,
       reference: _getVerseReference(),
       text: _getSelectedVersesText(),
-      createdAt: now,
+      createdAt: DateTime.now().toLocal(),
     );
+  }
 
-    await favoriteProvider.addFavorite(favorite);
-    if (!mounted) return;
-
+  void _addToFavorites() async {
+    final favorite = _favoriteForSelection();
+    if (favorite != null) {
+      await context.read<FavoriteProvider>().addFavorite(favorite);
+      if (!mounted) return;
+    }
     _exitSelectionMode();
+  }
+
+  /// 메모는 북마크에 붙으므로, 선택 범위가 북마크가 아니면 먼저 북마크한 뒤 메모 시트를 연다
+  void _addMemo() async {
+    final selection = _favoriteForSelection();
+    if (selection == null) return _exitSelectionMode();
+    final provider = context.read<FavoriteProvider>();
+    var favorite = provider.getFavoriteByKey(selection.key);
+    if (favorite == null) {
+      await provider.addFavorite(selection);
+      favorite = selection;
+    }
+    if (!mounted) return;
+    _exitSelectionMode();
+    showMemoBottomSheet(context, favorite.key);
   }
 
   void _showHighlightColorPicker() {
@@ -660,6 +673,16 @@ class _PlanVerseListViewState extends State<PlanVerseListView>
                     icon: Icons.bookmark_add_outlined,
                     label: '북마크',
                     onPressed: _addToFavorites,
+                    color: cs.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                // 메모 버튼
+                Expanded(
+                  child: _buildActionButton(
+                    icon: Icons.edit_note_rounded,
+                    label: '메모',
+                    onPressed: _addMemo,
                     color: cs.onSurfaceVariant,
                   ),
                 ),
